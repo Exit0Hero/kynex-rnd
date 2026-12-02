@@ -80,5 +80,10 @@
 - **Tier B — clinical-superiority claims:** + G1 absolute MET, G4 MET, G9 MET, G10 MET.
 - **Tier C — enterprise/payer scale:** + G12 full, G10 real-world cohort, post-market surveillance.
 
+## Tooling status (NOT a gate change — gates move only on measured evidence)
+As of 2026-12-03 the *instruments* for several gates are ready, but **no gate status has changed** because no acceptance evidence exists yet:
+- **G1/G2:** capture app `experiments/cv_app/` (MediaPipe + MoveNet integrated, licensing verified) + analysis harness `experiments/x1_cv/` ready; **awaiting your physical recordings** (checklist: `experiments/PHYSICAL_TESTING_CHECKLIST.md`). Still 🟡.
+- **G3:** physiotherapist review package `experiments/x4_shadow_mode/CLINICIAN_REVIEW_PACKAGE.md` ready to send; **awaiting ≥2 clinicians' sign-off.** Still 🔴.
+
 ## Current readiness (evidence, not deliverable count)
 **0 / 12 gates MET.** 3 are 🟡 (harness/design ready: G1, G2-partial via harness, G11). **The honest position: nothing is release-ready; the fastest credible path is Tier A, whose critical path is G3 → G5/G7/G8 → G1(relative)/G2.** Re-evaluate the GO decision at each gate against its threshold above.
