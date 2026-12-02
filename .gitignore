@@ -87,3 +87,7 @@ playstore_*.png
 
 # --- Defensive: never re-absorb the isolated accidental repo ---
 .git-ACCIDENTAL*
+
+# Python caches
+__pycache__/
+*.pyc

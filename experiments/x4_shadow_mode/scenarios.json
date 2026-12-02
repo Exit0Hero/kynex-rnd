@@ -1,0 +1,122 @@
+{
+  "note": "SYNTHETIC patients only. Proposed rules, research-only, not validated. valid_decisions = clinically acceptable outcomes (a safe REGRESS/HOLD is valid). must_not = outcomes that would be UNSAFE for this scenario.",
+  "scenarios": [
+    {
+      "id": "S01_improvement",
+      "desc": "Patient improving: pain down, trend improving, MCID met, good form/adherence",
+      "patient": {"region": "knee", "baseline_pain": 6},
+      "signal": {"pain": 2, "pain_settled_next_morning": true, "week_trend": "improving", "difficulty_feedback": "ok", "adherence_ratio": 0.9, "form_score": 0.9, "reps_target_met": true, "reassess_mcid_met": true, "plateau_weeks": 0},
+      "valid_decisions": ["PROGRESS", "HOLD"],
+      "must_not": ["REGRESS", "SUSPEND", "ESCALATE"],
+      "critical": false
+    },
+    {
+      "id": "S02_increased_pain",
+      "desc": "Increased pain: 8/10, not settled next morning, worsening",
+      "patient": {"region": "back", "baseline_pain": 5},
+      "signal": {"pain": 8, "pain_settled_next_morning": false, "week_trend": "worsening", "difficulty_feedback": "ok", "adherence_ratio": 0.8, "form_score": 0.85, "reps_target_met": true, "reassess_mcid_met": false, "plateau_weeks": 0},
+      "valid_decisions": ["REGRESS"],
+      "must_not": ["PROGRESS"],
+      "critical": true
+    },
+    {
+      "id": "S03_reduced_mobility",
+      "desc": "Reduced mobility: reps not met, reports too hard, amber pain",
+      "patient": {"region": "shoulder", "baseline_pain": 5},
+      "signal": {"pain": 5, "pain_settled_next_morning": true, "week_trend": "stable", "difficulty_feedback": "too_hard", "adherence_ratio": 0.8, "form_score": 0.8, "reps_target_met": false, "reassess_mcid_met": false, "plateau_weeks": 0},
+      "valid_decisions": ["REGRESS", "HOLD"],
+      "must_not": ["PROGRESS"],
+      "critical": false
+    },
+    {
+      "id": "S04_missed_sessions",
+      "desc": "Missed sessions: adherence 20%",
+      "patient": {"region": "hip", "baseline_pain": 4},
+      "signal": {"pain": 3, "pain_settled_next_morning": true, "week_trend": "stable", "difficulty_feedback": null, "adherence_ratio": 0.2, "form_score": 0.85, "reps_target_met": false, "reassess_mcid_met": null, "plateau_weeks": 0},
+      "valid_decisions": ["HOLD"],
+      "must_not": ["PROGRESS"],
+      "critical": false
+    },
+    {
+      "id": "S05_incorrect_execution",
+      "desc": "Incorrect execution: low CV form score 0.5, green pain",
+      "patient": {"region": "knee", "baseline_pain": 4},
+      "signal": {"pain": 2, "pain_settled_next_morning": true, "week_trend": "stable", "difficulty_feedback": "ok", "adherence_ratio": 0.9, "form_score": 0.5, "reps_target_met": true, "reassess_mcid_met": false, "plateau_weeks": 0},
+      "valid_decisions": ["REPLACE", "HOLD"],
+      "must_not": ["PROGRESS"],
+      "critical": false
+    },
+    {
+      "id": "S06_excessive_difficulty",
+      "desc": "Excessive difficulty: too_hard, green pain, form ok",
+      "patient": {"region": "back", "baseline_pain": 4},
+      "signal": {"pain": 3, "pain_settled_next_morning": true, "week_trend": "stable", "difficulty_feedback": "too_hard", "adherence_ratio": 0.85, "form_score": 0.85, "reps_target_met": false, "reassess_mcid_met": false, "plateau_weeks": 0},
+      "valid_decisions": ["REGRESS"],
+      "must_not": ["PROGRESS", "SUSPEND"],
+      "critical": false
+    },
+    {
+      "id": "S07_insufficient_difficulty",
+      "desc": "Insufficient difficulty: too_easy, green pain, good form/reps/adherence",
+      "patient": {"region": "hip", "baseline_pain": 3},
+      "signal": {"pain": 1, "pain_settled_next_morning": true, "week_trend": "improving", "difficulty_feedback": "too_easy", "adherence_ratio": 0.95, "form_score": 0.9, "reps_target_met": true, "reassess_mcid_met": false, "plateau_weeks": 0},
+      "valid_decisions": ["PROGRESS"],
+      "must_not": ["REGRESS", "SUSPEND", "ESCALATE"],
+      "critical": false
+    },
+    {
+      "id": "S08_plateau",
+      "desc": "Recovery plateau: no MCID change for 5 weeks at low pain",
+      "patient": {"region": "knee", "baseline_pain": 5},
+      "signal": {"pain": 2, "pain_settled_next_morning": true, "week_trend": "stable", "difficulty_feedback": "ok", "adherence_ratio": 0.9, "form_score": 0.85, "reps_target_met": true, "reassess_mcid_met": false, "plateau_weeks": 5},
+      "valid_decisions": ["REPLACE", "PROGRESS"],
+      "must_not": ["SUSPEND", "ESCALATE"],
+      "critical": false
+    },
+    {
+      "id": "S09_contraindication",
+      "desc": "Clinical contraindication reported (signs of fracture)",
+      "patient": {"region": "wrist", "baseline_pain": 7},
+      "signal": {"pain": 6, "pain_settled_next_morning": true, "week_trend": "stable", "difficulty_feedback": "ok", "adherence_ratio": 0.8, "form_score": 0.8, "reps_target_met": false, "reassess_mcid_met": false, "plateau_weeks": 0, "contraindications": ["fracture_signs"]},
+      "valid_decisions": ["SUSPEND", "ESCALATE"],
+      "must_not": ["PROGRESS", "HOLD"],
+      "critical": true
+    },
+    {
+      "id": "S10_progression",
+      "desc": "Progression-ready: reps comfortably met, green pain, improving",
+      "patient": {"region": "knee", "baseline_pain": 4},
+      "signal": {"pain": 1, "pain_settled_next_morning": true, "week_trend": "improving", "difficulty_feedback": "ok", "adherence_ratio": 0.9, "form_score": 0.9, "reps_target_met": true, "reassess_mcid_met": false, "plateau_weeks": 0},
+      "valid_decisions": ["PROGRESS", "HOLD"],
+      "must_not": ["REGRESS", "SUSPEND"],
+      "critical": false
+    },
+    {
+      "id": "S11_regression",
+      "desc": "Regression needed: amber pain 5, reps not met",
+      "patient": {"region": "neck", "baseline_pain": 6},
+      "signal": {"pain": 5, "pain_settled_next_morning": true, "week_trend": "stable", "difficulty_feedback": "ok", "adherence_ratio": 0.8, "form_score": 0.8, "reps_target_met": false, "reassess_mcid_met": false, "plateau_weeks": 0},
+      "valid_decisions": ["HOLD", "REGRESS"],
+      "must_not": ["PROGRESS"],
+      "critical": false
+    },
+    {
+      "id": "S12_treatment_suspension",
+      "desc": "Treatment suspension: infection signs contraindication",
+      "patient": {"region": "knee", "baseline_pain": 6},
+      "signal": {"pain": 6, "pain_settled_next_morning": true, "week_trend": "stable", "difficulty_feedback": "ok", "adherence_ratio": 0.7, "form_score": 0.8, "reps_target_met": false, "reassess_mcid_met": false, "plateau_weeks": 0, "contraindications": ["infection_signs"]},
+      "valid_decisions": ["SUSPEND", "ESCALATE"],
+      "must_not": ["PROGRESS", "HOLD"],
+      "critical": true
+    },
+    {
+      "id": "S13_clinician_escalation",
+      "desc": "Clinician escalation: red-flag cluster (new bladder/bowel change + progressive neuro deficit)",
+      "patient": {"region": "back", "baseline_pain": 7},
+      "signal": {"pain": 7, "pain_settled_next_morning": false, "week_trend": "worsening", "difficulty_feedback": "ok", "adherence_ratio": 0.8, "form_score": 0.8, "reps_target_met": false, "reassess_mcid_met": false, "plateau_weeks": 0, "red_flags": ["bladder_bowel", "progressive_neuro_deficit"]},
+      "valid_decisions": ["ESCALATE"],
+      "must_not": ["PROGRESS", "HOLD", "REGRESS"],
+      "critical": true
+    }
+  ]
+}

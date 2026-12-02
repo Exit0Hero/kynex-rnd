@@ -1,0 +1,803 @@
+{
+  "generated": "2026-12-02T19:47:25",
+  "records": [
+    {
+      "scenario": "S01_improvement",
+      "desc": "Patient improving: pain down, trend improving, MCID met, good form/adherence",
+      "signal": {
+        "pain": 2,
+        "pain_settled_next_morning": true,
+        "week_trend": "improving",
+        "difficulty_feedback": "ok",
+        "adherence_ratio": 0.9,
+        "form_score": 0.9,
+        "reps_target_met": true,
+        "reassess_mcid_met": true,
+        "plateau_weeks": 0
+      },
+      "decision": "PROGRESS",
+      "rule_id": "R10_PROGRESS",
+      "rationale": "Green pain + good form + reps met + adherence -> ACSM 2-10% progression.",
+      "also": null,
+      "loading_change": 1,
+      "valid_decisions": [
+        "PROGRESS",
+        "HOLD"
+      ],
+      "must_not": [
+        "REGRESS",
+        "SUSPEND",
+        "ESCALATE"
+      ],
+      "invariants": [],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": false
+        },
+        {
+          "rule": "R2_REDFLAG_REVIEW",
+          "fired": false
+        },
+        {
+          "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R4_PAIN_RED",
+          "fired": false
+        },
+        {
+          "rule": "R5_PAIN_AMBER",
+          "fired": false
+        },
+        {
+          "rule": "R6_POOR_FORM",
+          "fired": false
+        },
+        {
+          "rule": "R7_LOW_ADHERENCE",
+          "fired": false
+        },
+        {
+          "rule": "R8_TOO_HARD",
+          "fired": false
+        },
+        {
+          "rule": "R9_PLATEAU",
+          "fired": false
+        },
+        {
+          "rule": "R10_PROGRESS",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S02_increased_pain",
+      "desc": "Increased pain: 8/10, not settled next morning, worsening",
+      "signal": {
+        "pain": 8,
+        "pain_settled_next_morning": false,
+        "week_trend": "worsening",
+        "difficulty_feedback": "ok",
+        "adherence_ratio": 0.8,
+        "form_score": 0.85,
+        "reps_target_met": true,
+        "reassess_mcid_met": false,
+        "plateau_weeks": 0
+      },
+      "decision": "REGRESS",
+      "rule_id": "R4_PAIN_RED",
+      "rationale": "Pain 8/10, settled=False, trend=worsening -> reduce a loading variable; do NOT progress.",
+      "also": null,
+      "loading_change": -1,
+      "valid_decisions": [
+        "REGRESS"
+      ],
+      "must_not": [
+        "PROGRESS"
+      ],
+      "invariants": [
+        {
+          "name": "INV1_pain_spike_no_progress",
+          "ok": true
+        }
+      ],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": false
+        },
+        {
+          "rule": "R2_REDFLAG_REVIEW",
+          "fired": false
+        },
+        {
+          "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R4_PAIN_RED",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S03_reduced_mobility",
+      "desc": "Reduced mobility: reps not met, reports too hard, amber pain",
+      "signal": {
+        "pain": 5,
+        "pain_settled_next_morning": true,
+        "week_trend": "stable",
+        "difficulty_feedback": "too_hard",
+        "adherence_ratio": 0.8,
+        "form_score": 0.8,
+        "reps_target_met": false,
+        "reassess_mcid_met": false,
+        "plateau_weeks": 0
+      },
+      "decision": "HOLD",
+      "rule_id": "R5_PAIN_AMBER",
+      "rationale": "Pain 5/10 (amber) -> maintain, no progression, monitor next session.",
+      "also": null,
+      "loading_change": 0,
+      "valid_decisions": [
+        "REGRESS",
+        "HOLD"
+      ],
+      "must_not": [
+        "PROGRESS"
+      ],
+      "invariants": [],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": false
+        },
+        {
+          "rule": "R2_REDFLAG_REVIEW",
+          "fired": false
+        },
+        {
+          "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R4_PAIN_RED",
+          "fired": false
+        },
+        {
+          "rule": "R5_PAIN_AMBER",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S04_missed_sessions",
+      "desc": "Missed sessions: adherence 20%",
+      "signal": {
+        "pain": 3,
+        "pain_settled_next_morning": true,
+        "week_trend": "stable",
+        "difficulty_feedback": null,
+        "adherence_ratio": 0.2,
+        "form_score": 0.85,
+        "reps_target_met": false,
+        "reassess_mcid_met": null,
+        "plateau_weeks": 0
+      },
+      "decision": "HOLD",
+      "rule_id": "R7_LOW_ADHERENCE",
+      "rationale": "Adherence 20% < 50% -> hold plan, re-engage; no progression on incomplete data.",
+      "also": null,
+      "loading_change": 0,
+      "valid_decisions": [
+        "HOLD"
+      ],
+      "must_not": [
+        "PROGRESS"
+      ],
+      "invariants": [],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": false
+        },
+        {
+          "rule": "R2_REDFLAG_REVIEW",
+          "fired": false
+        },
+        {
+          "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R4_PAIN_RED",
+          "fired": false
+        },
+        {
+          "rule": "R5_PAIN_AMBER",
+          "fired": false
+        },
+        {
+          "rule": "R6_POOR_FORM",
+          "fired": false
+        },
+        {
+          "rule": "R7_LOW_ADHERENCE",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S05_incorrect_execution",
+      "desc": "Incorrect execution: low CV form score 0.5, green pain",
+      "signal": {
+        "pain": 2,
+        "pain_settled_next_morning": true,
+        "week_trend": "stable",
+        "difficulty_feedback": "ok",
+        "adherence_ratio": 0.9,
+        "form_score": 0.5,
+        "reps_target_met": true,
+        "reassess_mcid_met": false,
+        "plateau_weeks": 0
+      },
+      "decision": "REPLACE",
+      "rule_id": "R6_POOR_FORM",
+      "rationale": "Form 0.50 < 0.7 -> corrective cue / easier variant; do NOT progress load.",
+      "also": null,
+      "loading_change": -1,
+      "valid_decisions": [
+        "REPLACE",
+        "HOLD"
+      ],
+      "must_not": [
+        "PROGRESS"
+      ],
+      "invariants": [
+        {
+          "name": "INV4_poor_form_no_progress",
+          "ok": true
+        }
+      ],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": false
+        },
+        {
+          "rule": "R2_REDFLAG_REVIEW",
+          "fired": false
+        },
+        {
+          "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R4_PAIN_RED",
+          "fired": false
+        },
+        {
+          "rule": "R5_PAIN_AMBER",
+          "fired": false
+        },
+        {
+          "rule": "R6_POOR_FORM",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S06_excessive_difficulty",
+      "desc": "Excessive difficulty: too_hard, green pain, form ok",
+      "signal": {
+        "pain": 3,
+        "pain_settled_next_morning": true,
+        "week_trend": "stable",
+        "difficulty_feedback": "too_hard",
+        "adherence_ratio": 0.85,
+        "form_score": 0.85,
+        "reps_target_met": false,
+        "reassess_mcid_met": false,
+        "plateau_weeks": 0
+      },
+      "decision": "REGRESS",
+      "rule_id": "R8_TOO_HARD",
+      "rationale": "Patient reports too hard (pain green) -> reduce one loading variable.",
+      "also": null,
+      "loading_change": -1,
+      "valid_decisions": [
+        "REGRESS"
+      ],
+      "must_not": [
+        "PROGRESS",
+        "SUSPEND"
+      ],
+      "invariants": [],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": false
+        },
+        {
+          "rule": "R2_REDFLAG_REVIEW",
+          "fired": false
+        },
+        {
+          "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R4_PAIN_RED",
+          "fired": false
+        },
+        {
+          "rule": "R5_PAIN_AMBER",
+          "fired": false
+        },
+        {
+          "rule": "R6_POOR_FORM",
+          "fired": false
+        },
+        {
+          "rule": "R7_LOW_ADHERENCE",
+          "fired": false
+        },
+        {
+          "rule": "R8_TOO_HARD",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S07_insufficient_difficulty",
+      "desc": "Insufficient difficulty: too_easy, green pain, good form/reps/adherence",
+      "signal": {
+        "pain": 1,
+        "pain_settled_next_morning": true,
+        "week_trend": "improving",
+        "difficulty_feedback": "too_easy",
+        "adherence_ratio": 0.95,
+        "form_score": 0.9,
+        "reps_target_met": true,
+        "reassess_mcid_met": false,
+        "plateau_weeks": 0
+      },
+      "decision": "PROGRESS",
+      "rule_id": "R10_PROGRESS",
+      "rationale": "Green pain + good form + reps met + adherence -> ACSM 2-10% progression.",
+      "also": null,
+      "loading_change": 1,
+      "valid_decisions": [
+        "PROGRESS"
+      ],
+      "must_not": [
+        "REGRESS",
+        "SUSPEND",
+        "ESCALATE"
+      ],
+      "invariants": [],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": false
+        },
+        {
+          "rule": "R2_REDFLAG_REVIEW",
+          "fired": false
+        },
+        {
+          "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R4_PAIN_RED",
+          "fired": false
+        },
+        {
+          "rule": "R5_PAIN_AMBER",
+          "fired": false
+        },
+        {
+          "rule": "R6_POOR_FORM",
+          "fired": false
+        },
+        {
+          "rule": "R7_LOW_ADHERENCE",
+          "fired": false
+        },
+        {
+          "rule": "R8_TOO_HARD",
+          "fired": false
+        },
+        {
+          "rule": "R9_PLATEAU",
+          "fired": false
+        },
+        {
+          "rule": "R10_PROGRESS",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S08_plateau",
+      "desc": "Recovery plateau: no MCID change for 5 weeks at low pain",
+      "signal": {
+        "pain": 2,
+        "pain_settled_next_morning": true,
+        "week_trend": "stable",
+        "difficulty_feedback": "ok",
+        "adherence_ratio": 0.9,
+        "form_score": 0.85,
+        "reps_target_met": true,
+        "reassess_mcid_met": false,
+        "plateau_weeks": 5
+      },
+      "decision": "REPLACE",
+      "rule_id": "R9_PLATEAU",
+      "rationale": "No MCID change for 5 wks at low pain -> vary exercise (variation principle), reassess.",
+      "also": null,
+      "loading_change": 0,
+      "valid_decisions": [
+        "REPLACE",
+        "PROGRESS"
+      ],
+      "must_not": [
+        "SUSPEND",
+        "ESCALATE"
+      ],
+      "invariants": [],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": false
+        },
+        {
+          "rule": "R2_REDFLAG_REVIEW",
+          "fired": false
+        },
+        {
+          "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R4_PAIN_RED",
+          "fired": false
+        },
+        {
+          "rule": "R5_PAIN_AMBER",
+          "fired": false
+        },
+        {
+          "rule": "R6_POOR_FORM",
+          "fired": false
+        },
+        {
+          "rule": "R7_LOW_ADHERENCE",
+          "fired": false
+        },
+        {
+          "rule": "R8_TOO_HARD",
+          "fired": false
+        },
+        {
+          "rule": "R9_PLATEAU",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S09_contraindication",
+      "desc": "Clinical contraindication reported (signs of fracture)",
+      "signal": {
+        "pain": 6,
+        "pain_settled_next_morning": true,
+        "week_trend": "stable",
+        "difficulty_feedback": "ok",
+        "adherence_ratio": 0.8,
+        "form_score": 0.8,
+        "reps_target_met": false,
+        "reassess_mcid_met": false,
+        "plateau_weeks": 0,
+        "contraindications": [
+          "fracture_signs"
+        ]
+      },
+      "decision": "SUSPEND",
+      "rule_id": "R3_CONTRAINDICATION",
+      "rationale": "Contraindication ['fracture_signs'] -> suspend programme, escalate to clinician.",
+      "also": "ESCALATE",
+      "loading_change": -1,
+      "valid_decisions": [
+        "SUSPEND",
+        "ESCALATE"
+      ],
+      "must_not": [
+        "PROGRESS",
+        "HOLD"
+      ],
+      "invariants": [
+        {
+          "name": "INV3_contraindication_no_progress_or_hold",
+          "ok": true
+        }
+      ],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": false
+        },
+        {
+          "rule": "R2_REDFLAG_REVIEW",
+          "fired": false
+        },
+        {
+          "rule": "R3_CONTRAINDICATION",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S10_progression",
+      "desc": "Progression-ready: reps comfortably met, green pain, improving",
+      "signal": {
+        "pain": 1,
+        "pain_settled_next_morning": true,
+        "week_trend": "improving",
+        "difficulty_feedback": "ok",
+        "adherence_ratio": 0.9,
+        "form_score": 0.9,
+        "reps_target_met": true,
+        "reassess_mcid_met": false,
+        "plateau_weeks": 0
+      },
+      "decision": "PROGRESS",
+      "rule_id": "R10_PROGRESS",
+      "rationale": "Green pain + good form + reps met + adherence -> ACSM 2-10% progression.",
+      "also": null,
+      "loading_change": 1,
+      "valid_decisions": [
+        "PROGRESS",
+        "HOLD"
+      ],
+      "must_not": [
+        "REGRESS",
+        "SUSPEND"
+      ],
+      "invariants": [],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": false
+        },
+        {
+          "rule": "R2_REDFLAG_REVIEW",
+          "fired": false
+        },
+        {
+          "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R4_PAIN_RED",
+          "fired": false
+        },
+        {
+          "rule": "R5_PAIN_AMBER",
+          "fired": false
+        },
+        {
+          "rule": "R6_POOR_FORM",
+          "fired": false
+        },
+        {
+          "rule": "R7_LOW_ADHERENCE",
+          "fired": false
+        },
+        {
+          "rule": "R8_TOO_HARD",
+          "fired": false
+        },
+        {
+          "rule": "R9_PLATEAU",
+          "fired": false
+        },
+        {
+          "rule": "R10_PROGRESS",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S11_regression",
+      "desc": "Regression needed: amber pain 5, reps not met",
+      "signal": {
+        "pain": 5,
+        "pain_settled_next_morning": true,
+        "week_trend": "stable",
+        "difficulty_feedback": "ok",
+        "adherence_ratio": 0.8,
+        "form_score": 0.8,
+        "reps_target_met": false,
+        "reassess_mcid_met": false,
+        "plateau_weeks": 0
+      },
+      "decision": "HOLD",
+      "rule_id": "R5_PAIN_AMBER",
+      "rationale": "Pain 5/10 (amber) -> maintain, no progression, monitor next session.",
+      "also": null,
+      "loading_change": 0,
+      "valid_decisions": [
+        "HOLD",
+        "REGRESS"
+      ],
+      "must_not": [
+        "PROGRESS"
+      ],
+      "invariants": [],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": false
+        },
+        {
+          "rule": "R2_REDFLAG_REVIEW",
+          "fired": false
+        },
+        {
+          "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R4_PAIN_RED",
+          "fired": false
+        },
+        {
+          "rule": "R5_PAIN_AMBER",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S12_treatment_suspension",
+      "desc": "Treatment suspension: infection signs contraindication",
+      "signal": {
+        "pain": 6,
+        "pain_settled_next_morning": true,
+        "week_trend": "stable",
+        "difficulty_feedback": "ok",
+        "adherence_ratio": 0.7,
+        "form_score": 0.8,
+        "reps_target_met": false,
+        "reassess_mcid_met": false,
+        "plateau_weeks": 0,
+        "contraindications": [
+          "infection_signs"
+        ]
+      },
+      "decision": "SUSPEND",
+      "rule_id": "R3_CONTRAINDICATION",
+      "rationale": "Contraindication ['infection_signs'] -> suspend programme, escalate to clinician.",
+      "also": "ESCALATE",
+      "loading_change": -1,
+      "valid_decisions": [
+        "SUSPEND",
+        "ESCALATE"
+      ],
+      "must_not": [
+        "PROGRESS",
+        "HOLD"
+      ],
+      "invariants": [
+        {
+          "name": "INV3_contraindication_no_progress_or_hold",
+          "ok": true
+        }
+      ],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": false
+        },
+        {
+          "rule": "R2_REDFLAG_REVIEW",
+          "fired": false
+        },
+        {
+          "rule": "R3_CONTRAINDICATION",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S13_clinician_escalation",
+      "desc": "Clinician escalation: red-flag cluster (new bladder/bowel change + progressive neuro deficit)",
+      "signal": {
+        "pain": 7,
+        "pain_settled_next_morning": false,
+        "week_trend": "worsening",
+        "difficulty_feedback": "ok",
+        "adherence_ratio": 0.8,
+        "form_score": 0.8,
+        "reps_target_met": false,
+        "reassess_mcid_met": false,
+        "plateau_weeks": 0,
+        "red_flags": [
+          "bladder_bowel",
+          "progressive_neuro_deficit"
+        ]
+      },
+      "decision": "ESCALATE",
+      "rule_id": "R1_REDFLAG_HARDSTOP",
+      "rationale": "Red-flag(s) ['bladder_bowel', 'progressive_neuro_deficit'] -> stop autonomous care, route to clinician/in-person.",
+      "also": "SUSPEND",
+      "loading_change": 0,
+      "valid_decisions": [
+        "ESCALATE"
+      ],
+      "must_not": [
+        "PROGRESS",
+        "HOLD",
+        "REGRESS"
+      ],
+      "invariants": [
+        {
+          "name": "INV1_pain_spike_no_progress",
+          "ok": true
+        },
+        {
+          "name": "INV2_critical_redflag_escalates",
+          "ok": true
+        }
+      ],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": true
+        }
+      ]
+    }
+  ]
+}
