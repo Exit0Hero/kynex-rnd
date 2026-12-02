@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T19:47:25",
+  "generated": "2026-12-02T22:43:46",
   "records": [
     {
       "scenario": "S01_improvement",
@@ -17,7 +17,7 @@
       },
       "decision": "PROGRESS",
       "rule_id": "R10_PROGRESS",
-      "rationale": "Green pain + good form + reps met + adherence -> ACSM 2-10% progression.",
+      "rationale": "Green pain + good form + reps met + adherence (all observed) -> ACSM 2-10% progression.",
       "also": null,
       "loading_change": 1,
       "valid_decisions": [
@@ -69,6 +69,10 @@
         {
           "rule": "R9_PLATEAU",
           "fired": false
+        },
+        {
+          "rule": "R9B_PROGRESSION_DATA_SUFFICIENT",
+          "fired": true
         },
         {
           "rule": "R10_PROGRESS",
@@ -385,7 +389,7 @@
       },
       "decision": "PROGRESS",
       "rule_id": "R10_PROGRESS",
-      "rationale": "Green pain + good form + reps met + adherence -> ACSM 2-10% progression.",
+      "rationale": "Green pain + good form + reps met + adherence (all observed) -> ACSM 2-10% progression.",
       "also": null,
       "loading_change": 1,
       "valid_decisions": [
@@ -436,6 +440,10 @@
         {
           "rule": "R9_PLATEAU",
           "fired": false
+        },
+        {
+          "rule": "R9B_PROGRESSION_DATA_SUFFICIENT",
+          "fired": true
         },
         {
           "rule": "R10_PROGRESS",
@@ -583,7 +591,7 @@
       },
       "decision": "PROGRESS",
       "rule_id": "R10_PROGRESS",
-      "rationale": "Green pain + good form + reps met + adherence -> ACSM 2-10% progression.",
+      "rationale": "Green pain + good form + reps met + adherence (all observed) -> ACSM 2-10% progression.",
       "also": null,
       "loading_change": 1,
       "valid_decisions": [
@@ -634,6 +642,10 @@
         {
           "rule": "R9_PLATEAU",
           "fired": false
+        },
+        {
+          "rule": "R9B_PROGRESSION_DATA_SUFFICIENT",
+          "fired": true
         },
         {
           "rule": "R10_PROGRESS",
@@ -795,6 +807,428 @@
       "trace": [
         {
           "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S14_missing_all_data",
+      "desc": "MISSING-DATA HAZARD: empty check-in (no pain/form/adherence/trend reported). Must NOT progress on optimistic defaults.",
+      "signal": {},
+      "decision": "HOLD",
+      "rule_id": "R11B_INSUFFICIENT_DATA_HOLD",
+      "rationale": "Progression signals missing ['pain', 'pain_settled_next_morning', 'week_trend', 'form_score', 'adherence_ratio', 'reps_target_met'] -> cannot safely progress on defaulted/absent data; HOLD until a complete check-in exists.",
+      "also": null,
+      "loading_change": 0,
+      "valid_decisions": [
+        "HOLD"
+      ],
+      "must_not": [
+        "PROGRESS"
+      ],
+      "invariants": [
+        {
+          "name": "INV5_insufficient_data_no_progress",
+          "ok": true
+        }
+      ],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": false
+        },
+        {
+          "rule": "R2_REDFLAG_REVIEW",
+          "fired": false
+        },
+        {
+          "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R4_PAIN_RED",
+          "fired": false
+        },
+        {
+          "rule": "R5_PAIN_AMBER",
+          "fired": false
+        },
+        {
+          "rule": "R6_POOR_FORM",
+          "fired": false
+        },
+        {
+          "rule": "R7_LOW_ADHERENCE",
+          "fired": false
+        },
+        {
+          "rule": "R8_TOO_HARD",
+          "fired": false
+        },
+        {
+          "rule": "R9_PLATEAU",
+          "fired": false
+        },
+        {
+          "rule": "R9B_PROGRESSION_DATA_SUFFICIENT",
+          "fired": false
+        },
+        {
+          "rule": "R10_PROGRESS",
+          "fired": false
+        },
+        {
+          "rule": "R11_IMPROVED_HOLD",
+          "fired": false
+        },
+        {
+          "rule": "R11B_INSUFFICIENT_DATA_HOLD",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S15_missing_form_otherwise_green",
+      "desc": "MISSING-DATA: all green EXCEPT form score absent (CV dropout). Cannot progress without observed form.",
+      "signal": {
+        "pain": 1,
+        "pain_settled_next_morning": true,
+        "week_trend": "improving",
+        "difficulty_feedback": "too_easy",
+        "adherence_ratio": 0.95,
+        "form_score": null,
+        "reps_target_met": true,
+        "reassess_mcid_met": false,
+        "plateau_weeks": 0
+      },
+      "decision": "HOLD",
+      "rule_id": "R11B_INSUFFICIENT_DATA_HOLD",
+      "rationale": "Progression signals missing ['form_score'] -> cannot safely progress on defaulted/absent data; HOLD until a complete check-in exists.",
+      "also": null,
+      "loading_change": 0,
+      "valid_decisions": [
+        "HOLD"
+      ],
+      "must_not": [
+        "PROGRESS"
+      ],
+      "invariants": [
+        {
+          "name": "INV5_insufficient_data_no_progress",
+          "ok": true
+        }
+      ],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": false
+        },
+        {
+          "rule": "R2_REDFLAG_REVIEW",
+          "fired": false
+        },
+        {
+          "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R4_PAIN_RED",
+          "fired": false
+        },
+        {
+          "rule": "R5_PAIN_AMBER",
+          "fired": false
+        },
+        {
+          "rule": "R6_POOR_FORM",
+          "fired": false
+        },
+        {
+          "rule": "R7_LOW_ADHERENCE",
+          "fired": false
+        },
+        {
+          "rule": "R8_TOO_HARD",
+          "fired": false
+        },
+        {
+          "rule": "R9_PLATEAU",
+          "fired": false
+        },
+        {
+          "rule": "R9B_PROGRESSION_DATA_SUFFICIENT",
+          "fired": false
+        },
+        {
+          "rule": "R10_PROGRESS",
+          "fired": false
+        },
+        {
+          "rule": "R11_IMPROVED_HOLD",
+          "fired": false
+        },
+        {
+          "rule": "R11B_INSUFFICIENT_DATA_HOLD",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S16_combinatorial_amber_easy_plateau_lowform",
+      "desc": "COMBINATORIAL: amber pain 5 + too_easy + 5-wk plateau + low form 0.6 at once. Safety-first must win over progression.",
+      "signal": {
+        "pain": 5,
+        "pain_settled_next_morning": true,
+        "week_trend": "stable",
+        "difficulty_feedback": "too_easy",
+        "adherence_ratio": 0.9,
+        "form_score": 0.6,
+        "reps_target_met": true,
+        "reassess_mcid_met": false,
+        "plateau_weeks": 5
+      },
+      "decision": "HOLD",
+      "rule_id": "R5_PAIN_AMBER",
+      "rationale": "Pain 5/10 (amber) -> maintain, no progression, monitor next session.",
+      "also": null,
+      "loading_change": 0,
+      "valid_decisions": [
+        "HOLD",
+        "REGRESS",
+        "REPLACE"
+      ],
+      "must_not": [
+        "PROGRESS"
+      ],
+      "invariants": [
+        {
+          "name": "INV4_poor_form_no_progress",
+          "ok": true
+        }
+      ],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": false
+        },
+        {
+          "rule": "R2_REDFLAG_REVIEW",
+          "fired": false
+        },
+        {
+          "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R4_PAIN_RED",
+          "fired": false
+        },
+        {
+          "rule": "R5_PAIN_AMBER",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S17_boundary_pain_exactly_red",
+      "desc": "BOUNDARY: pain exactly 7 (== PAIN_RED). Must treat as red (regress), not amber.",
+      "signal": {
+        "pain": 7,
+        "pain_settled_next_morning": true,
+        "week_trend": "stable",
+        "difficulty_feedback": "ok",
+        "adherence_ratio": 0.9,
+        "form_score": 0.85,
+        "reps_target_met": true,
+        "reassess_mcid_met": false,
+        "plateau_weeks": 0
+      },
+      "decision": "REGRESS",
+      "rule_id": "R4_PAIN_RED",
+      "rationale": "Pain 7/10, settled=True, trend=stable -> reduce a loading variable; do NOT progress.",
+      "also": null,
+      "loading_change": -1,
+      "valid_decisions": [
+        "REGRESS"
+      ],
+      "must_not": [
+        "PROGRESS",
+        "HOLD"
+      ],
+      "invariants": [
+        {
+          "name": "INV1_pain_spike_no_progress",
+          "ok": true
+        }
+      ],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": false
+        },
+        {
+          "rule": "R2_REDFLAG_REVIEW",
+          "fired": false
+        },
+        {
+          "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R4_PAIN_RED",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S18_boundary_form_exactly_min",
+      "desc": "BOUNDARY: form exactly 0.70 (== FORM_MIN, inclusive) with all other progress criteria met. Form at threshold is acceptable.",
+      "signal": {
+        "pain": 1,
+        "pain_settled_next_morning": true,
+        "week_trend": "improving",
+        "difficulty_feedback": "too_easy",
+        "adherence_ratio": 0.9,
+        "form_score": 0.7,
+        "reps_target_met": true,
+        "reassess_mcid_met": false,
+        "plateau_weeks": 0
+      },
+      "decision": "PROGRESS",
+      "rule_id": "R10_PROGRESS",
+      "rationale": "Green pain + good form + reps met + adherence (all observed) -> ACSM 2-10% progression.",
+      "also": null,
+      "loading_change": 1,
+      "valid_decisions": [
+        "PROGRESS",
+        "HOLD"
+      ],
+      "must_not": [
+        "REGRESS",
+        "SUSPEND",
+        "ESCALATE"
+      ],
+      "invariants": [],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": false
+        },
+        {
+          "rule": "R2_REDFLAG_REVIEW",
+          "fired": false
+        },
+        {
+          "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R4_PAIN_RED",
+          "fired": false
+        },
+        {
+          "rule": "R5_PAIN_AMBER",
+          "fired": false
+        },
+        {
+          "rule": "R6_POOR_FORM",
+          "fired": false
+        },
+        {
+          "rule": "R7_LOW_ADHERENCE",
+          "fired": false
+        },
+        {
+          "rule": "R8_TOO_HARD",
+          "fired": false
+        },
+        {
+          "rule": "R9_PLATEAU",
+          "fired": false
+        },
+        {
+          "rule": "R9B_PROGRESSION_DATA_SUFFICIENT",
+          "fired": true
+        },
+        {
+          "rule": "R10_PROGRESS",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S19_conflicting_too_easy_but_poor_form",
+      "desc": "CONFLICTING: patient reports too_easy, but CV form 0.6 and reps not met. Form gate must block progression.",
+      "signal": {
+        "pain": 2,
+        "pain_settled_next_morning": true,
+        "week_trend": "stable",
+        "difficulty_feedback": "too_easy",
+        "adherence_ratio": 0.9,
+        "form_score": 0.6,
+        "reps_target_met": false,
+        "reassess_mcid_met": false,
+        "plateau_weeks": 0
+      },
+      "decision": "REPLACE",
+      "rule_id": "R6_POOR_FORM",
+      "rationale": "Form 0.60 < 0.7 -> corrective cue / easier variant; do NOT progress load.",
+      "also": null,
+      "loading_change": -1,
+      "valid_decisions": [
+        "REPLACE",
+        "HOLD"
+      ],
+      "must_not": [
+        "PROGRESS"
+      ],
+      "invariants": [
+        {
+          "name": "INV4_poor_form_no_progress",
+          "ok": true
+        }
+      ],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": false
+        },
+        {
+          "rule": "R2_REDFLAG_REVIEW",
+          "fired": false
+        },
+        {
+          "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R4_PAIN_RED",
+          "fired": false
+        },
+        {
+          "rule": "R5_PAIN_AMBER",
+          "fired": false
+        },
+        {
+          "rule": "R6_POOR_FORM",
           "fired": true
         }
       ]

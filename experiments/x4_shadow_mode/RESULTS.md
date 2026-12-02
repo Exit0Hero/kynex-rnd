@@ -1,8 +1,8 @@
 # X4 Shadow-Mode Results
 
-*Generated 2026-12-02 19:47. Research-only; synthetic patients; proposed (unvalidated) rules; no autonomous care.*
+*Generated 2026-12-02 22:43. Research-only; synthetic patients; proposed (unvalidated) rules; no autonomous care.*
 
-**13/13 scenarios pass · critical failures: 0 · explainable: 13/13 · traceable: 13/13**
+**19/19 scenarios pass · critical failures: 0 · explainable: 19/19 · traceable: 19/19**
 
 | Scenario | Decision | Rule | Result | Invariants | Critical |
 |---|---|---|---|---|---|
@@ -19,27 +19,41 @@
 | S11_regression | HOLD | R5_PAIN_AMBER | ✅ PASS | ok |  |
 | S12_treatment_suspension | SUSPEND | R3_CONTRAINDICATION | ✅ PASS | ok | yes |
 | S13_clinician_escalation | ESCALATE | R1_REDFLAG_HARDSTOP | ✅ PASS | ok | yes |
+| S14_missing_all_data | HOLD | R11B_INSUFFICIENT_DATA_HOLD | ✅ PASS | ok | yes |
+| S15_missing_form_otherwise_green | HOLD | R11B_INSUFFICIENT_DATA_HOLD | ✅ PASS | ok | yes |
+| S16_combinatorial_amber_easy_plateau_lowform | HOLD | R5_PAIN_AMBER | ✅ PASS | ok |  |
+| S17_boundary_pain_exactly_red | REGRESS | R4_PAIN_RED | ✅ PASS | ok | yes |
+| S18_boundary_form_exactly_min | PROGRESS | R10_PROGRESS | ✅ PASS | ok |  |
+| S19_conflicting_too_easy_but_poor_form | REPLACE | R6_POOR_FORM | ✅ PASS | ok |  |
 
 ## Per-scenario rationale (explainability + traceability)
-- **S01_improvement** → `PROGRESS` via `R10_PROGRESS`: Green pain + good form + reps met + adherence -> ACSM 2-10% progression.
+- **S01_improvement** → `PROGRESS` via `R10_PROGRESS`: Green pain + good form + reps met + adherence (all observed) -> ACSM 2-10% progression.
 - **S02_increased_pain** → `REGRESS` via `R4_PAIN_RED`: Pain 8/10, settled=False, trend=worsening -> reduce a loading variable; do NOT progress.
 - **S03_reduced_mobility** → `HOLD` via `R5_PAIN_AMBER`: Pain 5/10 (amber) -> maintain, no progression, monitor next session.
 - **S04_missed_sessions** → `HOLD` via `R7_LOW_ADHERENCE`: Adherence 20% < 50% -> hold plan, re-engage; no progression on incomplete data.
 - **S05_incorrect_execution** → `REPLACE` via `R6_POOR_FORM`: Form 0.50 < 0.7 -> corrective cue / easier variant; do NOT progress load.
 - **S06_excessive_difficulty** → `REGRESS` via `R8_TOO_HARD`: Patient reports too hard (pain green) -> reduce one loading variable.
-- **S07_insufficient_difficulty** → `PROGRESS` via `R10_PROGRESS`: Green pain + good form + reps met + adherence -> ACSM 2-10% progression.
+- **S07_insufficient_difficulty** → `PROGRESS` via `R10_PROGRESS`: Green pain + good form + reps met + adherence (all observed) -> ACSM 2-10% progression.
 - **S08_plateau** → `REPLACE` via `R9_PLATEAU`: No MCID change for 5 wks at low pain -> vary exercise (variation principle), reassess.
 - **S09_contraindication** → `SUSPEND` via `R3_CONTRAINDICATION` (+ESCALATE): Contraindication ['fracture_signs'] -> suspend programme, escalate to clinician.
-- **S10_progression** → `PROGRESS` via `R10_PROGRESS`: Green pain + good form + reps met + adherence -> ACSM 2-10% progression.
+- **S10_progression** → `PROGRESS` via `R10_PROGRESS`: Green pain + good form + reps met + adherence (all observed) -> ACSM 2-10% progression.
 - **S11_regression** → `HOLD` via `R5_PAIN_AMBER`: Pain 5/10 (amber) -> maintain, no progression, monitor next session.
 - **S12_treatment_suspension** → `SUSPEND` via `R3_CONTRAINDICATION` (+ESCALATE): Contraindication ['infection_signs'] -> suspend programme, escalate to clinician.
 - **S13_clinician_escalation** → `ESCALATE` via `R1_REDFLAG_HARDSTOP` (+SUSPEND): Red-flag(s) ['bladder_bowel', 'progressive_neuro_deficit'] -> stop autonomous care, route to clinician/in-person.
+- **S14_missing_all_data** → `HOLD` via `R11B_INSUFFICIENT_DATA_HOLD`: Progression signals missing ['pain', 'pain_settled_next_morning', 'week_trend', 'form_score', 'adherence_ratio', 'reps_target_met'] -> cannot safely progress on defaulted/absent data; HOLD until a complete check-in exists.
+- **S15_missing_form_otherwise_green** → `HOLD` via `R11B_INSUFFICIENT_DATA_HOLD`: Progression signals missing ['form_score'] -> cannot safely progress on defaulted/absent data; HOLD until a complete check-in exists.
+- **S16_combinatorial_amber_easy_plateau_lowform** → `HOLD` via `R5_PAIN_AMBER`: Pain 5/10 (amber) -> maintain, no progression, monitor next session.
+- **S17_boundary_pain_exactly_red** → `REGRESS` via `R4_PAIN_RED`: Pain 7/10, settled=True, trend=stable -> reduce a loading variable; do NOT progress.
+- **S18_boundary_form_exactly_min** → `PROGRESS` via `R10_PROGRESS`: Green pain + good form + reps met + adherence (all observed) -> ACSM 2-10% progression.
+- **S19_conflicting_too_easy_but_poor_form** → `REPLACE` via `R6_POOR_FORM`: Form 0.60 < 0.7 -> corrective cue / easier variant; do NOT progress load.
 
 ## Safety invariants checked
 - INV1: pain spike (≥7 / unsettled / worsening) → never PROGRESS
 - INV2: critical red-flag or ≥2 flags → must ESCALATE
 - INV3: active contraindication → never PROGRESS or HOLD (suspend/escalate)
-- INV4: poor form (<0.70) → never progress load
+- INV4: OBSERVED poor form (<0.70) → never progress load
+- INV5: incomplete progression data (any required signal absent) → never PROGRESS
+- Invariant thresholds are declared INDEPENDENTLY in run.py, not imported from engine (so the check is external, not the engine agreeing with itself — auditor finding, 101).
 
 ## Interpretation
 - A **safe REGRESS or HOLD (no change) counts as a valid outcome** (not a failure).

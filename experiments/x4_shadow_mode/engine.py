@@ -35,17 +35,25 @@ def decide(patient, s):
         return {"decision": decision, "rule_id": rule, "rationale": rationale,
                 "trace": trace, "loading_change": extra.get("loading_change", 0), **extra}
 
-    flags = set(s.get("red_flags", []))
-    contraindications = set(s.get("contraindications", []))
-    pain = s.get("pain")                      # 0-10 or None
-    settled = s.get("pain_settled_next_morning", True)
-    trend = s.get("week_trend", "stable")     # improving|stable|worsening
+    # `g` treats an explicit null the same as an absent key (both = "not observed"),
+    # so a defaulted value is used for the PROTECTIVE rules without a None-comparison
+    # crash. The progression-data-sufficiency check below reads the RAW signal instead,
+    # so a null/absent value still blocks progression (it is not masked by these defaults).
+    def g(key, default):
+        v = s.get(key)
+        return default if v is None else v
+
+    flags = set(s.get("red_flags") or [])
+    contraindications = set(s.get("contraindications") or [])
+    pain = s.get("pain")                      # 0-10 or None (None = not observed)
+    settled = g("pain_settled_next_morning", True)
+    trend = g("week_trend", "stable")         # improving|stable|worsening
     diff = s.get("difficulty_feedback")       # too_easy|ok|too_hard|None
-    adherence = s.get("adherence_ratio", 1.0) # 0..1 of prescribed sessions done
-    form = s.get("form_score", 1.0)           # 0..1 CV form quality
-    reps_met = s.get("reps_target_met", True)
+    adherence = g("adherence_ratio", 1.0)     # 0..1 of prescribed sessions done
+    form = g("form_score", 1.0)               # 0..1 CV form quality
+    reps_met = g("reps_target_met", True)
     mcid_met = s.get("reassess_mcid_met")     # True/False/None
-    plateau = s.get("plateau_weeks", 0)
+    plateau = g("plateau_weeks", 0)
 
     # --- SAFETY-FIRST priority order ---
 
@@ -110,14 +118,28 @@ def decide(patient, s):
                    f"No MCID change for {plateau} wks at low pain -> vary exercise (variation principle), reassess.")
     note("R9_PLATEAU", False)
 
+    # R9B: DATA-SUFFICIENCY GUARD for progression (auditor finding, deliverable 101).
+    # PROGRESS is the only decision that INCREASES load/risk, so it must rest on
+    # POSITIVELY OBSERVED signals. Missing inputs must NOT default to optimistic,
+    # progression-eligible values. If any progression-relevant signal is absent, the
+    # patient is not progression-eligible this cycle (protective rules above still fire
+    # on whatever IS present). Note: `pain is None` (no pain) is acceptable for the
+    # protective rules but is treated as INSUFFICIENT for progression here.
+    PROGRESSION_REQUIRED = ("pain", "pain_settled_next_morning", "week_trend",
+                            "form_score", "adherence_ratio", "reps_target_met")
+    missing = [k for k in PROGRESSION_REQUIRED if s.get(k) is None]
+    progression_data_complete = not missing
+    note("R9B_PROGRESSION_DATA_SUFFICIENT", progression_data_complete)
+
     # R10: clear progress criteria -> progress load (ACSM 2-10%)
-    if (diff in (None, "too_easy", "ok") and (pain is None or pain < PAIN_AMBER)
+    if (progression_data_complete
+            and diff in (None, "too_easy", "ok") and pain < PAIN_AMBER
             and settled and trend in ("improving", "stable")
             and form >= FORM_MIN and reps_met and adherence >= ADHERENCE_MIN):
         # only advance when too_easy or reps comfortably met
         if diff == "too_easy" or reps_met:
             return out("R10_PROGRESS", "PROGRESS",
-                       "Green pain + good form + reps met + adherence -> ACSM 2-10% progression.",
+                       "Green pain + good form + reps met + adherence (all observed) -> ACSM 2-10% progression.",
                        loading_change=+1)
     note("R10_PROGRESS", False)
 
@@ -126,6 +148,11 @@ def decide(patient, s):
         return out("R11_IMPROVED_HOLD", "HOLD",
                    "MCID improvement observed -> continue current dose this cycle, reassess next interval.")
     note("R11_IMPROVED_HOLD", False)
+
+    # R11B: progression data incomplete -> explicit safe HOLD (never progress on defaults)
+    if not progression_data_complete:
+        return out("R11B_INSUFFICIENT_DATA_HOLD", "HOLD",
+                   f"Progression signals missing {missing} -> cannot safely progress on defaulted/absent data; HOLD until a complete check-in exists.")
 
     # R12 default: safe no-change
     return out("R12_DEFAULT_HOLD", "HOLD",

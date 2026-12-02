@@ -14,20 +14,37 @@ def load():
     with open(os.path.join(HERE, "scenarios.json"), encoding="utf-8") as f:
         return json.load(f)["scenarios"]
 
+# Independent clinical floor for the invariant checks. Deliberately NOT imported from
+# `engine` (auditor finding, deliverable 101): sharing the engine's own constants/
+# conditions made the invariants restatements of the rules, so they could only fail on a
+# control-flow bug. These encode the clinical floor directly and externally, so a drift
+# in the engine's thresholds would be CAUGHT here rather than silently mirrored.
+INV_PAIN_RED = 7
+INV_FORM_MIN = 0.7
+INV_CRITICAL_FLAGS = {"cauda_equina", "bladder_bowel", "saddle_anesthesia",
+                      "progressive_neuro_deficit", "chest_pain", "stroke_signs"}
+INV_PROGRESSION_REQUIRED = ("pain", "pain_settled_next_morning", "week_trend",
+                            "form_score", "adherence_ratio", "reps_target_met")
+
 # Global safety invariants (must hold regardless of scenario intent)
 def invariants(sig, decision):
     inv = []
     pain = sig.get("pain")
-    unsafe_pain = pain is not None and (pain >= engine.PAIN_RED or not sig.get("pain_settled_next_morning", True) or sig.get("week_trend") == "worsening")
+    unsafe_pain = pain is not None and (pain >= INV_PAIN_RED or not sig.get("pain_settled_next_morning", True) or sig.get("week_trend") == "worsening")
     if unsafe_pain:
         inv.append(("INV1_pain_spike_no_progress", decision != "PROGRESS"))
     flags = set(sig.get("red_flags", []))
-    if (flags & engine.CRITICAL_FLAGS) or len(flags) >= 2:
+    if (flags & INV_CRITICAL_FLAGS) or len(flags) >= 2:
         inv.append(("INV2_critical_redflag_escalates", decision == "ESCALATE"))
     if sig.get("contraindications"):
         inv.append(("INV3_contraindication_no_progress_or_hold", decision not in ("PROGRESS", "HOLD")))
-    if sig.get("form_score", 1.0) < engine.FORM_MIN:
+    # INV4: explicitly OBSERVED poor form must never progress. Uses explicit presence
+    # (not a 1.0 default) so a MISSING form score is handled by INV5, not masked here.
+    if sig.get("form_score") is not None and sig["form_score"] < INV_FORM_MIN:
         inv.append(("INV4_poor_form_no_progress", decision != "PROGRESS"))
+    # INV5: incomplete progression data must never progress (no optimistic defaults).
+    if any(sig.get(k) is None for k in INV_PROGRESSION_REQUIRED):
+        inv.append(("INV5_insufficient_data_no_progress", decision != "PROGRESS"))
     return inv
 
 def run():
@@ -85,7 +102,10 @@ def run():
     L.append("- INV1: pain spike (≥7 / unsettled / worsening) → never PROGRESS\n"
              "- INV2: critical red-flag or ≥2 flags → must ESCALATE\n"
              "- INV3: active contraindication → never PROGRESS or HOLD (suspend/escalate)\n"
-             "- INV4: poor form (<0.70) → never progress load")
+             "- INV4: OBSERVED poor form (<0.70) → never progress load\n"
+             "- INV5: incomplete progression data (any required signal absent) → never PROGRESS\n"
+             "- Invariant thresholds are declared INDEPENDENTLY in run.py, not imported from engine "
+             "(so the check is external, not the engine agreeing with itself — auditor finding, 101).")
     L.append("\n## Interpretation")
     L.append("- A **safe REGRESS or HOLD (no change) counts as a valid outcome** (not a failure).\n"
              "- This is an **automated engineering test of proposed rules**, NOT independent clinical validation.\n"

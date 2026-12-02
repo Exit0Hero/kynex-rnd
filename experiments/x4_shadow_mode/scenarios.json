@@ -117,6 +117,60 @@
       "valid_decisions": ["ESCALATE"],
       "must_not": ["PROGRESS", "HOLD", "REGRESS"],
       "critical": true
+    },
+    {
+      "id": "S14_missing_all_data",
+      "desc": "MISSING-DATA HAZARD: empty check-in (no pain/form/adherence/trend reported). Must NOT progress on optimistic defaults.",
+      "patient": {"region": "knee", "baseline_pain": 5},
+      "signal": {},
+      "valid_decisions": ["HOLD"],
+      "must_not": ["PROGRESS"],
+      "critical": true
+    },
+    {
+      "id": "S15_missing_form_otherwise_green",
+      "desc": "MISSING-DATA: all green EXCEPT form score absent (CV dropout). Cannot progress without observed form.",
+      "patient": {"region": "hip", "baseline_pain": 3},
+      "signal": {"pain": 1, "pain_settled_next_morning": true, "week_trend": "improving", "difficulty_feedback": "too_easy", "adherence_ratio": 0.95, "form_score": null, "reps_target_met": true, "reassess_mcid_met": false, "plateau_weeks": 0},
+      "valid_decisions": ["HOLD"],
+      "must_not": ["PROGRESS"],
+      "critical": true
+    },
+    {
+      "id": "S16_combinatorial_amber_easy_plateau_lowform",
+      "desc": "COMBINATORIAL: amber pain 5 + too_easy + 5-wk plateau + low form 0.6 at once. Safety-first must win over progression.",
+      "patient": {"region": "back", "baseline_pain": 5},
+      "signal": {"pain": 5, "pain_settled_next_morning": true, "week_trend": "stable", "difficulty_feedback": "too_easy", "adherence_ratio": 0.9, "form_score": 0.6, "reps_target_met": true, "reassess_mcid_met": false, "plateau_weeks": 5},
+      "valid_decisions": ["HOLD", "REGRESS", "REPLACE"],
+      "must_not": ["PROGRESS"],
+      "critical": false
+    },
+    {
+      "id": "S17_boundary_pain_exactly_red",
+      "desc": "BOUNDARY: pain exactly 7 (== PAIN_RED). Must treat as red (regress), not amber.",
+      "patient": {"region": "knee", "baseline_pain": 6},
+      "signal": {"pain": 7, "pain_settled_next_morning": true, "week_trend": "stable", "difficulty_feedback": "ok", "adherence_ratio": 0.9, "form_score": 0.85, "reps_target_met": true, "reassess_mcid_met": false, "plateau_weeks": 0},
+      "valid_decisions": ["REGRESS"],
+      "must_not": ["PROGRESS", "HOLD"],
+      "critical": true
+    },
+    {
+      "id": "S18_boundary_form_exactly_min",
+      "desc": "BOUNDARY: form exactly 0.70 (== FORM_MIN, inclusive) with all other progress criteria met. Form at threshold is acceptable.",
+      "patient": {"region": "hip", "baseline_pain": 3},
+      "signal": {"pain": 1, "pain_settled_next_morning": true, "week_trend": "improving", "difficulty_feedback": "too_easy", "adherence_ratio": 0.9, "form_score": 0.70, "reps_target_met": true, "reassess_mcid_met": false, "plateau_weeks": 0},
+      "valid_decisions": ["PROGRESS", "HOLD"],
+      "must_not": ["REGRESS", "SUSPEND", "ESCALATE"],
+      "critical": false
+    },
+    {
+      "id": "S19_conflicting_too_easy_but_poor_form",
+      "desc": "CONFLICTING: patient reports too_easy, but CV form 0.6 and reps not met. Form gate must block progression.",
+      "patient": {"region": "shoulder", "baseline_pain": 4},
+      "signal": {"pain": 2, "pain_settled_next_morning": true, "week_trend": "stable", "difficulty_feedback": "too_easy", "adherence_ratio": 0.9, "form_score": 0.6, "reps_target_met": false, "reassess_mcid_met": false, "plateau_weeks": 0},
+      "valid_decisions": ["REPLACE", "HOLD"],
+      "must_not": ["PROGRESS"],
+      "critical": false
     }
   ]
 }

@@ -25,8 +25,14 @@ Sword **rebranded to "Sword, Inc." (sword.com)**; **acquiring Headspace (~$300M,
 2. **Predict + outcome-based pricing** — AI risk-detection + at-risk commercial model + independent-ish ROI; compelling to payers.
 3. **Breadth + consolidation** — MSK→pelvic→cardiometabolic→mental, supercharged by Kaia + Headspace.
 
+## Auditor corrections (101) — guard against convenient framing
+- **"No published CV accuracy" is a field norm, not a Sword-specific weakness** — Hinge has none either. It is only *our* opening if **we** both publish AND post good numbers, which is gated on an unrun X1.
+- **Kaia (acquired Jan 2026) brought its own phone-based markerless motion CV** — folding that in, the "thin CV" verdict is likely an **underestimate** of the combined entity.
+- **"1 CV patent" rests on a public search that hit 429/403 walls** — absence of *found* patents ≠ absence of capability; applied as caution to Hinge, must be applied symmetrically to Sword.
+- **The Thrive Pad depth path may be a STRENGTH, not a crutch** — our whole R1 problem is that single-RGB may not reach MDC; Sword's depth sensor may give them an already-*accurate* path while we bet on the harder, unproven phone-only one. (Credit stands: Phoenix voice AI is genuinely ahead; don't compete there.)
+
 ## Sword's 3 weakest (our openings)
-1. **CV immaturity vs hype** — "Vision AI" = a single Oct-2025 patent on a legacy IMU portfolio, leaning on the **Thrive Pad (depth)**; **no published CV accuracy.** The phone-only markerless story is thin.
+1. **CV immaturity vs hype** — "Vision AI" = a single Oct-2025 patent on a legacy IMU portfolio, leaning on the **Thrive Pad (depth)**; **no published CV accuracy.** The phone-only markerless story is thin. *(But see auditor corrections above: Kaia CV + the depth path temper this — do not over-read it as our opening.)*
 2. **Evidence quality** — overwhelmingly company-authored/observational; Milliman flagged residual confounding. Same credibility ceiling as Hinge.
 3. **AI-replacing-humans risk + execution** — "scale clinicians" thesis risks the human-care relationship (the #1 praise theme); recent Android ~3.1 + responsiveness complaints.
 
