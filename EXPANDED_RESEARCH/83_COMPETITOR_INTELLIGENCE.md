@@ -44,7 +44,13 @@ Single-camera, 5-movement assessment, "AI-driven hyper-personalized programming.
 - **Single-RGB-camera 3D accuracy** is the crux: VALD needed a *depth* camera (Azure Kinect) for its ~4.8° MAE; single-RGB 3D depth error is harder. This is the #1 technical-feasibility question → the CV-model workstream (86) must resolve whether MediaPipe-class RGB can hit clinical ROM thresholds, or whether we constrain to 2D-reliable movements / multi-angle.
 - **Sword** (AI-first, scaled, 43 studies/45 patents) is the serious competitor; its internals remain UNK (site blocked) — profile directly before final GO.
 
+## Sword Health — RESOLVED (via third-party sources)
+Core MSK **Thrive** + pelvic **Bloom** + wearable **Move** + mental-health **Mind** (2025). Founded Portugal 2015. Target: self-insured employers/payers/national health systems. **CV: both historical multi-sensor wearables AND now markerless camera "Vision AI/Vision AI+"** (markerless patent **US 12,456,204 B1**, 2025); "Digital Therapist = first FDA-listed." **Clinical model: clinician-led** (licensed clinician decides; PTs ~3×/wk) **+ "Phoenix" AI Care Specialist** (real-time in-session dialogue, 2024). **Scale: $40M round at $4B valuation (2025), >$300M raised; 500,000+ members, 6.5M AI sessions, 1,000+ enterprise clients, ~$1B costs avoided; ~$240M revenue (est).** Validation: npj RCT (n=140) + BMC/JPR/JMIR cohorts, but **mostly company-authored/single-arm**; Sword-commissioned **Milliman** review flagged *"residual confounding… may materially affect savings."* **→ the serious competitor; its evidence has the same COI/single-arm weakness as Hinge's.**
+
+## IncludeHealth → **LainaHealth** (rebranded) — RESOLVED
+**MSK-OS**: web/cloud MSK operating system for virtual PT + RTM; **B2B2C to health systems** (Yale New Haven, Christ Hospital, Cincinnati Children's, ProMedica) + **military (USAF TACFI $1.5M, AFWERX SBIR; no VA found)**. **CV: markerless, sensorless, ANY forward-facing camera, ON-DEVICE in-browser inference, PoseNet→MoveNet lineage fine-tuned for MSK, "near-device accuracy" by late-2023**; measures balance/strength/ROM. **No published numeric validation**; own admission the web model *"did not reach the fidelity of models built for dedicated hardware."* Funding ~$11M+ (small; far below Sword/Hinge). Differentiator: provider-enablement + on-device web CV. **→ independent corroboration of the single-RGB accuracy ceiling (85); MoveNet-on-device is the field path.**
+
 ## Gaps / next
-- Retry **Sword Health** + **IncludeHealth** via third-party/alternate sources (dispatched).
-- Fetch **Kaia JMIR 2021 motion-analysis validation** (jmir.org/2021/7/e26658) for method detail.
+- Kaia JMIR 2021 motion-analysis validation (jmir.org/2021/7/e26658) — method detail (optional).
+- Sword patent US 12,456,204 B1 full text (USPTO page 404'd).
 - These feed the superiority matrix (89) + GO/NO-GO (91).
