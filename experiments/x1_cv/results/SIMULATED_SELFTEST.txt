@@ -1,0 +1,5 @@
+X1 pipeline self-test (SIMULATED tier — NOT device/model accuracy)
+  [PASS] noise_free_recovery: ROM truth 100.000 vs recovered 100.000; reps 10/10; hold 0.07s
+  [PASS] error_propagation(noise=3deg): MAE 2.32, bias 0.35, SD 2.91, LoA95 [-5.4,6.1], ICC 0.996
+  [PASS] short_series_ok: frames=30, ROM=100.0
+RESULT: ALL PASS (3/3)

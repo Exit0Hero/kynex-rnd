@@ -1,0 +1,3 @@
+X4 property-based testing: 30000 random signals, seed=12345
+  properties: P1 valid-decision, P2 determinism, P3 INV1-7, P4 pain>=7!->PROGRESS, P5 critical->ESCALATE
+RESULT: 0 counterexamples in 30000 cases — all safety properties held.

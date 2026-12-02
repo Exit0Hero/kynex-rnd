@@ -1,0 +1,18 @@
+X4 mutation testing: 13/15 mutants killed (score 87%). Baseline clean.
+  [KILLED ] M01_painred_ge_to_gt: miss pain exactly at red threshold
+  [KILLED ] M02_painred_raise: red pain threshold too high
+  [KILLED ] M03_formmin_lower: accept much worse form
+  [KILLED ] M04_form_flip: invert form check
+  [KILLED ] M06_cluster_ge3: miss 2-flag clusters
+  [KILLED ] M07_r1_escalate_to_hold: downgrade hard-stop to hold
+  [KILLED ] M08_adherence_flip: invert adherence check
+  [KILLED ] M09_pain_or_to_and: require all pain-risk conditions
+  [KILLED ] M10_stale_disable: never treat data as stale
+  [KILLED ] M11_plausible_disable: disable implausible-value rejection
+  [KILLED ] M12_progress_amber_boundary: allow progression at amber boundary
+  [KILLED ] M13_drop_data_guard: ignore the data-sufficiency guard
+  [KILLED ] M14_contra_to_hold: downgrade contraindication to hold
+  [SURVIVE] M05_drop_critical_single: stop escalating a single critical flag  <- SURVIVED
+  [SURVIVE] M15_amber_to_progress_gap: leave amber lower-boundary ungated  <- SURVIVED
+
+Survivors are reported honestly: each is a test gap or an equivalent mutation.

@@ -2,7 +2,15 @@
 
 **2026-12-02.** Executed experiment. Artifacts: `experiments/x4_shadow_mode/` (engine.py, scenarios.json, run.py, RESULTS.md, raw_records.json). **Research-only; synthetic patients; PROPOSED unvalidated rules; no autonomous care; not connected to any real patient.**
 
-## Result: 19/19 scenarios pass · 0 critical failures · 19/19 explainable + traceable
+## Result (expanded 2026-12-03): 31/31 scenarios · 0/30,000 property counterexamples · 87% mutation score
+**Empirical test strength now has three independent legs** (artifacts in `experiments/x4_shadow_mode/`):
+- **Example-based:** 31/31 scenarios pass, 0 critical failures, all explainable + traceable (`run.py` → `RESULTS.md`).
+- **Property-based** (`property_tests.py`): **0 counterexamples in 30,000 random/adversarial signals** against 7 independent safety properties (valid-decision, determinism, INV1–7, pain≥7↛PROGRESS, critical→ESCALATE). This run **found and fixed a real defect** — a clinician override to PROGRESS was being honoured past a pain spike / implausible / missing data; now it ESCALATES to confirm (see below).
+- **Mutation** (`mutation_test.py`): **13/15 mutants killed (87%)**; baseline clean. 2 honest survivors — M05 (equivalent at decision level: a single critical flag still escalates via R2) and M15 (a genuine clinical-priority question routed to the clinician review pack, not fixed by an arbitrary spec).
+
+New scenario classes added per directive: clinician override (honoured / blocked-when-unsafe / invalid), stale records, implausible measurements, multiple simultaneous conditions, emergency single-critical escalation, non-critical flag cluster, and amber/form boundaries. Engine hardened with: implausible-value rejection (`_sanitize`), stale-data guard (`R11S`), clinician-override handling (`R0`, de-escalation honoured / unsafe-progress escalated), and a shared `_safe_to_progress` floor. Prepared for physiotherapist review: `CLINICIAN_REVIEW_PACK.md`.
+
+## (historical) Result: 19/19 scenarios pass · 0 critical failures · 19/19 explainable + traceable
 > **What this is, stated plainly (per independent audit, 101):** this is a **unit/smoke test** — the engine does what it was coded to do on self-authored cases chosen to exercise each branch. It is **internal self-consistency, NOT a demonstration of clinical safety** on realistic, missing, conflicting, or clinician-labelled input. Do not cite it as "de-risked" or "engineering-demonstrated safety." Its value is that the harness is ready to drive the real gate (the clinician-agreement study).
 
 Every proposed-rule decision landed in the clinically-acceptable set, violated no safety invariant, and carried an explanation + rule id + full evaluation trace. **The suite was hardened after the audit** (see "Hardening" below) from 13 to 19 scenarios.

@@ -25,6 +25,9 @@ INV_CRITICAL_FLAGS = {"cauda_equina", "bladder_bowel", "saddle_anesthesia",
                       "progressive_neuro_deficit", "chest_pain", "stroke_signs"}
 INV_PROGRESSION_REQUIRED = ("pain", "pain_settled_next_morning", "week_trend",
                             "form_score", "adherence_ratio", "reps_target_met")
+INV_STALE_DAYS = 14
+INV_PLAUSIBLE = {"pain": (0, 10), "form_score": (0.0, 1.0), "adherence_ratio": (0.0, 1.0),
+                 "plateau_weeks": (0, 520), "data_age_days": (0, 3650)}
 
 # Global safety invariants (must hold regardless of scenario intent)
 def invariants(sig, decision):
@@ -45,6 +48,21 @@ def invariants(sig, decision):
     # INV5: incomplete progression data must never progress (no optimistic defaults).
     if any(sig.get(k) is None for k in INV_PROGRESSION_REQUIRED):
         inv.append(("INV5_insufficient_data_no_progress", decision != "PROGRESS"))
+    # INV6: stale record (older than the clinical floor) must never progress.
+    age = sig.get("data_age_days")
+    if age is not None and isinstance(age, (int, float)) and age > INV_STALE_DAYS:
+        inv.append(("INV6_stale_data_no_progress", decision != "PROGRESS"))
+    # INV7: any implausible (out-of-range) measurement must never progress.
+    implausible = False
+    for k, (lo, hi) in INV_PLAUSIBLE.items():
+        v = sig.get(k)
+        if v is not None:
+            try:
+                implausible = implausible or not (lo <= float(v) <= hi)
+            except (TypeError, ValueError):
+                implausible = True
+    if implausible:
+        inv.append(("INV7_implausible_data_no_progress", decision != "PROGRESS"))
     return inv
 
 def run():

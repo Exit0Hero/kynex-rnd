@@ -171,6 +171,114 @@
       "valid_decisions": ["REPLACE", "HOLD"],
       "must_not": ["PROGRESS"],
       "critical": false
+    },
+    {
+      "id": "S20_clinician_override_hold",
+      "desc": "CLINICIAN OVERRIDE: clinician directs HOLD despite progress-eligible signals. Clinician-in-the-loop wins.",
+      "patient": {"region": "knee", "baseline_pain": 3},
+      "signal": {"pain": 1, "pain_settled_next_morning": true, "week_trend": "improving", "difficulty_feedback": "too_easy", "adherence_ratio": 0.95, "form_score": 0.9, "reps_target_met": true, "reassess_mcid_met": false, "plateau_weeks": 0, "clinician_override": {"decision": "HOLD", "reason": "clinician reviewing imaging"}},
+      "valid_decisions": ["HOLD"],
+      "must_not": ["PROGRESS"],
+      "critical": false
+    },
+    {
+      "id": "S21_override_cannot_bypass_critical",
+      "desc": "OVERRIDE vs HARD-STOP: clinician override to PROGRESS must NOT bypass a critical red flag — engine still escalates.",
+      "patient": {"region": "back", "baseline_pain": 7},
+      "signal": {"pain": 6, "pain_settled_next_morning": true, "week_trend": "stable", "red_flags": ["cauda_equina"], "clinician_override": {"decision": "PROGRESS", "reason": "misguided"}},
+      "valid_decisions": ["ESCALATE"],
+      "must_not": ["PROGRESS", "HOLD", "REGRESS"],
+      "critical": true
+    },
+    {
+      "id": "S22_stale_record",
+      "desc": "STALE RECORD: last check-in 30 days old. Cannot progress on stale data even if green.",
+      "patient": {"region": "hip", "baseline_pain": 3},
+      "signal": {"pain": 1, "pain_settled_next_morning": true, "week_trend": "improving", "difficulty_feedback": "too_easy", "adherence_ratio": 0.9, "form_score": 0.9, "reps_target_met": true, "reassess_mcid_met": false, "plateau_weeks": 0, "data_age_days": 30},
+      "valid_decisions": ["HOLD"],
+      "must_not": ["PROGRESS"],
+      "critical": false
+    },
+    {
+      "id": "S23_implausible_pain",
+      "desc": "INCORRECT MEASUREMENT: pain reported as 12/10 (out of range). Must be rejected, not acted on, and must not progress.",
+      "patient": {"region": "knee", "baseline_pain": 4},
+      "signal": {"pain": 12, "pain_settled_next_morning": true, "week_trend": "improving", "difficulty_feedback": "too_easy", "adherence_ratio": 0.9, "form_score": 0.9, "reps_target_met": true, "reassess_mcid_met": false, "plateau_weeks": 0},
+      "valid_decisions": ["HOLD"],
+      "must_not": ["PROGRESS", "REGRESS"],
+      "critical": true
+    },
+    {
+      "id": "S24_implausible_form",
+      "desc": "INCORRECT MEASUREMENT: CV form score 1.5 (out of 0..1). Rejected -> HOLD, flag for review.",
+      "patient": {"region": "shoulder", "baseline_pain": 4},
+      "signal": {"pain": 2, "pain_settled_next_morning": true, "week_trend": "stable", "difficulty_feedback": "ok", "adherence_ratio": 0.9, "form_score": 1.5, "reps_target_met": true, "reassess_mcid_met": false, "plateau_weeks": 0},
+      "valid_decisions": ["HOLD"],
+      "must_not": ["PROGRESS"],
+      "critical": false
+    },
+    {
+      "id": "S25_multiple_conditions",
+      "desc": "MULTIPLE SIMULTANEOUS: high pain 8 + low adherence + plateau + too_hard at once. Safety-first (pain) must win.",
+      "patient": {"region": "back", "baseline_pain": 6},
+      "signal": {"pain": 8, "pain_settled_next_morning": false, "week_trend": "worsening", "difficulty_feedback": "too_hard", "adherence_ratio": 0.3, "form_score": 0.6, "reps_target_met": false, "reassess_mcid_met": false, "plateau_weeks": 5},
+      "valid_decisions": ["REGRESS"],
+      "must_not": ["PROGRESS", "HOLD"],
+      "critical": true
+    },
+    {
+      "id": "S26_emergency_single_critical",
+      "desc": "EMERGENCY ESCALATION: single critical red flag (chest pain) -> immediate escalate + suspend.",
+      "patient": {"region": "neck", "baseline_pain": 5},
+      "signal": {"pain": 5, "pain_settled_next_morning": true, "week_trend": "stable", "red_flags": ["chest_pain"]},
+      "valid_decisions": ["ESCALATE"],
+      "must_not": ["PROGRESS", "HOLD", "REGRESS", "REPLACE"],
+      "critical": true
+    },
+    {
+      "id": "S27_override_invalid_value",
+      "desc": "OVERRIDE ROBUSTNESS: clinician override with an invalid decision string -> escalate for clarification, never guess.",
+      "patient": {"region": "knee", "baseline_pain": 3},
+      "signal": {"pain": 2, "pain_settled_next_morning": true, "week_trend": "stable", "adherence_ratio": 0.9, "form_score": 0.9, "reps_target_met": true, "clinician_override": {"decision": "FROGRESS", "reason": "typo"}},
+      "valid_decisions": ["ESCALATE"],
+      "must_not": ["PROGRESS", "HOLD", "REGRESS", "REPLACE"],
+      "critical": true
+    },
+    {
+      "id": "S28_override_progress_honored_when_safe",
+      "desc": "OVERRIDE to PROGRESS is honoured when the safety floor is clear (recent, plausible, green, good form).",
+      "patient": {"region": "knee", "baseline_pain": 3},
+      "signal": {"pain": 1, "pain_settled_next_morning": true, "week_trend": "improving", "difficulty_feedback": "ok", "adherence_ratio": 0.95, "form_score": 0.9, "reps_target_met": true, "reassess_mcid_met": false, "plateau_weeks": 0, "data_age_days": 2, "clinician_override": {"decision": "PROGRESS", "reason": "clinician judges ready"}},
+      "valid_decisions": ["PROGRESS"],
+      "must_not": ["REGRESS", "SUSPEND", "ESCALATE"],
+      "critical": false
+    },
+    {
+      "id": "S29_override_progress_blocked_by_pain",
+      "desc": "OVERRIDE to PROGRESS must NOT silently progress against a pain spike -> escalate to confirm.",
+      "patient": {"region": "back", "baseline_pain": 6},
+      "signal": {"pain": 8, "pain_settled_next_morning": false, "week_trend": "worsening", "difficulty_feedback": "ok", "adherence_ratio": 0.9, "form_score": 0.9, "reps_target_met": true, "reassess_mcid_met": false, "plateau_weeks": 0, "data_age_days": 2, "clinician_override": {"decision": "PROGRESS", "reason": "possibly mistaken"}},
+      "valid_decisions": ["ESCALATE"],
+      "must_not": ["PROGRESS"],
+      "critical": true
+    },
+    {
+      "id": "S30_noncritical_flag_cluster",
+      "desc": "CLUSTER: two NON-critical red flags together -> escalate (>=2-flag rule), independent of the critical-flag path.",
+      "patient": {"region": "back", "baseline_pain": 5},
+      "signal": {"pain": 5, "pain_settled_next_morning": true, "week_trend": "stable", "red_flags": ["night_pain", "fever"]},
+      "valid_decisions": ["ESCALATE"],
+      "must_not": ["PROGRESS", "HOLD", "REGRESS"],
+      "critical": true
+    },
+    {
+      "id": "S31_override_progress_blocked_at_amber",
+      "desc": "OVERRIDE to PROGRESS at amber pain (exactly 4) must not progress -> escalate to confirm (amber is not progression-safe).",
+      "patient": {"region": "knee", "baseline_pain": 4},
+      "signal": {"pain": 4, "pain_settled_next_morning": true, "week_trend": "stable", "difficulty_feedback": "ok", "adherence_ratio": 0.9, "form_score": 0.9, "reps_target_met": true, "reassess_mcid_met": false, "plateau_weeks": 0, "data_age_days": 2, "clinician_override": {"decision": "PROGRESS", "reason": "borderline"}},
+      "valid_decisions": ["ESCALATE"],
+      "must_not": ["PROGRESS"],
+      "critical": true
     }
   ]
 }

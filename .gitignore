@@ -91,3 +91,6 @@ playstore_*.png
 # Python caches
 __pycache__/
 *.pyc
+
+# X4 mutation-testing transient mutant modules
+_mutant_*.py

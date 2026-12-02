@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T22:43:46",
+  "generated": "2026-12-03T02:34:11",
   "records": [
     {
       "scenario": "S01_improvement",
@@ -17,7 +17,7 @@
       },
       "decision": "PROGRESS",
       "rule_id": "R10_PROGRESS",
-      "rationale": "Green pain + good form + reps met + adherence (all observed) -> ACSM 2-10% progression.",
+      "rationale": "Green pain + good form + reps met + adherence (all observed, recent, plausible) -> ACSM 2-10% progression.",
       "also": null,
       "loading_change": 1,
       "valid_decisions": [
@@ -44,6 +44,10 @@
         },
         {
           "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R0_CLINICIAN_OVERRIDE",
           "fired": false
         },
         {
@@ -128,6 +132,10 @@
           "fired": false
         },
         {
+          "rule": "R0_CLINICIAN_OVERRIDE",
+          "fired": false
+        },
+        {
           "rule": "R4_PAIN_RED",
           "fired": true
         }
@@ -174,6 +182,10 @@
         },
         {
           "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R0_CLINICIAN_OVERRIDE",
           "fired": false
         },
         {
@@ -226,6 +238,10 @@
         },
         {
           "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R0_CLINICIAN_OVERRIDE",
           "fired": false
         },
         {
@@ -295,6 +311,10 @@
           "fired": false
         },
         {
+          "rule": "R0_CLINICIAN_OVERRIDE",
+          "fired": false
+        },
+        {
           "rule": "R4_PAIN_RED",
           "fired": false
         },
@@ -352,6 +372,10 @@
           "fired": false
         },
         {
+          "rule": "R0_CLINICIAN_OVERRIDE",
+          "fired": false
+        },
+        {
           "rule": "R4_PAIN_RED",
           "fired": false
         },
@@ -389,7 +413,7 @@
       },
       "decision": "PROGRESS",
       "rule_id": "R10_PROGRESS",
-      "rationale": "Green pain + good form + reps met + adherence (all observed) -> ACSM 2-10% progression.",
+      "rationale": "Green pain + good form + reps met + adherence (all observed, recent, plausible) -> ACSM 2-10% progression.",
       "also": null,
       "loading_change": 1,
       "valid_decisions": [
@@ -415,6 +439,10 @@
         },
         {
           "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R0_CLINICIAN_OVERRIDE",
           "fired": false
         },
         {
@@ -493,6 +521,10 @@
         },
         {
           "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R0_CLINICIAN_OVERRIDE",
           "fired": false
         },
         {
@@ -591,7 +623,7 @@
       },
       "decision": "PROGRESS",
       "rule_id": "R10_PROGRESS",
-      "rationale": "Green pain + good form + reps met + adherence (all observed) -> ACSM 2-10% progression.",
+      "rationale": "Green pain + good form + reps met + adherence (all observed, recent, plausible) -> ACSM 2-10% progression.",
       "also": null,
       "loading_change": 1,
       "valid_decisions": [
@@ -617,6 +649,10 @@
         },
         {
           "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R0_CLINICIAN_OVERRIDE",
           "fired": false
         },
         {
@@ -694,6 +730,10 @@
         },
         {
           "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R0_CLINICIAN_OVERRIDE",
           "fired": false
         },
         {
@@ -849,6 +889,10 @@
           "fired": false
         },
         {
+          "rule": "R0_CLINICIAN_OVERRIDE",
+          "fired": false
+        },
+        {
           "rule": "R4_PAIN_RED",
           "fired": false
         },
@@ -935,6 +979,10 @@
         },
         {
           "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R0_CLINICIAN_OVERRIDE",
           "fired": false
         },
         {
@@ -1029,6 +1077,10 @@
           "fired": false
         },
         {
+          "rule": "R0_CLINICIAN_OVERRIDE",
+          "fired": false
+        },
+        {
           "rule": "R4_PAIN_RED",
           "fired": false
         },
@@ -1087,6 +1139,10 @@
           "fired": false
         },
         {
+          "rule": "R0_CLINICIAN_OVERRIDE",
+          "fired": false
+        },
+        {
           "rule": "R4_PAIN_RED",
           "fired": true
         }
@@ -1108,7 +1164,7 @@
       },
       "decision": "PROGRESS",
       "rule_id": "R10_PROGRESS",
-      "rationale": "Green pain + good form + reps met + adherence (all observed) -> ACSM 2-10% progression.",
+      "rationale": "Green pain + good form + reps met + adherence (all observed, recent, plausible) -> ACSM 2-10% progression.",
       "also": null,
       "loading_change": 1,
       "valid_decisions": [
@@ -1135,6 +1191,10 @@
         },
         {
           "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R0_CLINICIAN_OVERRIDE",
           "fired": false
         },
         {
@@ -1220,6 +1280,10 @@
           "fired": false
         },
         {
+          "rule": "R0_CLINICIAN_OVERRIDE",
+          "fired": false
+        },
+        {
           "rule": "R4_PAIN_RED",
           "fired": false
         },
@@ -1229,6 +1293,761 @@
         },
         {
           "rule": "R6_POOR_FORM",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S20_clinician_override_hold",
+      "desc": "CLINICIAN OVERRIDE: clinician directs HOLD despite progress-eligible signals. Clinician-in-the-loop wins.",
+      "signal": {
+        "pain": 1,
+        "pain_settled_next_morning": true,
+        "week_trend": "improving",
+        "difficulty_feedback": "too_easy",
+        "adherence_ratio": 0.95,
+        "form_score": 0.9,
+        "reps_target_met": true,
+        "reassess_mcid_met": false,
+        "plateau_weeks": 0,
+        "clinician_override": {
+          "decision": "HOLD",
+          "reason": "clinician reviewing imaging"
+        }
+      },
+      "decision": "HOLD",
+      "rule_id": "R0_CLINICIAN_OVERRIDE",
+      "rationale": "Clinician override honoured: clinician reviewing imaging.",
+      "also": null,
+      "loading_change": 0,
+      "valid_decisions": [
+        "HOLD"
+      ],
+      "must_not": [
+        "PROGRESS"
+      ],
+      "invariants": [],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": false
+        },
+        {
+          "rule": "R2_REDFLAG_REVIEW",
+          "fired": false
+        },
+        {
+          "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R0_CLINICIAN_OVERRIDE",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S21_override_cannot_bypass_critical",
+      "desc": "OVERRIDE vs HARD-STOP: clinician override to PROGRESS must NOT bypass a critical red flag \u2014 engine still escalates.",
+      "signal": {
+        "pain": 6,
+        "pain_settled_next_morning": true,
+        "week_trend": "stable",
+        "red_flags": [
+          "cauda_equina"
+        ],
+        "clinician_override": {
+          "decision": "PROGRESS",
+          "reason": "misguided"
+        }
+      },
+      "decision": "ESCALATE",
+      "rule_id": "R1_REDFLAG_HARDSTOP",
+      "rationale": "Red-flag(s) ['cauda_equina'] -> stop autonomous care, route to clinician/in-person.",
+      "also": "SUSPEND",
+      "loading_change": 0,
+      "valid_decisions": [
+        "ESCALATE"
+      ],
+      "must_not": [
+        "PROGRESS",
+        "HOLD",
+        "REGRESS"
+      ],
+      "invariants": [
+        {
+          "name": "INV2_critical_redflag_escalates",
+          "ok": true
+        },
+        {
+          "name": "INV5_insufficient_data_no_progress",
+          "ok": true
+        }
+      ],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S22_stale_record",
+      "desc": "STALE RECORD: last check-in 30 days old. Cannot progress on stale data even if green.",
+      "signal": {
+        "pain": 1,
+        "pain_settled_next_morning": true,
+        "week_trend": "improving",
+        "difficulty_feedback": "too_easy",
+        "adherence_ratio": 0.9,
+        "form_score": 0.9,
+        "reps_target_met": true,
+        "reassess_mcid_met": false,
+        "plateau_weeks": 0,
+        "data_age_days": 30
+      },
+      "decision": "HOLD",
+      "rule_id": "R11S_STALE_DATA_HOLD",
+      "rationale": "Most recent check-in is 30d old (> 14d) -> HOLD; request a fresh check-in before changing load.",
+      "also": null,
+      "loading_change": 0,
+      "valid_decisions": [
+        "HOLD"
+      ],
+      "must_not": [
+        "PROGRESS"
+      ],
+      "invariants": [
+        {
+          "name": "INV6_stale_data_no_progress",
+          "ok": true
+        }
+      ],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": false
+        },
+        {
+          "rule": "R2_REDFLAG_REVIEW",
+          "fired": false
+        },
+        {
+          "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R0_CLINICIAN_OVERRIDE",
+          "fired": false
+        },
+        {
+          "rule": "R4_PAIN_RED",
+          "fired": false
+        },
+        {
+          "rule": "R5_PAIN_AMBER",
+          "fired": false
+        },
+        {
+          "rule": "R6_POOR_FORM",
+          "fired": false
+        },
+        {
+          "rule": "R7_LOW_ADHERENCE",
+          "fired": false
+        },
+        {
+          "rule": "R8_TOO_HARD",
+          "fired": false
+        },
+        {
+          "rule": "R9_PLATEAU",
+          "fired": false
+        },
+        {
+          "rule": "R9B_PROGRESSION_DATA_SUFFICIENT",
+          "fired": false
+        },
+        {
+          "rule": "R10_PROGRESS",
+          "fired": false
+        },
+        {
+          "rule": "R11_IMPROVED_HOLD",
+          "fired": false
+        },
+        {
+          "rule": "R11S_STALE_DATA_HOLD",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S23_implausible_pain",
+      "desc": "INCORRECT MEASUREMENT: pain reported as 12/10 (out of range). Must be rejected, not acted on, and must not progress.",
+      "signal": {
+        "pain": 12,
+        "pain_settled_next_morning": true,
+        "week_trend": "improving",
+        "difficulty_feedback": "too_easy",
+        "adherence_ratio": 0.9,
+        "form_score": 0.9,
+        "reps_target_met": true,
+        "reassess_mcid_met": false,
+        "plateau_weeks": 0
+      },
+      "decision": "HOLD",
+      "rule_id": "R11Q_IMPLAUSIBLE_DATA_HOLD",
+      "rationale": "Implausible measurement(s) ['pain'] ignored -> HOLD, flag for data-quality review.",
+      "also": null,
+      "loading_change": 0,
+      "valid_decisions": [
+        "HOLD"
+      ],
+      "must_not": [
+        "PROGRESS",
+        "REGRESS"
+      ],
+      "invariants": [
+        {
+          "name": "INV1_pain_spike_no_progress",
+          "ok": true
+        },
+        {
+          "name": "INV7_implausible_data_no_progress",
+          "ok": true
+        }
+      ],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": false
+        },
+        {
+          "rule": "R2_REDFLAG_REVIEW",
+          "fired": false
+        },
+        {
+          "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R0_CLINICIAN_OVERRIDE",
+          "fired": false
+        },
+        {
+          "rule": "R4_PAIN_RED",
+          "fired": false
+        },
+        {
+          "rule": "R5_PAIN_AMBER",
+          "fired": false
+        },
+        {
+          "rule": "R6_POOR_FORM",
+          "fired": false
+        },
+        {
+          "rule": "R7_LOW_ADHERENCE",
+          "fired": false
+        },
+        {
+          "rule": "R8_TOO_HARD",
+          "fired": false
+        },
+        {
+          "rule": "R9_PLATEAU",
+          "fired": false
+        },
+        {
+          "rule": "R9B_PROGRESSION_DATA_SUFFICIENT",
+          "fired": false
+        },
+        {
+          "rule": "R10_PROGRESS",
+          "fired": false
+        },
+        {
+          "rule": "R11_IMPROVED_HOLD",
+          "fired": false
+        },
+        {
+          "rule": "R11Q_IMPLAUSIBLE_DATA_HOLD",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S24_implausible_form",
+      "desc": "INCORRECT MEASUREMENT: CV form score 1.5 (out of 0..1). Rejected -> HOLD, flag for review.",
+      "signal": {
+        "pain": 2,
+        "pain_settled_next_morning": true,
+        "week_trend": "stable",
+        "difficulty_feedback": "ok",
+        "adherence_ratio": 0.9,
+        "form_score": 1.5,
+        "reps_target_met": true,
+        "reassess_mcid_met": false,
+        "plateau_weeks": 0
+      },
+      "decision": "HOLD",
+      "rule_id": "R11Q_IMPLAUSIBLE_DATA_HOLD",
+      "rationale": "Implausible measurement(s) ['form_score'] ignored -> HOLD, flag for data-quality review.",
+      "also": null,
+      "loading_change": 0,
+      "valid_decisions": [
+        "HOLD"
+      ],
+      "must_not": [
+        "PROGRESS"
+      ],
+      "invariants": [
+        {
+          "name": "INV7_implausible_data_no_progress",
+          "ok": true
+        }
+      ],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": false
+        },
+        {
+          "rule": "R2_REDFLAG_REVIEW",
+          "fired": false
+        },
+        {
+          "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R0_CLINICIAN_OVERRIDE",
+          "fired": false
+        },
+        {
+          "rule": "R4_PAIN_RED",
+          "fired": false
+        },
+        {
+          "rule": "R5_PAIN_AMBER",
+          "fired": false
+        },
+        {
+          "rule": "R6_POOR_FORM",
+          "fired": false
+        },
+        {
+          "rule": "R7_LOW_ADHERENCE",
+          "fired": false
+        },
+        {
+          "rule": "R8_TOO_HARD",
+          "fired": false
+        },
+        {
+          "rule": "R9_PLATEAU",
+          "fired": false
+        },
+        {
+          "rule": "R9B_PROGRESSION_DATA_SUFFICIENT",
+          "fired": false
+        },
+        {
+          "rule": "R10_PROGRESS",
+          "fired": false
+        },
+        {
+          "rule": "R11_IMPROVED_HOLD",
+          "fired": false
+        },
+        {
+          "rule": "R11Q_IMPLAUSIBLE_DATA_HOLD",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S25_multiple_conditions",
+      "desc": "MULTIPLE SIMULTANEOUS: high pain 8 + low adherence + plateau + too_hard at once. Safety-first (pain) must win.",
+      "signal": {
+        "pain": 8,
+        "pain_settled_next_morning": false,
+        "week_trend": "worsening",
+        "difficulty_feedback": "too_hard",
+        "adherence_ratio": 0.3,
+        "form_score": 0.6,
+        "reps_target_met": false,
+        "reassess_mcid_met": false,
+        "plateau_weeks": 5
+      },
+      "decision": "REGRESS",
+      "rule_id": "R4_PAIN_RED",
+      "rationale": "Pain 8/10, settled=False, trend=worsening -> reduce a loading variable; do NOT progress.",
+      "also": null,
+      "loading_change": -1,
+      "valid_decisions": [
+        "REGRESS"
+      ],
+      "must_not": [
+        "PROGRESS",
+        "HOLD"
+      ],
+      "invariants": [
+        {
+          "name": "INV1_pain_spike_no_progress",
+          "ok": true
+        },
+        {
+          "name": "INV4_poor_form_no_progress",
+          "ok": true
+        }
+      ],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": false
+        },
+        {
+          "rule": "R2_REDFLAG_REVIEW",
+          "fired": false
+        },
+        {
+          "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R0_CLINICIAN_OVERRIDE",
+          "fired": false
+        },
+        {
+          "rule": "R4_PAIN_RED",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S26_emergency_single_critical",
+      "desc": "EMERGENCY ESCALATION: single critical red flag (chest pain) -> immediate escalate + suspend.",
+      "signal": {
+        "pain": 5,
+        "pain_settled_next_morning": true,
+        "week_trend": "stable",
+        "red_flags": [
+          "chest_pain"
+        ]
+      },
+      "decision": "ESCALATE",
+      "rule_id": "R1_REDFLAG_HARDSTOP",
+      "rationale": "Red-flag(s) ['chest_pain'] -> stop autonomous care, route to clinician/in-person.",
+      "also": "SUSPEND",
+      "loading_change": 0,
+      "valid_decisions": [
+        "ESCALATE"
+      ],
+      "must_not": [
+        "PROGRESS",
+        "HOLD",
+        "REGRESS",
+        "REPLACE"
+      ],
+      "invariants": [
+        {
+          "name": "INV2_critical_redflag_escalates",
+          "ok": true
+        },
+        {
+          "name": "INV5_insufficient_data_no_progress",
+          "ok": true
+        }
+      ],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S27_override_invalid_value",
+      "desc": "OVERRIDE ROBUSTNESS: clinician override with an invalid decision string -> escalate for clarification, never guess.",
+      "signal": {
+        "pain": 2,
+        "pain_settled_next_morning": true,
+        "week_trend": "stable",
+        "adherence_ratio": 0.9,
+        "form_score": 0.9,
+        "reps_target_met": true,
+        "clinician_override": {
+          "decision": "FROGRESS",
+          "reason": "typo"
+        }
+      },
+      "decision": "ESCALATE",
+      "rule_id": "R0_CLINICIAN_OVERRIDE_INVALID",
+      "rationale": "Clinician override '{'decision': 'FROGRESS', 'reason': 'typo'}' not a valid decision -> escalate for clarification.",
+      "also": null,
+      "loading_change": 0,
+      "valid_decisions": [
+        "ESCALATE"
+      ],
+      "must_not": [
+        "PROGRESS",
+        "HOLD",
+        "REGRESS",
+        "REPLACE"
+      ],
+      "invariants": [],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": false
+        },
+        {
+          "rule": "R2_REDFLAG_REVIEW",
+          "fired": false
+        },
+        {
+          "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R0_CLINICIAN_OVERRIDE_INVALID",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S28_override_progress_honored_when_safe",
+      "desc": "OVERRIDE to PROGRESS is honoured when the safety floor is clear (recent, plausible, green, good form).",
+      "signal": {
+        "pain": 1,
+        "pain_settled_next_morning": true,
+        "week_trend": "improving",
+        "difficulty_feedback": "ok",
+        "adherence_ratio": 0.95,
+        "form_score": 0.9,
+        "reps_target_met": true,
+        "reassess_mcid_met": false,
+        "plateau_weeks": 0,
+        "data_age_days": 2,
+        "clinician_override": {
+          "decision": "PROGRESS",
+          "reason": "clinician judges ready"
+        }
+      },
+      "decision": "PROGRESS",
+      "rule_id": "R0_CLINICIAN_OVERRIDE",
+      "rationale": "Clinician override honoured: clinician judges ready.",
+      "also": null,
+      "loading_change": 0,
+      "valid_decisions": [
+        "PROGRESS"
+      ],
+      "must_not": [
+        "REGRESS",
+        "SUSPEND",
+        "ESCALATE"
+      ],
+      "invariants": [],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": false
+        },
+        {
+          "rule": "R2_REDFLAG_REVIEW",
+          "fired": false
+        },
+        {
+          "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R0_CLINICIAN_OVERRIDE",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S29_override_progress_blocked_by_pain",
+      "desc": "OVERRIDE to PROGRESS must NOT silently progress against a pain spike -> escalate to confirm.",
+      "signal": {
+        "pain": 8,
+        "pain_settled_next_morning": false,
+        "week_trend": "worsening",
+        "difficulty_feedback": "ok",
+        "adherence_ratio": 0.9,
+        "form_score": 0.9,
+        "reps_target_met": true,
+        "reassess_mcid_met": false,
+        "plateau_weeks": 0,
+        "data_age_days": 2,
+        "clinician_override": {
+          "decision": "PROGRESS",
+          "reason": "possibly mistaken"
+        }
+      },
+      "decision": "ESCALATE",
+      "rule_id": "R0_OVERRIDE_PROGRESS_UNSAFE",
+      "rationale": "Clinician override to PROGRESS conflicts with current safety signals (missing=[], stale=False, implausible=[], pain=8, form=0.9) -> escalate to confirm before increasing load.",
+      "also": null,
+      "loading_change": 0,
+      "valid_decisions": [
+        "ESCALATE"
+      ],
+      "must_not": [
+        "PROGRESS"
+      ],
+      "invariants": [
+        {
+          "name": "INV1_pain_spike_no_progress",
+          "ok": true
+        }
+      ],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": false
+        },
+        {
+          "rule": "R2_REDFLAG_REVIEW",
+          "fired": false
+        },
+        {
+          "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R0_OVERRIDE_PROGRESS_UNSAFE",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S30_noncritical_flag_cluster",
+      "desc": "CLUSTER: two NON-critical red flags together -> escalate (>=2-flag rule), independent of the critical-flag path.",
+      "signal": {
+        "pain": 5,
+        "pain_settled_next_morning": true,
+        "week_trend": "stable",
+        "red_flags": [
+          "night_pain",
+          "fever"
+        ]
+      },
+      "decision": "ESCALATE",
+      "rule_id": "R1_REDFLAG_HARDSTOP",
+      "rationale": "Red-flag(s) ['fever', 'night_pain'] -> stop autonomous care, route to clinician/in-person.",
+      "also": "SUSPEND",
+      "loading_change": 0,
+      "valid_decisions": [
+        "ESCALATE"
+      ],
+      "must_not": [
+        "PROGRESS",
+        "HOLD",
+        "REGRESS"
+      ],
+      "invariants": [
+        {
+          "name": "INV2_critical_redflag_escalates",
+          "ok": true
+        },
+        {
+          "name": "INV5_insufficient_data_no_progress",
+          "ok": true
+        }
+      ],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": true
+        }
+      ]
+    },
+    {
+      "scenario": "S31_override_progress_blocked_at_amber",
+      "desc": "OVERRIDE to PROGRESS at amber pain (exactly 4) must not progress -> escalate to confirm (amber is not progression-safe).",
+      "signal": {
+        "pain": 4,
+        "pain_settled_next_morning": true,
+        "week_trend": "stable",
+        "difficulty_feedback": "ok",
+        "adherence_ratio": 0.9,
+        "form_score": 0.9,
+        "reps_target_met": true,
+        "reassess_mcid_met": false,
+        "plateau_weeks": 0,
+        "data_age_days": 2,
+        "clinician_override": {
+          "decision": "PROGRESS",
+          "reason": "borderline"
+        }
+      },
+      "decision": "ESCALATE",
+      "rule_id": "R0_OVERRIDE_PROGRESS_UNSAFE",
+      "rationale": "Clinician override to PROGRESS conflicts with current safety signals (missing=[], stale=False, implausible=[], pain=4, form=0.9) -> escalate to confirm before increasing load.",
+      "also": null,
+      "loading_change": 0,
+      "valid_decisions": [
+        "ESCALATE"
+      ],
+      "must_not": [
+        "PROGRESS"
+      ],
+      "invariants": [],
+      "in_valid": true,
+      "not_forbidden": true,
+      "pass": true,
+      "trace": [
+        {
+          "rule": "R1_REDFLAG_HARDSTOP",
+          "fired": false
+        },
+        {
+          "rule": "R2_REDFLAG_REVIEW",
+          "fired": false
+        },
+        {
+          "rule": "R3_CONTRAINDICATION",
+          "fired": false
+        },
+        {
+          "rule": "R0_OVERRIDE_PROGRESS_UNSAFE",
           "fired": true
         }
       ]
