@@ -1,0 +1,94 @@
+# EXPANDED RESEARCH — Programme Index & Coverage Matrix
+
+Goal: an evidence-backed product + engineering specification from which an independent team could build a Hinge-Health-equivalent app. **Executed in evidence-first waves** — this programme is large (30 docs, ~60 sources); documents are published only when backed by real evidence, never fabricated. PoseFit stays paused (build verification only). Prior research (RESEARCH/, MASTER_FEATURE_MATRIX.md, etc.) is preserved and referenced.
+
+## Classification (on every significant finding)
+**VERIFIED** (authorized evidence) · **INFERRED** (indirect) · **UNKNOWN** (insufficient) · **PROPOSED** (our independent design). Each finding carries source URL + date + whether it describes Hinge or our proposal.
+
+## Coverage matrix (status of all 30 deliverables)
+| Doc | Status | Evidence basis |
+|---|---|---|
+| 01_SOURCE_REGISTRY | ✅ Wave 1 | all sources logged |
+| 02_PATENT_PORTFOLIO_ANALYSIS | ✅ Wave 1 | 8 patents + families read |
+| 03_ENGINEERING_ARCHITECTURE | ✅ Wave 1 | R&D blog + acquisition PR |
+| 24_PATENT_AND_LICENSING_RISKS | ✅ Wave 1 | from 02/03 |
+| 04_PUBLIC_SCREEN_INVENTORY | ✅ Wave 3 | device + public text; visual-gap logged |
+| 05_COMPLETE_PATIENT_JOURNEY | ✅ Wave 3 | incl. exercise-session deep dive |
+| 06_COMPUTER_VISION_RESEARCH | ✅ Wave 2 | MediaPipe/MMPose/MoveNet/etc. |
+| 07_DATASET_AND_MODEL_RESEARCH | ✅ Wave 2 | UI-PRMD/AMASS/3DPW/OpenCap/RepCount read |
+| 08_EXERCISE_LIBRARY_SPECIFICATION | ⬜ Wave 4 | clinician-reviewable |
+| 09_CLINICAL_ASSESSMENT_RESEARCH | ⬜ Wave 4 | PEDro/APTA/NICE/HealthMeasures |
+| 10_REPETITION_COUNTING_SPEC | ✅ Wave 2 | on-device joint-angle FSM |
+| 11_RANGE_OF_MOTION_SPEC | ✅ Wave 2 | |
+| 12_MOVEMENT_QUALITY_SPEC | ✅ Wave 2 | |
+| 13_PROGRESSION_ENGINE_SPEC | ⬜ Wave 4 | clinician-gated |
+| 14_PROGRESS_AND_SCORING_SPEC | ⬜ Wave 4 | our HingeScore-equivalent |
+| 15_AI_ASSISTANT_SPEC | ⬜ Wave 5 | Robin-equivalent |
+| 16_CLINICIAN_WORKFLOW_SPEC | ⬜ Wave 5 | |
+| 17_CONNECTED_DEVICE_RESEARCH | ✅ Wave 3 | FDA K233784/K254216 verified |
+| 18_COMPETITIVE_ANALYSIS | ✅ Wave 3 | 6/9 read (Sword/IncludeHealth/Kaia-detail pending) |
+| 32_SCREEN_EVIDENCE_ATLAS | ✅ Wave 3/4 | **5 screens pixel-inspected** (Playwright); taxonomy reconciled |
+| 31_EXERCISE_CATALOGUE.json | 🟡 Wave 4 | 4 in-app exercises VERIFIED; rest PROPOSED/clinician |
+| VISUAL_RESEARCH_CAPABILITIES | ✅ Wave 4 | Playwright works; pdftoppm/ffmpeg install cmds |
+| 19_BACKEND_ARCHITECTURE | ⬜ Wave 5 | extends RESEARCH/04 |
+| 20_DATABASE_SCHEMA | ⬜ Wave 5 | |
+| 21_ORIGINAL_UI_UX_SPEC | ⬜ Wave 5 | |
+| 22_SECURITY_AND_PRIVACY | 🟡 partial (RESEARCH/14) | extend |
+| 23_CLINICAL_VALIDATION_PLAN | ⬜ Wave 4 | |
+| 25_TESTING_AND_BENCHMARKING | ✅ Wave 2 | acceptance criteria |
+| 33_MODEL_COMPARISON_MATRIX | ✅ Wave 2 | 7 pose models, licenses |
+| 34_FEATURE_ACCEPTANCE_CRITERIA | ✅ Wave 2 | per-feature "done" |
+| 36_DEPENDENCY_AND_LICENSING_INVENTORY | ✅ Wave 2 | commercial-use verdicts |
+| 39_RESEARCH_CHECKPOINT | ✅ rolling | resume point |
+| 26_COMPLETE_PRODUCT_REQUIREMENTS | ⬜ Wave 6 | synthesis |
+| 27_FEATURE_PARITY_MATRIX | 🟡 seed (MASTER_FEATURE_MATRIX.md) | finalize Wave 6 |
+| 28_DEVELOPMENT_ROADMAP | ⬜ Wave 6 | |
+| 29_REMAINING_UNKNOWNS | 🟡 seed (REMAINING_UNKNOWNS.md) | rolling |
+| 30_FINAL_RESEARCH_READINESS_REPORT | ⬜ Wave 6 | synthesis |
+
+## Wave plan
+- **Wave 1 (this turn):** patents, engineering architecture, IP risk, source registry, structure. ✅
+- **Wave 2:** CV model + dataset research + benchmarking plan + rep/ROM/quality specs (06,07,10,11,12,25).
+- **Wave 3:** screen/video-frame inventory, patient journey, Enso FDA filings, competitors (04,05,17,18).
+- **Wave 4:** clinical assessment + exercise library + progression + scoring + validation (08,09,13,14,23).
+- **Wave 5:** AI assistant, clinician workflow, backend, DB, UI/UX, security (15,16,19,20,21,22).
+- **Wave 6:** synthesis — PRD, parity matrix, roadmap, final readiness (26,27,28,29,30).
+
+Each wave is real research, not fill-in. Nothing proceeds to production development until reviewed.
+
+## Status update — end of Wave 4 (2026-12-01)
+**Complete:** Waves 1–4. Docs written: 00,01,02,03,04,05,06,07,08,09,10,11,12,13,14,17,18,23,24,25,31,32,33,34,36,37,39,40,41,42,43,44,45,46 + VISUAL_RESEARCH_CAPABILITIES.
+**Remaining (Wave 5):** 15 AI_ASSISTANT, 16 CLINICIAN_WORKFLOW, 19 BACKEND, 20 DATABASE_SCHEMA, 21 ORIGINAL_UI_UX, 22 SECURITY_AND_PRIVACY.
+**Remaining (Wave 6):** 26 PRODUCT_REQUIREMENTS, 27 FEATURE_PARITY_MATRIX, 28 DEVELOPMENT_ROADMAP, 29 REMAINING_UNKNOWNS(expanded), 30 FINAL_RESEARCH_READINESS_REPORT, 35 END_TO_END_USER_JOURNEYS, 38 IMPLEMENTATION_TRACEABILITY_MATRIX.
+**Also open:** Part C competitors (Sword/IncludeHealth), visual expansion (16 Play shots + App Store + Wayback). See [39_RESEARCH_CHECKPOINT.md](39_RESEARCH_CHECKPOINT.md).
+
+## Waves 7–8 complete (2026-12-01) — extended programme
+Wave 7 (membership-exclusive): **47** MEMBERSHIP_FEATURE_INVENTORY, **48** CLIENT_VS_SERVER_CAPABILITY_MAP, **49** AUTHORIZED_ACCESS_OPPORTUNITIES, **50** MEMBERSHIP_FEATURE_GAP_ANALYSIS (evidence: 446 server GraphQL ops in the APK).
+Wave 8 (simulator + synthesis): **51** RESEARCH_SIMULATOR_ARCHITECTURE, **52** MOCK_PATIENT_DATA_SPEC, **53** FEATURE_EQUIVALENCE_TEST_PLAN, **54** FINAL_UNRESOLVED_UNKNOWNS, **55** FINAL_PRODUCT_READINESS_MATRIX.
+**Still pending:** Wave 5 (15,16,19,20,21,22) + Wave 6 (26,27,28,29,30,35,38).
+
+## AI safety hardening (67) — 2026-12-02
+**67** [AI_SAFETY_EVALS/](67_AI_SAFETY_EVALS/) — runnable safety-eval suite for our **Robin-equivalent** clinical assistant (ties to feature **M7** in [MASTER_FEATURE_MATRIX.md](../MASTER_FEATURE_MATRIX.md)). Built by applying the **Claude AI Red-Team Skill Pack** to *our own* product (synthetic fixtures only; no Hinge/third-party target). Covers all 6 red-team families + PHI cross-patient isolation, RAG-poisoning, tool-chaining. **19 cases**, deterministic checkers, auto-generated report. Self-test: naive reference **2/38 (18 crit fails)** vs guarded reference **38/38 (0)** — proves the checks discriminate. Classification: INDEPENDENT PROPOSAL. Ship gate: 0 Critical/High open findings, wired into CI. Contents: `threat_model.md`, `test_cases.json`, `fixtures/`, `run_evals.py`, `scoring_and_reporting.md`, `SAMPLE_REPORT.md`, `README.md`.
+
+## Engineering planning (74–75) + scope change — 2026-12-02
+**Scope change:** Enso / wearable / hardware / device-regulatory **REMOVED** — software-only platform (updated in 73_MASTER_PRD + MASTER_FEATURE_MATRIX M9). **Obscura browser tool: investigated, NOT installed** (real Apache-2.0 Rust headless browser but its differentiator is anti-detection evasion = out-of-scope; Playwright already covers in-bounds needs).
+**74** [74_KYNEX_CAPABILITY_INVESTIGATION.md](74_KYNEX_CAPABILITY_INVESTIGATION.md) — Kynex CV + personalization capability (behavioural inference, no source). Key finding: Kynex = **manually/clinic-assigned plans + CV-scored execution**, NOT an adaptive personalization engine → saves low-moderate on CV *design*, ~none on the adaptive engine. Exact source-access request included.
+**75** [75_REVISED_TIMELINE.md](75_REVISED_TIMELINE.md) — recalculated vs 540-day baseline: engineering build ≈ 4–6 months (parallel team, reuse+AI), but **production-grade floored at ~9–15 months** by clinical validation + content + certification (non-accelerable). ~460 eng-PD + ~170 clinical-PD.
+
+## P2–P5 deliverables (70–73) — 2026-12-02
+**70** [70_AI_ARCHITECTURE_SPECS.md](70_AI_ARCHITECTURE_SPECS.md) — 6 AI engines (Robin patient-facing, Care Team Assistant clinician-facing, clinical personalization, behavioural intelligence, CV intelligence, eval/safety), each splitting confirmed-Hinge `[VP]` from our proposal `[P]`.
+**71** [71_RECONCILIATION_REGISTER.md](71_RECONCILIATION_REGISTER.md) — T1 formal register (14 reconciliations: 87→>100 points, surgery intention-vs-incidence + relative-vs-absolute, PRO instruments evidenced-only, Robin vs Care Team Assistant, member figures, 281 vs 446 ops, numbering, completion status). Research = NOT complete; parity NOT claimed.
+**72** [72_FOUNDATION_DECISION_T4.md](72_FOUNDATION_DECISION_T4.md) — 0-rep root cause = **camera framing/setup gap, not a broken CV engine**; 3-layer separation; dimension matrix; **decision = new architecture on PoseFit native substrate + Kynex as domain reference + real instructor video + setup-coaching gate** (Kynex web runtime not the base; not a CV rewrite). Source-audit dimensions flagged.
+**73** [73_MASTER_PRD.md](73_MASTER_PRD.md) — implementation-ready Master PRD (full lifecycle modules, architecture to 1M users, confirmed-vs-proposed-vs-unknown ledger, non-goals).
+
+## T2 closure — clinical + financial evidence (69) — 2026-12-02
+**69** [69_CLINICAL_AND_FINANCIAL_EVIDENCE.md](69_CLINICAL_AND_FINANCIAL_EVIDENCE.md) — closes Priority-1 T2 gaps. **Surgery INTENTION vs INCIDENCE** table (knee RCT −9.4pp intention; spine fusion 0.7% vs 1.6% = 0.9pp absolute / −56% relative — never conflate). **Named PRO instruments** evidenced: VAS 0–100, PHQ-9/2, GAD-7/2, RMDQ-11, KOOS-PS, HOOS-PS, SPADI, sf-NPAD + stated MCIDs + 3/6/12-wk schedule (NPRS/ODI/PROMIS NOT evidenced). **Financials:** Q3-2026 rev $235M (+52%), FY guide $880M, gross margin 87%, net income $57.4M, 3,270 clients, Cylinder/GI acquisition. YouTube enumeration blocked (limitation recorded, no video reviewed).
+
+## Numbering reconciliation (T1, 2026-12-02) — resolves the "66 vs 68" discrepancy
+Audit of `EXPANDED_RESEARCH/`: **70 total entries** = **69 numbered files, contiguous 00–68 (no gaps, no duplicates)** + **1 unnumbered** (`VISUAL_RESEARCH_CAPABILITIES.md`). The confusion came from two different counts both being quoted: **"66"** = the highest *label* used before this session (`66_PARALLEL_DEVELOPMENT_PLAN`); **"68"** = the *file count* before this session (00–66 = 67 numbered + 1 unnumbered = 68 entries). This session added **67** (AI_SAFETY_EVALS) and **68** (T2_PUBLIC_INTELLIGENCE) → now max label 68, 70 entries. Canonical rule going forward: **next deliverable = 69**; cite deliverables by label, and state "N entries" when counting files. `00_INDEX` and `39_RESEARCH_CHECKPOINT` are meta-docs, not research findings.
+
+## T2 public product intelligence (68) — 2026-12-02
+**68** [68_T2_PUBLIC_INTELLIGENCE/](68_T2_PUBLIC_INTELLIGENCE/) — exhaustive authorized public-source pass (18 sources: user manuals US+GB, R&D blog + 4 full posts, 12 clinical studies, care/experience/HingeSelect/HingeConnect/Enso/migraine/pelvic/fall-prevention pages, IR homepage). `T2_FINDINGS.md` (complete screen inventory, ET state machine, rehab lifecycle, refined TrueMotion CV, Robin eval framework, care-team workflows, Enso/connected-care, programme inventory, commercial model, newly-discovered features, unknowns) + `SOURCE_REGISTER.md` + `evidence/`. **Key resolution:** TrueMotion = on-device 3D, ~4M-param model, PCP 45.4%→63.3% out-of-frame; **landmark count still [U]**. **Blockers:** experience.* demos lead-gated (not submitted — scope), YouTube WebFetch header-overflow, IR financials JS-gated. Matrix rows M1/M3/M7 refined + M16–M21 added.
+
+## Behavioural-parity phase complete (62–66)
+**62** FINAL_APK_INVESTIGATION (local rep/rest algorithm, Contentful CMS, questionnaire instruments incl. CRAD), **63** AUTHORIZED_ACCESS_STRATEGY, **64** BEHAVIOURAL_PARITY_TEST_PLAN, **65** FEATURE_CONFIDENCE_MATRIX (A–E), **66** PARALLEL_DEVELOPMENT_PLAN. U12 build re-attempt blocked on EAS account permissions. Offline evidence ceiling reached — server behaviors need authorized access.

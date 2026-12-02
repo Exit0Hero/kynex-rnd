@@ -1,0 +1,89 @@
+# ========================================================================
+# .gitignore — Hinge Health research & development project
+# Scope: THIS directory only. Created 2026-12-02 after isolating an
+# accidental repo that had been initialized at C:\Users\lenovo (home dir).
+# ========================================================================
+
+# --- Secrets / credentials (NEVER commit) ---
+.env
+.env.*
+*.pem
+*.key
+*.keystore
+*.jks
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*.ppk
+.netrc
+.npmrc
+*credential*
+*secret*
+service-account*.json
+google-services.json
+GoogleService-Info.plist
+aws-credentials*
+*.token
+
+# --- Proprietary / large binaries — do NOT version-control ---
+# The pulled Hinge Health APK is third-party proprietary software (92 MB).
+apk/
+*.apk
+*.aab
+*.ipa
+*.so
+*.dex
+
+# --- Personal media (screen recordings of the user, etc.) ---
+*.mp4
+*.mov
+*.webm
+*.avi
+*.mkv
+WhatsApp*
+
+# --- Archives / derived bundles ---
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+
+# --- External downloaded tool / skill packs (not our work) ---
+claude_ai_redteam_skill_pack/
+hinge-investigation-skills/
+
+# --- Transient tool caches / outputs ---
+.playwright-mcp/
+.cache/
+*.log
+
+# --- Node / build (if app source is added here later) ---
+node_modules/
+dist/
+build/
+coverage/
+.expo/
+.eas/
+
+# --- OS / editor cruft ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.vscode/
+
+# --- Third-party PROPRIETARY screenshots (no redistribution rights) ---
+# Hinge Health app/Play-Store UI and Kynex (a third party's app) captures.
+# Our OWN designs (redesign_*.png) remain tracked.
+hinge_*.png
+kynex_*.png
+playstore_*.png
+# Hinge welcome-gate capture under evidence/ (proprietary UI)
+*welcome_gate*.png
+
+# --- Defensive: never re-absorb the isolated accidental repo ---
+.git-ACCIDENTAL*

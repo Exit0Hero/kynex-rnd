@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "generated": "2026-12-01",
+  "classification_legend": {
+    "VERIFIED-public-in-app": "Exercise name/attributes seen in an authorized public Google Play app screenshot (confirmed to exist INSIDE the Hinge app).",
+    "VERIFIED-public-recommended": "Exercise named in Hinge public educational content (recommended, not confirmed to be an in-app ET item).",
+    "PROPOSED": "Our independent specification; placeholder requiring clinician authorship + validation. NOT a Hinge value.",
+    "UNKNOWN": "Not determinable from available evidence."
+  },
+  "integrity_notes": [
+    "No validated clinical threshold or treatment prescription is invented. All joint-angle ranges, tempos, rep/hold targets, difficulty rules and contraindications below are PROPOSED placeholders to be authored/validated by a licensed clinician (see 37_CLINICIAN_REVIEW_REQUIREMENTS).",
+    "Hinge's own TrueMotion thresholds are NOT transferable to our MediaPipe pipeline (different model/camera) — see 11_RANGE_OF_MOTION_SPEC and checkpoint.",
+    "Standard MSK red-flag contraindications referenced (fracture, joint instability, infection, cancer, cauda equina, recent surgery/trauma, under-18) are from Hinge's public EU regulatory note + general clinical practice; our final list must be clinician-ratified.",
+    "pose_landmarks_required use MediaPipe-33 names."
+  ],
+  "exercise_field_template": {
+    "id": "", "name": "", "classification": "", "source": "",
+    "region": "", "category": "", "duration_s": null, "equipment": [],
+    "start_position": "PROPOSED - clinician required",
+    "end_position": "PROPOSED - clinician required",
+    "movement_sequence": "PROPOSED - clinician required",
+    "camera_placement": "PROPOSED",
+    "recommended_view_angle": "PROPOSED (e.g. front/side)",
+    "pose_landmarks_required": [],
+    "primary_joint_angle": {"vertex": "", "a": "", "c": "", "target_rom_deg": "PROPOSED - clinician required"},
+    "secondary_checks": "PROPOSED",
+    "rep_or_hold": "PROPOSED",
+    "tempo": {"concentric_ms": null, "hold_ms": null, "eccentric_ms": null, "note": "PROPOSED"},
+    "movement_quality_indicators": "PROPOSED - clinician required",
+    "form_feedback_cues": "PROPOSED - clinician required",
+    "difficulty_levels": "PROPOSED",
+    "modifications": "PROPOSED",
+    "completion_criteria": "PROPOSED",
+    "patient_interaction": "PROPOSED",
+    "contraindications": "PROPOSED - clinician required",
+    "clinical_review_required": true
+  },
+  "exercises": [
+    {
+      "id": "scapular_squeeze",
+      "name": "Scapular squeeze",
+      "classification": "VERIFIED-public-in-app",
+      "source": "Google Play screenshot 2026-12-01 — 'Exercise Therapy, Level 2, 15 min, Equipment: Chair/Table'",
+      "region": "shoulder / upper-back (thoracic)",
+      "category": "Flexibility",
+      "duration_s": 60,
+      "equipment": ["chair", "table"],
+      "pose_landmarks_required": ["left_shoulder", "right_shoulder", "left_elbow", "right_elbow"],
+      "primary_joint_angle": {"note": "scapular retraction proxy from shoulder/elbow geometry", "target_rom_deg": "PROPOSED - clinician required"},
+      "rep_or_hold": "PROPOSED (likely timed holds)",
+      "contraindications": "PROPOSED - clinician required",
+      "clinical_review_required": true,
+      "_proposed_fields": "start/end position, sequence, camera, tempo, quality, feedback, difficulty, modifications, completion: PROPOSED - clinician required"
+    },
+    {
+      "id": "head_turns",
+      "name": "Head turns",
+      "classification": "VERIFIED-public-in-app",
+      "source": "Google Play screenshot 2026-12-01 — Exercise Therapy Level 2",
+      "region": "neck (cervical)",
+      "category": "Mobility",
+      "duration_s": 60,
+      "equipment": ["chair"],
+      "pose_landmarks_required": ["nose", "left_ear", "right_ear", "left_shoulder", "right_shoulder"],
+      "primary_joint_angle": {"note": "cervical rotation via head-vs-shoulder orientation; NOTE Hinge uses quaternion head orientation (their blog) and found neck ROM hard to measure", "target_rom_deg": "PROPOSED - clinician required"},
+      "rep_or_hold": "PROPOSED",
+      "contraindications": "PROPOSED - clinician required (cervical caution)",
+      "clinical_review_required": true
+    },
+    {
+      "id": "left_elbow_hang",
+      "name": "Left elbow hang",
+      "classification": "VERIFIED-public-in-app",
+      "source": "Google Play screenshot 2026-12-01 — Exercise Therapy Level 2",
+      "region": "shoulder / elbow",
+      "category": "Strength",
+      "duration_s": 60,
+      "equipment": [],
+      "pose_landmarks_required": ["left_shoulder", "left_elbow", "left_wrist"],
+      "primary_joint_angle": {"vertex": "left_elbow", "a": "left_shoulder", "c": "left_wrist", "target_rom_deg": "PROPOSED - clinician required"},
+      "rep_or_hold": "PROPOSED (likely hold)",
+      "contraindications": "PROPOSED - clinician required",
+      "clinical_review_required": true
+    },
+    {
+      "id": "woodpecker",
+      "name": "Woodpecker",
+      "classification": "VERIFIED-public-in-app",
+      "source": "Google Play screenshot 2026-12-01 — Exercise Therapy Level 2",
+      "region": "shoulder (inferred)",
+      "category": "Flexibility",
+      "duration_s": 60,
+      "equipment": [],
+      "pose_landmarks_required": ["left_shoulder", "right_shoulder", "left_elbow", "right_elbow", "left_wrist", "right_wrist"],
+      "primary_joint_angle": {"note": "exercise geometry UNKNOWN from name alone", "target_rom_deg": "PROPOSED - clinician required"},
+      "rep_or_hold": "PROPOSED",
+      "contraindications": "PROPOSED - clinician required",
+      "clinical_review_required": true
+    }
+  ],
+  "class_B_publicly_recommended": {
+    "note": "Named in Hinge public educational articles (recommended, NOT confirmed in-app). Verbatim names; see 44_PUBLIC_EXERCISE_EVIDENCE.md for sources. We do not reuse Hinge descriptions/videos.",
+    "lower_back": ["Child's pose", "Knee rocking", "Knee hug", "Prone press ups", "Back rotation stretch", "Dead bug"],
+    "shoulder": ["Wall slide", "Table slide", "Scapular retractions", "Chest stretch", "Standing row", "Hand behind back stretch", "Cross arm stretch"],
+    "neck_upper_back": ["Diaphragmatic breathing", "Deep levator scapulae stretch", "Chin tucks", "Row"],
+    "hand_wrist_finger": ["Hook hands", "Hand tendon glides", "Finger extension", "Towel wringing", "Grip squeeze", "Key pinch"],
+    "prehab_core_knee_hip": ["Abdominal bracing", "Bridges", "Clamshells", "Quad sets", "Hamstring curls", "Scapular squeezes", "Knee rocking"]
+  },
+  "regions_to_populate_PROPOSED": [
+    "neck", "shoulder", "elbow", "wrist_hand", "thoracic_spine", "lower_back",
+    "hip", "knee", "ankle_foot", "balance_fall_prevention", "general_mobility", "post_surgical"
+  ],
+  "note_on_region_catalogue": "A full per-region catalogue is PROPOSED work requiring clinician authorship against standardized assessments (see 09_CLINICAL_ASSESSMENT_RESEARCH). We will NOT copy Hinge's exercise set; the 4 VERIFIED entries above document what exists in Hinge's app, not content we reuse. Our catalogue content, thresholds, and progressions are independently authored and clinically validated."
+}
