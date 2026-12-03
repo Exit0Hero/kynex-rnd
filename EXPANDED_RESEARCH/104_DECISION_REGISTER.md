@@ -50,6 +50,8 @@ CV device accuracy (R1) · personalization clinical validity (R2) · red-flag de
 | "method verified ⇒ accuracy narrowed" (early 92/99/100) | D4 above; S8=[UNS] | struck by auditor 101 |
 | Enso / wearable content in pre-74 docs | D1 | scope removed |
 | Any single-count "66 vs 68" numbering confusion | 71 reconciliation | resolved |
+| 74/80 Kynex "0-rep bug" + "rough shell" criticisms | **106** re-audit | fixed in the upgraded build; setup-gate added, app rebuilt — stop citing these |
+| Kynex basics (setup gate, on-device privacy, bilingual) as *our* differentiators | **106** | they now match these — table-stakes, not differentiators |
 | Financial figures in management-facing docs | separate financial model (not here) | directive: keep separate |
 
 ## F. Reading order for a new reviewer
