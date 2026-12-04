@@ -9,7 +9,7 @@
 |---|---|---|---|
 | D1 | Build a software-only platform; **no Enso / wearable / hardware** | FIRM | scope change (74–75); PRD 73 |
 | D2 | **Real human-instructor video**, not 3D avatars | FIRM | product principle; differentiates vs Sword (96) |
-| D3 | Pose model = **RTMPose/MMPose (Apache-2.0 incl. weights)** as primary, model-agnostic harness | FIRM (licensing VERIFIED; accuracy UNPROVEN) | 93; harness `experiments/x1_cv/backends.py` |
+| D3 | Pose model = decided by **comparative testing**, not prior commitment. Default lean: **retain + improve MediaPipe** (Kynex's audited engine is mature, 108 §4); RTMPose/MoveNet only if a head-to-head goniometer study shows a meaningful validated advantage. Model-agnostic harness retained | **RE-OPENED** (109; user directive) | 93; 108 §4; `experiments/x1_cv/` |
 | D4 | CV **rep-counting / real-time** is feasible; **absolute single-RGB ROM is UNPROVEN and at-risk vs MDC** | FIRM finding | 85/92; methodology DEMO (5/5 + pipeline self-test); device = UNMEASURED |
 | D5 | Enter market at **Tier A (relative-progress, clinician-supervised)**; pursue absolute-CV + RCT for Tier B | RECOMMENDED | 98; 102 |
 | D6 | Personalization = **explainable rules engine, clinician-in-the-loop, never autonomous** | FIRM | 86; engine `x4_shadow_mode`; governance 97 |
@@ -20,8 +20,9 @@
 | D11 | Regulatory posture (SaMD vs relative) is a **foundational architecture decision, decide before build** | OPEN-GATE | 98; HI-8 |
 | D12 | FTO requires **qualified counsel**; AI landscape (95) is **not** clearance | FIRM constraint | 95; 101; HI-6 |
 | D13 | Production remains **PAUSED**; only isolated experiments authorized | FIRM | user directive; 102 |
-| D14 | **Host-platform decision DEFERRED.** Build our differentiators (X4 adaptive care, recovery score, 107 AI spine) as **isolated, host-agnostic, API-reading, draft-only modules**; do **not** build into Kynex's repo. Bind to a host (Kynex / PoseFit / new) only behind **Gate 0** (signed IP/collaboration agreement) + diligence | FIRM (108 §15/§16, auditor-accepted) | Kynex is all-rights-reserved (`"private":true`, no LICENSE); read-only audit ≠ right to build in |
-| D15 | **Kynex = reference/benchmark + source-verified intel, NOT a base to extend** (reaffirms 106); D2 (human video), D3 (RTMPose/Apache), D13 (pause) are **NOT overridden** by the source audit | FIRM | 108; 106; auditor flagged the 24-h reversal risk |
+| D14 | **Kynex collaboration = in ACTIVE DISCUSSION** (user in direct talks with the Kynex dev, who invited integration proposals). Evaluate as a **potential collaborative product conditional on a formal agreement** (109). Build differentiators (X4, recovery score, 107 AI spine) as **host-agnostic, API-reading, draft-only modules** meanwhile; **do not build inside their repo / no branches / no pushes until [LA] = a signed IP+collaboration agreement (Gate 0) exists** | CONDITIONAL (109; user-reported context) | repo is all-rights-reserved (`"private":true`, no LICENSE); read-only audit ≠ right to build in — agreement pending |
+| D15 | Kynex is a **strong, source-verified foundation AND a potential collaborative host** (conditional on Gate 0), not a free-to-extend base and not merely a competitor. D2 (human video — convergent, Kynex also intends video) and D13 (pause) **not overridden**; D3 **re-opened** | CONDITIONAL | 108; 109; 106 |
+| D16 | **Kynex is architecturally sound for progressive horizontal scaling to ~1M via INFRASTRUCTURE** (stateless app tier, `autoscale` target, `clinicId` on 10/13 schema files) — **not an application-foundation limit.** Scale is an infra programme, not a rebuild | VERIFIED [TF] (109 §2) | code: `auth/sessions.ts`, `.replit`, schema |
 
 ## B. Verified facts about the field (stable)
 - Hinge: on-device TrueMotion 2D+3D, 40 issued/88 pending patents, documented PRO set + MCIDs; surgery **intention vs incidence** must never be conflated (69). `VERIFIED`
