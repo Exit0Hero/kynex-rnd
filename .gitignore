@@ -94,3 +94,9 @@ __pycache__/
 
 # X4 mutation-testing transient mutant modules
 _mutant_*.py
+
+# Hinge dossier (111) — third-party proprietary imagery + derived docs (shareable local files only)
+EXPANDED_RESEARCH/111_HINGE_DOSSIER/screenshots/
+EXPANDED_RESEARCH/111_HINGE_DOSSIER/*.pdf
+EXPANDED_RESEARCH/111_HINGE_DOSSIER/*.docx
+EXPANDED_RESEARCH/111_HINGE_DOSSIER/*.html
