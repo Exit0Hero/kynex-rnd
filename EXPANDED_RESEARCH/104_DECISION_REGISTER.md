@@ -20,6 +20,8 @@
 | D11 | Regulatory posture (SaMD vs relative) is a **foundational architecture decision, decide before build** | OPEN-GATE | 98; HI-8 |
 | D12 | FTO requires **qualified counsel**; AI landscape (95) is **not** clearance | FIRM constraint | 95; 101; HI-6 |
 | D13 | Production remains **PAUSED**; only isolated experiments authorized | FIRM | user directive; 102 |
+| D14 | **Host-platform decision DEFERRED.** Build our differentiators (X4 adaptive care, recovery score, 107 AI spine) as **isolated, host-agnostic, API-reading, draft-only modules**; do **not** build into Kynex's repo. Bind to a host (Kynex / PoseFit / new) only behind **Gate 0** (signed IP/collaboration agreement) + diligence | FIRM (108 §15/§16, auditor-accepted) | Kynex is all-rights-reserved (`"private":true`, no LICENSE); read-only audit ≠ right to build in |
+| D15 | **Kynex = reference/benchmark + source-verified intel, NOT a base to extend** (reaffirms 106); D2 (human video), D3 (RTMPose/Apache), D13 (pause) are **NOT overridden** by the source audit | FIRM | 108; 106; auditor flagged the 24-h reversal risk |
 
 ## B. Verified facts about the field (stable)
 - Hinge: on-device TrueMotion 2D+3D, 40 issued/88 pending patents, documented PRO set + MCIDs; surgery **intention vs incidence** must never be conflated (69). `VERIFIED`
@@ -52,6 +54,7 @@ CV device accuracy (R1) · personalization clinical validity (R2) · red-flag de
 | Any single-count "66 vs 68" numbering confusion | 71 reconciliation | resolved |
 | 74/80 Kynex "0-rep bug" + "rough shell" criticisms | **106** re-audit | fixed in the upgraded build; setup-gate added, app rebuilt — stop citing these |
 | Kynex basics (setup gate, on-device privacy, bilingual) as *our* differentiators | **106** | they now match these — table-stakes, not differentiators |
+| Any drift toward "Kynex is a greenfield/base to integrate into" (107/108 drafts) | **108 §15 (D14/D15)** | corrected: no right to build in; reversal was code-admiration, not strategy — build host-agnostic |
 | Financial figures in management-facing docs | separate financial model (not here) | directive: keep separate |
 
 ## F. Reading order for a new reviewer

@@ -6,6 +6,11 @@
 
 ---
 
+### G0 — Host-platform / IP decision 🔴 (NEW, 108)
+- **Owner:** founder/user + legal. **Authority:** user.
+- **Required evidence:** if Kynex is a candidate host — a **signed collaboration + IP/licensing agreement** with QI Spine/Illuminidli (combined-work ownership, extraction/exit rights, licence to modify) + roadmap/governance alignment + FTO diligence on their stack. If not — our own substrate (PoseFit or new) chosen.
+- **Threshold:** a host is chosen with the **right to build on it** established in writing. **Procedure:** legal + commercial, not engineering. **Mitigation:** until met, build **host-agnostic modules** (D14) — no host lock-in, optionality preserved. **Blocks:** any "build into Kynex" work. **Note:** does NOT block host-agnostic module development, and does NOT change the clinical-validity gates (G1/G4/G5/G9) — those remain on their own track.
+
 ### G1 — CV absolute-ROM accuracy 🟡
 - **Owner:** CV lead + physiotherapist (reference). **Decision authority:** CSO + product (posture).
 - **Required evidence:** per model×movement×geometry MAE/bias/95% LoA/RMSE/ICC/MDC + failure rates + 95% CI, on real devices vs goniometer/mocap.
