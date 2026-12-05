@@ -1,8 +1,15 @@
 # CV Test Bench — deployment record
 
 **Live:** https://msk-cv-bench.vercel.app  ·  Vercel project `msk-cv-bench` (team exit0heros-projects).
-**Current: v3.3 — rejection layers removed, raw landmark log for real-engine replay** (deployed 2026-12-05, deploy id dpl_78AL8qShXmeviJaqX6SKdwz9ANeu; live file byte-identical to repo, sha256 fcdc4c4aeee395aa…; live `__selfcheck` passed: version v3.3, gate_matches_kynex true, confidence_estimator_removed true).
-Previous: v3.2 dpl_GeS7GbxkHLbfgnMH66jRozMnzneA · v3.1 dpl_7Vp1LE6yiESaqVCFR4gD4bCwmwFz · v3 dpl_3XikKmK2kjx3BwWfWTdzHv6Hb1Dv.
+**Current: v3.4 — recording start delay + on-video REC state** (deployed 2026-12-05, deploy id dpl_G2DuDuS3qhpfUmhkLriUQQfZRUqq; live file byte-identical to repo, sha256 4721f89274336b55…; live `__selfcheck` passed: version v3.4, default start delay 10 s).
+Previous: v3.3 dpl_78AL8qShXmeviJaqX6SKdwz9ANeu · v3.2
+
+## v3.4 changes
+On 2026-12-05 a whole shoulder session was exercised while the bench was **not recording**; only 1 s at the phone was exported (see `experiments/regression/REPORT_2026-12-05_shoulder_video.md`).
+- **Start delay** (live camera; default 10 s; 0/5/10/15): after Start recording, a countdown runs while the person walks into place, then recording begins.
+- **Recording state on the video**: a full-width bar shows NOT RECORDING (dark), the countdown (amber), or ● REC m:ss · frames (red), readable from across the room.
+- Uploaded videos start recording immediately.
+- Verified locally in file mode and in a simulated camera countdown. During that test the raw log exported 63 with-person frames, which is the first time the person branch ran. dpl_GeS7GbxkHLbfgnMH66jRozMnzneA · v3.1 dpl_7Vp1LE6yiESaqVCFR4gD4bCwmwFz · v3 dpl_3XikKmK2kjx3BwWfWTdzHv6Hb1Dv.
 
 ## v3.3 changes (regression investigation)
 - **Removed** ConfidenceEstimator (its conf-0 lockout rejected 169/224 shoulder frames in the real shoulder recording, including a 3.5 s lockout) and SubjectSelector. `numPoses: 1`, as in Kynex.

@@ -1,0 +1,61 @@
+{
+  "generated": "2026-12-05T17:13:42.920Z",
+  "meta": {
+    "app": "cv_test_bench_v3.3",
+    "exercise": "shoulder_flexion",
+    "model": "mediapipe-full",
+    "scenario": "baseline",
+    "subject": "",
+    "device": "",
+    "flex_enter": 72,
+    "full_angle": 150,
+    "conf_floor": 0.5,
+    "ablation": {
+      "occ": false
+    },
+    "ref_rom": null,
+    "ref_reps": null,
+    "ref_hold_s": null
+  },
+  "frames": 31,
+  "diagnostics": {
+    "recorded_frames": 31,
+    "frames_counted": 31,
+    "inference_ms": 30,
+    "fps_mean": 28.5,
+    "max_frame_gap_ms": 42,
+    "stalls_over_500ms": 0
+  },
+  "baseline": {
+    "reps_full": 0,
+    "reps_partial": 0,
+    "valid_angle_frames": 0,
+    "rom_deg": null,
+    "hold_s": 0,
+    "continuity": 0,
+    "interruptions": 1,
+    "estimated_frames": 0,
+    "estimated_landmark_entries": 0,
+    "rejected_frames": 31,
+    "rejected_landmark_entries": 93,
+    "subject_switches": 0,
+    "subject_reacquisitions": 0
+  },
+  "improved": {
+    "reps_full": 0,
+    "reps_partial": 0,
+    "valid_angle_frames": 0,
+    "rom_deg": null,
+    "hold_s": 0,
+    "continuity": 0,
+    "interruptions": 1,
+    "estimated_frames": 0,
+    "estimated_landmark_entries": 0,
+    "rejected_frames": 31,
+    "rejected_landmark_entries": 93,
+    "subject_switches": 0,
+    "subject_reacquisitions": 0
+  },
+  "accuracy_vs_reference": null,
+  "note": "estimated_frames/rejected_frames = FRAMES with >=1 required joint est/hidden; *_landmark_entries = per-joint counts. subject_switches = hysteresis-confirmed; subject_reacquisitions = index re-picks. Baseline approximates Kynex techniques (not its code). Tracking-continuity metrics are NOT clinical-accuracy claims."
+}

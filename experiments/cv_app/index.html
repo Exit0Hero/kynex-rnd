@@ -28,6 +28,7 @@
   .stage{position:relative;background:#000;border-radius:8px;overflow:hidden;aspect-ratio:3/4;max-height:70vh}
   .stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
   .cue{position:absolute;left:0;right:0;bottom:0;padding:7px 10px;background:linear-gradient(transparent,rgba(0,0,0,.78));font-weight:600;font-size:13px}
+  .cue.recon{background:rgba(200,30,30,.85);font-size:22px;text-align:center}.cue.armed{background:rgba(220,140,20,.9);font-size:22px;text-align:center}.cue.recoff{background:rgba(0,0,0,.7);font-size:16px;text-align:center}
   .flash{position:absolute;top:8px;left:8px;background:rgba(226,87,76,.9);color:#fff;padding:3px 8px;border-radius:6px;font-size:12px;display:none}
   .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
   label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
@@ -83,6 +84,7 @@
         <input type="file" id="fileInput" accept="video/*" hidden>
         <button class="sec" id="loadBtn">Load model & start</button>
         <button id="recBtn" disabled>● Start recording</button>
+        <label style="font-size:12px">start delay <select id="recDelay"><option value="0">0 s</option><option value="5">5 s</option><option value="10" selected>10 s</option><option value="15">15 s</option></select></label>
         <button class="sec" id="stopBtn" disabled>Stop</button>
         <button class="sec" id="resetBtn">Reset</button>
       </div>
@@ -193,6 +195,7 @@ function stepRep(P,v,rest,full,enter,fi){const p=progress(v,rest,full),eP=progre
 /* ===== app state ===== */
 const $=id=>document.getElementById(id);
 const video=$("video"),overlay=$("overlay"),octx=overlay.getContext("2d");
+let recArmAt=null,recStartT=0;   // v3.4: delayed start so the session is recorded after walking into place
 let model=null,running=false,recording=false,fileURL=null,rafId=null,ex=null,overlayPipe="improved",lastT=0,fps=0;
 let smB=new Smoother(),smI=new Smoother(),occI=new OcclusionImproved({floor:JOINT_MIN});
 let base=mkPipe(),imp=mkPipe(),raw=[],rawLog=[],frameIdx=0,calB=null,calI=null;
@@ -287,6 +290,7 @@ async function tick(){if(!running)return;const w=video.videoWidth,h=video.videoH
     const bIdx=people.length?0:null;
     const sres={idx:bIdx,switched:false};
     const iIdx=sres.idx;
+    if(recArmAt!==null&&performance.now()>=recArmAt){recArmAt=null;recording=true;recStartT=performance.now();note("recording…");}
     const rec=recording;                                    // snapshot: all persistent counting gated on this
     if(rec&&sres.switched){imp.switches++;$("flash").style.display="block";setTimeout(()=>$("flash").style.display="none",700);}
     if(rec&&iIdx!=null&&lastIdx!=null&&iIdx!==lastIdx&&!sres.switched)imp.reacq++;  // idx re-pick without hysteresis = reacquisition
@@ -334,8 +338,11 @@ async function tick(){if(!running)return;const w=video.videoWidth,h=video.videoH
     if(dispStatus)drawOverlay(dispStatus.img,w,h);
     // cue
     const trackOk=ex.req.every(k=> (overlayPipe==="improved"?imp:base) && true);
-    $("cue").textContent=`${overlayPipe}: ${(overlayPipe==="improved"?imp:base).rep.full} reps · continuity ${pct(overlayPipe==="improved"?imp:base)}%`;
-    $("cue").className="cue";
+    // v3.4: recording state must be readable from across the room (a real session was exercised
+    // entirely while NOT recording: only 1 s at the phone was exported).
+    if(recArmAt!==null){$("cue").textContent=`Recording starts in ${Math.ceil((recArmAt-performance.now())/1000)} s — get into position`;$("cue").className="cue armed";}
+    else if(recording){const s=Math.floor((performance.now()-recStartT)/1000);$("cue").textContent=`● REC ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")} · ${raw.length} frames`;$("cue").className="cue recon";}
+    else{$("cue").textContent="NOT RECORDING — press Start recording";$("cue").className="cue recoff";}
     renderCmp();frameIdx++;
   }
   rafId=requestAnimationFrame(tick);}
@@ -348,12 +355,14 @@ function startFile(f){if(fileURL)URL.revokeObjectURL(fileURL);fileURL=URL.create
 $("source").onchange=()=>{$("facing").parentElement.style.display=$("source").value==="file"?"none":"flex";};
 $("loadBtn").onclick=async()=>{if(!model){if(!await loadModel())return;}if($("source").value==="camera"){if(!await startCamera())return;}else{$("fileInput").click();return;}running=true;$("recBtn").disabled=false;setStatus("running");cancelAnimationFrame(rafId);tick();};
 $("fileInput").onchange=e=>{const f=e.target.files[0];if(!f)return;startFile(f);running=true;$("recBtn").disabled=false;setStatus("running (file)");cancelAnimationFrame(rafId);tick();};
-$("recBtn").onclick=()=>{recording=true;reset();recording=true;$("recBtn").disabled=true;$("stopBtn").disabled=false;$("recBtn").classList.add("rec");note("recording…");};
-$("stopBtn").onclick=()=>{recording=false;$("stopBtn").disabled=true;$("recBtn").disabled=false;$("recBtn").classList.remove("rec");$("exportCsv").disabled=$("exportJson").disabled=$("exportRaw").disabled=raw.length===0;note("stopped — "+raw.length+" frames. Enter references, then export.");};
+$("recBtn").onclick=()=>{recording=false;reset();$("recBtn").disabled=true;$("stopBtn").disabled=false;$("recBtn").classList.add("rec");
+  const delay=$("source").value==="camera"?+($("recDelay").value||0):0;   // live camera: time to walk into place
+  if(delay>0){recArmAt=performance.now()+delay*1000;note(`recording starts in ${delay} s`);}else{recArmAt=null;recording=true;recStartT=performance.now();note("recording…");}};
+$("stopBtn").onclick=()=>{recArmAt=null;recording=false;$("stopBtn").disabled=true;$("recBtn").disabled=false;$("recBtn").classList.remove("rec");$("exportCsv").disabled=$("exportJson").disabled=$("exportRaw").disabled=raw.length===0;note("stopped — "+raw.length+" frames. Enter references, then export.");};
 function dl(name,text,type){const b=new Blob([text],{type});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 function stamp(){return new Date().toISOString().replace(/[:.]/g,"-").slice(0,19);}
 $("exportRaw").onclick=()=>{if(!rawLog.length)return;const v=video;dl(`cvbench_raw_${$("exercise").value}_${$("scenario").value}_${stamp()}.json`,JSON.stringify({format:"kynex-replay-v1",meta:meta(),aspect:v.videoWidth&&v.videoHeight?v.videoWidth/v.videoHeight:null,width:v.videoWidth,height:v.videoHeight,frames:rawLog}),"application/json");};
-function meta(){return{app:"cv_test_bench_v3.3",exercise:$("exercise").value,model:"mediapipe-full",scenario:$("scenario").value,subject:$("mSubject").value,device:$("mDevice").value,flex_enter:+$("flexEnter").value,full_angle:+$("fullAngle").value,conf_floor:+$("confFloor").value,ablation:ablation(),ref_rom:$("refRom").value?+$("refRom").value:null,ref_reps:$("refReps").value?+$("refReps").value:null,ref_hold_s:$("refHold").value?+$("refHold").value:null};}
+function meta(){return{app:"cv_test_bench_v3.4",exercise:$("exercise").value,model:"mediapipe-full",scenario:$("scenario").value,subject:$("mSubject").value,device:$("mDevice").value,flex_enter:+$("flexEnter").value,full_angle:+$("fullAngle").value,conf_floor:+$("confFloor").value,ablation:ablation(),ref_rom:$("refRom").value?+$("refRom").value:null,ref_reps:$("refReps").value?+$("refReps").value:null,ref_hold_s:$("refHold").value?+$("refHold").value:null};}
 $("exportCsv").onclick=()=>{if(!raw.length)return;const cols=Object.keys(raw[0]);dl(`cvbench3_${$("exercise").value}_${$("scenario").value}_${stamp()}.csv`,cols.join(",")+"\n"+raw.map(r=>cols.map(c=>r[c]??"").join(",")).join("\n"),"text/csv");};
 $("exportJson").onclick=()=>{const sum=p=>({reps_full:p.rep.full,reps_partial:p.rep.partial,valid_angle_frames:p.validAngles,rom_deg:Number.isFinite(p.angMax-p.angMin)?+(p.angMax-p.angMin).toFixed(2):null,hold_s:+p.holdBest.toFixed(2),continuity:p.frames?+(p.tracked/p.frames).toFixed(4):0,interruptions:p.interruptions,
     estimated_frames:p.estFr,estimated_landmark_entries:p.estLm,rejected_frames:p.rejFr,rejected_landmark_entries:p.rejLm,
@@ -371,7 +380,7 @@ window.__selfcheck=function(){
   const g=occ.gate(mkImg(0),mkImg(0).map(confidenceCurrent),66);
   // Kynex gate: a knee at visibility 0.3 is usable per joint; a joint below 0.2 or off screen is not.
   const k3=gateBaseline(mkImg(0.3),mkImg(0.3).map(confidenceCurrent),0.5)[LM.kneeL].status, k1=gateBaseline(mkImg(0.1),mkImg(0.1).map(confidenceCurrent),0.5)[LM.kneeL].status;
-  return{version:"v3.3",numPoses:1,confidence_estimator_removed:typeof ConfidenceEstimator==="undefined",world_export_joints:WJ.length,ablation:ablation(),
+  return{version:"v3.4",rec_delay_default_s:+document.getElementById("recDelay").value,numPoses:1,confidence_estimator_removed:typeof ConfidenceEstimator==="undefined",world_export_joints:WJ.length,ablation:ablation(),
     gate_knee_vis03:k3,gate_knee_vis01:k1,gate_matches_kynex:k3==="observed"&&k1==="hidden",
     exercises:Object.keys(EX).length,knee_estimated_status:g[LM.kneeL].status,knee_estimated_conf:+g[LM.kneeL].conf.toFixed(3),estimated_nonclinical:!usableClinical(g[LM.kneeL]),world_angle:+angle3({x:0,y:1,z:0},{x:0,y:0,z:0},{x:1,y:0,z:0}).toFixed(1)};
 };
