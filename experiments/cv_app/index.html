@@ -136,6 +136,7 @@ import { FilesetResolver, PoseLandmarker } from "https://cdn.jsdelivr.net/npm/@m
 const LM={nose:0,shoulderL:11,shoulderR:12,elbowL:13,elbowR:14,wristL:15,wristR:16,hipL:23,hipR:24,kneeL:25,kneeR:26,ankleL:27,ankleR:28};
 const EDGES=[["shoulderL","shoulderR"],["shoulderL","elbowL"],["elbowL","wristL"],["shoulderR","elbowR"],["elbowR","wristR"],["shoulderL","hipL"],["shoulderR","hipR"],["hipL","hipR"],["hipL","kneeL"],["kneeL","ankleL"],["hipR","kneeR"],["kneeR","ankleR"]];
 const N=33;
+const WJ=[11,12,13,14,15,16,23,24,25,26,27,28];   // body joints whose raw world coords are exported
 
 /* ===== geometry (3D world + 2D image), matches Kynex angle math ===== */
 function angle3(a,b,c){const bax=a.x-b.x,bay=a.y-b.y,baz=a.z-b.z,bcx=c.x-b.x,bcy=c.y-b.y,bcz=c.z-b.z;const d=bax*bcx+bay*bcy+baz*bcz,m=Math.hypot(bax,bay,baz)*Math.hypot(bcx,bcy,bcz)+1e-9;return Math.acos(Math.max(-1,Math.min(1,d/m)))*180/Math.PI;}
@@ -331,6 +332,12 @@ async function tick(){if(!running)return;const w=video.videoWidth,h=video.videoH
       for(const k of ex.req){const b=sB?sB[LM[k]]:null,s=sI?sI[LM[k]]:null;
         row["b_"+k+"_st"]=b?b.status[0]:"";
         row["i_"+k+"_st"]=s?s.status[0]:"";row["i_"+k+"_cf"]=s?+s.conf.toFixed(2):"";row["i_"+k+"_x"]=s?+s.x.toFixed(4):"";row["i_"+k+"_y"]=s?+s.y.toFixed(4):"";}
+      // RAW (unsmoothed) world landmarks + visibility of the 12 body joints of the improved subject:
+      // the input a bone-length consistency check sees. Used offline to measure real segment-length noise.
+      const pw=iIdx!=null?people[iIdx]:null;
+      for(const j of WJ){const q=pw?pw.world[j]:null,v=pw?pw.image[j]:null;
+        row["w"+j+"_x"]=q?+q.x.toFixed(4):"";row["w"+j+"_y"]=q?+q.y.toFixed(4):"";row["w"+j+"_z"]=q?+q.z.toFixed(4):"";
+        row["w"+j+"_v"]=v?+(v.visibility??0).toFixed(2):"";row["w"+j+"_in"]=v?(inFrame(v)?1:0):"";}
       raw.push(row);$("frameCount").textContent=raw.length+" frames";
     }
     if(dispStatus)drawOverlay(dispStatus.img,w,h);
@@ -354,7 +361,7 @@ $("recBtn").onclick=()=>{recording=true;reset();recording=true;$("recBtn").disab
 $("stopBtn").onclick=()=>{recording=false;$("stopBtn").disabled=true;$("recBtn").disabled=false;$("recBtn").classList.remove("rec");$("exportCsv").disabled=$("exportJson").disabled=raw.length===0;note("stopped — "+raw.length+" frames. Enter references, then export.");};
 function dl(name,text,type){const b=new Blob([text],{type});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 function stamp(){return new Date().toISOString().replace(/[:.]/g,"-").slice(0,19);}
-function meta(){return{app:"cv_test_bench_v3",exercise:$("exercise").value,model:"mediapipe-full",scenario:$("scenario").value,subject:$("mSubject").value,device:$("mDevice").value,flex_enter:+$("flexEnter").value,full_angle:+$("fullAngle").value,conf_floor:+$("confFloor").value,ablation:ablation(),ref_rom:$("refRom").value?+$("refRom").value:null,ref_reps:$("refReps").value?+$("refReps").value:null,ref_hold_s:$("refHold").value?+$("refHold").value:null};}
+function meta(){return{app:"cv_test_bench_v3.2",exercise:$("exercise").value,model:"mediapipe-full",scenario:$("scenario").value,subject:$("mSubject").value,device:$("mDevice").value,flex_enter:+$("flexEnter").value,full_angle:+$("fullAngle").value,conf_floor:+$("confFloor").value,ablation:ablation(),ref_rom:$("refRom").value?+$("refRom").value:null,ref_reps:$("refReps").value?+$("refReps").value:null,ref_hold_s:$("refHold").value?+$("refHold").value:null};}
 $("exportCsv").onclick=()=>{if(!raw.length)return;const cols=Object.keys(raw[0]);dl(`cvbench3_${$("exercise").value}_${$("scenario").value}_${stamp()}.csv`,cols.join(",")+"\n"+raw.map(r=>cols.map(c=>r[c]??"").join(",")).join("\n"),"text/csv");};
 $("exportJson").onclick=()=>{const sum=p=>({reps_full:p.rep.full,reps_partial:p.rep.partial,valid_angle_frames:p.validAngles,rom_deg:Number.isFinite(p.angMax-p.angMin)?+(p.angMax-p.angMin).toFixed(2):null,hold_s:+p.holdBest.toFixed(2),continuity:p.frames?+(p.tracked/p.frames).toFixed(4):0,interruptions:p.interruptions,
     estimated_frames:p.estFr,estimated_landmark_entries:p.estLm,rejected_frames:p.rejFr,rejected_landmark_entries:p.rejLm,
@@ -372,7 +379,7 @@ window.__selfcheck=function(){
   const g=occ.gate(mkImg(0),mkImg(0).map(confidenceCurrent),66);
   const ce=new ConfidenceEstimator();ce.update(mkImg(0.95),0);const tele=mkImg(0.95);tele[LM.kneeL].x=0.1;tele[LM.kneeL].y=0.1;const c=ce.update(tele,33)[LM.kneeL];
   const rec=ce.update(mkImg(0.95),66)[LM.kneeL];   // joint back on track the next frame
-  return{ablation:ablation(),recovered_conf:+rec.toFixed(3),recovered_ok:Math.abs(rec-0.95)<1e-6,exercises:Object.keys(EX).length,knee_estimated_status:g[LM.kneeL].status,knee_estimated_conf:+g[LM.kneeL].conf.toFixed(3),estimated_nonclinical:!usableClinical(g[LM.kneeL]),teleport_conf:+c.toFixed(3),teleport_rejected:c<0.5,world_angle:+angle3({x:0,y:1,z:0},{x:0,y:0,z:0},{x:1,y:0,z:0}).toFixed(1)};
+  return{version:"v3.2",world_export_joints:WJ.length,ablation:ablation(),recovered_conf:+rec.toFixed(3),recovered_ok:Math.abs(rec-0.95)<1e-6,exercises:Object.keys(EX).length,knee_estimated_status:g[LM.kneeL].status,knee_estimated_conf:+g[LM.kneeL].conf.toFixed(3),estimated_nonclinical:!usableClinical(g[LM.kneeL]),teleport_conf:+c.toFixed(3),teleport_rejected:c<0.5,world_angle:+angle3({x:0,y:1,z:0},{x:0,y:0,z:0},{x:1,y:0,z:0}).toFixed(1)};
 };
 
 applyExercise();renderCmp();

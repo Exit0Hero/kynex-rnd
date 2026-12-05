@@ -1,8 +1,11 @@
 # CV Test Bench — deployment record
 
 **Live:** https://msk-cv-bench.vercel.app  ·  Vercel project `msk-cv-bench` (team exit0heros-projects).
-**Current: v3.1 — diagnostics fixes + ablation toggles** (deployed 2026-12-05, deploy id dpl_7Vp1LE6yiESaqVCFR4gD4bCwmwFz; live file hash-verified identical to repo; live `__selfcheck` passed).
-Previous: v3 dpl_3XikKmK2kjx3BwWfWTdzHv6Hb1Dv.
+**Current: v3.2 — raw 3D world-landmark export** (deployed 2026-12-05, deploy id dpl_GeS7GbxkHLbfgnMH66jRozMnzneA; live file byte-identical to repo, sha256 000e9173469ecf45…; live `__selfcheck` passed).
+Previous: v3.1 dpl_7Vp1LE6yiESaqVCFR4gD4bCwmwFz · v3 dpl_3XikKmK2kjx3BwWfWTdzHv6Hb1Dv.
+
+## v3.2 changes
+Each CSV row adds the RAW (unsmoothed) world coordinates, visibility and on-screen flag of the 12 body joints of the improved subject (`w<j>_x/_y/_z/_v/_in`, j = 11–16, 23–28). Purpose: measure real segment-length noise offline with `experiments/kynex_pr/segment_noise.ts`, which replays the CSV through Kynex's actual `SegmentLengthGuard`. Export meta `app` = `cv_test_bench_v3.2`. Nothing else changed. The CSV row path was code-reviewed but not exercised headlessly (needs a camera or video).
 
 ## v3.1 changes
 Counters advance only while recording (JSON == CSV); frame vs landmark-entry counts split; genuine subject switches vs reacquisitions split; one CSV row per recorded frame with `dt_ms`, max gap and stall count; latency = detector time; removed double One-Euro stepping; numPoses 2; independent ablation toggles (confidence / occlusion / subject) recorded in export meta.
