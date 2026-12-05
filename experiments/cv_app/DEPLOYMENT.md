@@ -1,7 +1,14 @@
 # CV Test Bench — deployment record
 
 **Live:** https://msk-cv-bench.vercel.app  ·  Vercel project `msk-cv-bench` (team exit0heros-projects).
-**Current: v3 — dual-pipeline comparison** (deployed 2026-12-05, deploy id dpl_3XikKmK2kjx3BwWfWTdzHv6Hb1Dv).
+**Current: v3.1 — diagnostics fixes + ablation toggles** (deployed 2026-12-05, deploy id dpl_7Vp1LE6yiESaqVCFR4gD4bCwmwFz; live file hash-verified identical to repo; live `__selfcheck` passed).
+Previous: v3 dpl_3XikKmK2kjx3BwWfWTdzHv6Hb1Dv.
+
+## v3.1 changes
+Counters advance only while recording (JSON == CSV); frame vs landmark-entry counts split; genuine subject switches vs reacquisitions split; one CSV row per recorded frame with `dt_ms`, max gap and stall count; latency = detector time; removed double One-Euro stepping; numPoses 2; independent ablation toggles (confidence / occlusion / subject) recorded in export meta.
+
+## Role
+Development and validation tool only. Production work lives in the Kynex fork (see experiments/kynex_pr/CONSOLIDATION.md).
 
 ## What v3 is
 Runs MediaPipe Pose Full once, then compares two gate strategies on identical frames:

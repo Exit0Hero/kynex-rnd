@@ -1,3 +1,5 @@
+> **SUPERSEDED 2026-12-05 — not to be submitted.** A head-to-head against Kynex M1 found two defects these tests missed (medium-spike lockout, permanent lockout on genuine relocation). See ../CONSOLIDATION.md.
+
 # PR #1 — Landmark confidence for Kynex's motion engine · acceptance criteria
 
 **Status:** validated in isolation; **NOT submitted** (awaiting collaboration/IP authorisation). No Kynex
