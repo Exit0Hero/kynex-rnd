@@ -1,0 +1,59 @@
+# CV improvements benchmark — CURRENT vs PROPOSED (synthetic ground truth; NOT clinical accuracy)
+
+## joint_occlusion — left knee hidden ~230ms mid-descent
+  continuity:   current 97.2%  ->  proposed 98.0%
+  obs angle err:current 0.00°  proposed 0.00°   (must not regress)
+  estimated:    7 frames, landmark err 0.0000 (norm), angle err incl.est 0.00°, maxConf 0.392
+  reps clinical:current 6  proposed 6  (track-level 6)  true 6
+  false corrections on estimated: 0   | latency/frame: current 0.004ms proposed 0.012ms
+
+## partial_visibility — left ankle off-frame for 30 frames
+  continuity:   current 88.0%  ->  proposed 88.4%
+  obs angle err:current 0.00°  proposed 0.00°   (must not regress)
+  estimated:    0 frames, landmark err — (norm), angle err incl.est 0.03°, maxConf 0
+  reps clinical:current 5  proposed 5  (track-level 5)  true 6
+  false corrections on estimated: 0   | latency/frame: current 0.005ms proposed 0.018ms
+
+## rapid_movement — fast reps + 5-frame knee occlusion mid-fast-descent
+  continuity:   current 93.9%  ->  proposed 96.3%
+  obs angle err:current 0.00°  proposed 0.00°   (must not regress)
+  estimated:    5 frames, landmark err 0.0000 (norm), angle err incl.est 0.00°, maxConf 0.392
+  reps clinical:current 5  proposed 5  (track-level 5)  true 6
+  false corrections on estimated: 0   | latency/frame: current 0.004ms proposed 0.009ms
+
+## poor_lighting — all visibility x0.45 + positional noise
+  continuity:   current 0.0%  ->  proposed 0.0%
+  obs angle err:current NaN°  proposed NaN°   (must not regress)
+  estimated:    0 frames, landmark err — (norm), angle err incl.est —, maxConf 0
+  reps clinical:current 0  proposed 0  (track-level 0)  true 6
+  false corrections on estimated: 0   | latency/frame: current 0.004ms proposed 0.009ms
+
+## tracking_interruption — whole-pose dropout for 4 frames
+  continuity:   current 98.4%  ->  proposed 99.2%
+  obs angle err:current 0.00°  proposed 0.00°   (must not regress)
+  estimated:    4 frames, landmark err 0.0000 (norm), angle err incl.est 0.03°, maxConf 0.392
+  reps clinical:current 6  proposed 6  (track-level 6)  true 6
+  false corrections on estimated: 0   | latency/frame: current 0.005ms proposed 0.012ms
+
+## confidence_spike — knee teleports but reports high visibility (bad detection)
+  continuity:   current 100.0%  ->  proposed 99.2%
+  obs angle err:current 0.87°  proposed 0.00°   (must not regress)
+  estimated:    4 frames, landmark err 0.0000 (norm), angle err incl.est 0.00°, maxConf 0.392
+  reps clinical:current 6  proposed 6  (track-level 6)  true 6
+  false corrections on estimated: 0   | latency/frame: current 0.003ms proposed 0.013ms
+
+## person_enters — 2nd (smaller, side) person enters at frame 70
+  subject switches: current 0  ->  proposed 0 (deliberate switches 0)
+  correct-subject:  current 100.0%  ->  proposed 100.0%
+  latency/frame proposed 0.023ms
+
+## wrong_subject_bait — intruder briefly larger+central and first in list (frames 80-95)
+  subject switches: current 2  ->  proposed 2 (deliberate switches 1)
+  correct-subject:  current 94.0%  ->  proposed 95.6%
+  latency/frame proposed 0.023ms
+
+## Safety invariants
+  INV1 no estimated landmark is clinical (conf<0.5) · INV2 no inflated clinical reps · INV3 zero corrections on estimated · INV4 observed-angle error unchanged (<1°) · INV5 subject correctness not worse
+  RESULT: ✅ all safety invariants held across all scenarios
+
+wrote BENCH_RESULTS.json
