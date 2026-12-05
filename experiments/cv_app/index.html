@@ -97,6 +97,15 @@
         <div class="row"><label>Flex enter °<input type="number" id="flexEnter"></label><label>Full rep °<input type="number" id="fullAngle"></label><label>Conf floor<input type="number" id="confFloor" value="0.5" step="0.05"></label></div>
       </div>
       <div style="margin-top:10px">
+        <h2>Ablation: which improved algorithms run</h2>
+        <div class="bar" style="font-size:13px">
+          <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="tgConf" checked style="width:auto">Confidence</label>
+          <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="tgOcc" checked style="width:auto">Occlusion</label>
+          <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="tgSubj" checked style="width:auto">Subject selection</label>
+        </div>
+        <p class="muted" style="margin:4px 0 0">Run one toggle at a time to attribute each effect. Unchecked = that part behaves like the baseline. Saved in the export. Counters only advance while recording.</p>
+      </div>
+      <div style="margin-top:10px">
         <h2>Reference (for export)</h2>
         <div class="row"><label>Subject ID<input id="mSubject" placeholder="volunteer-01"></label><label>Device<input id="mDevice" placeholder="iQOO Neo 9"></label></div>
         <div class="row" style="margin-top:6px"><label>Goniometer ROM °<input type="number" id="refRom"></label><label>Manual reps<input type="number" id="refReps"></label><label>Hold s<input type="number" id="refHold"></label></div>
@@ -146,7 +155,7 @@ class Smoother{constructor(){this.f=new Map();this.mc=1.2;this.beta=0.05;}
 class ConfidenceEstimator{constructor(){this.last=new Map();}
   update(image,t){const out=new Array(image.length).fill(0);
     for(let i=0;i<image.length;i++){const p=image[i];const vis=inFrame(p)?(p.visibility??1):0;const h=this.last.get(i);let rf=1;
-      if(h){const dt=Math.max((t-h.t)/1000,1e-3);const px=h.x+h.vx*dt,py=h.y+h.vy*dt;const r=Math.hypot(p.x-px,p.y-py);rf=r<=0.08?1:Math.max(0,1-(r-0.08)/0.15);if(inFrame(p))this.last.set(i,{x:p.x,y:p.y,t,vx:(p.x-h.x)/dt,vy:(p.y-h.y)/dt});}
+      if(h){const dt=Math.max((t-h.t)/1000,1e-3);const px=h.x+h.vx*dt,py=h.y+h.vy*dt;const r=Math.hypot(p.x-px,p.y-py);rf=r<=0.08?1:Math.max(0,1-(r-0.08)/0.15);if(inFrame(p)&&rf>0.5)this.last.set(i,{x:p.x,y:p.y,t,vx:(p.x-h.x)/dt,vy:(p.y-h.y)/dt});}
       else if(inFrame(p))this.last.set(i,{x:p.x,y:p.y,t,vx:0,vy:0});
       out[i]=vis*rf;}
     return out;}}
@@ -185,7 +194,10 @@ const EX={
 };
 
 /* ===== a per-pipeline tracker (reps/continuity/counts) ===== */
-function mkPipe(){return{rep:{state:"rest",last:-999,peak:null,full:0,partial:0},angMin:Infinity,angMax:-Infinity,frames:0,tracked:0,estFrames:0,rejFrames:0,interruptions:0,wasTracked:true,holdBest:0,holdAcc:0,inHold:false,lastHoldT:0,switches:0,latEMA:0};}
+function mkPipe(){return{rep:{state:"rest",last:-999,peak:null,full:0,partial:0},angMin:Infinity,angMax:-Infinity,frames:0,tracked:0,
+  estLm:0,rejLm:0,estFr:0,rejFr:0,              // estLm/rejLm = landmark-ENTRY counts; estFr/rejFr = FRAME counts (>=1 required joint est/hidden)
+  interruptions:0,wasTracked:true,holdBest:0,holdAcc:0,inHold:false,lastHoldT:0,
+  switches:0,reacq:0,validAngles:0};}            // switches = hysteresis-confirmed identity switches; reacq = subject-index re-pick (reacquisition)
 function progress(v,rest,full){const s=full-rest;return s===0?0:(v-rest)/s;}
 function stepRep(P,v,rest,full,enter,fi){const p=progress(v,rest,full),eP=progress(enter,rest,full),exit=0.15,part=0.5;
   if(P.rep.state==="rest"){if(p>=eP){P.rep.state="active";P.rep.peak=p;}}
@@ -197,6 +209,8 @@ const video=$("video"),overlay=$("overlay"),octx=overlay.getContext("2d");
 let model=null,running=false,recording=false,fileURL=null,rafId=null,ex=null,overlayPipe="improved",lastT=0,fps=0;
 let smB=new Smoother(),smI=new Smoother(),confEst=new ConfidenceEstimator(),occI=new OcclusionImproved(),sel=new SubjectSelector();
 let base=mkPipe(),imp=mkPipe(),raw=[],frameIdx=0,calB=null,calI=null;
+let inferMs=0,recFrames=0,lastRecT=0,maxGapMs=0,stalls=0,lastIdx=null;  // inference time + stall/gap diagnostics + last subject index
+const ablation=()=>({conf:$("tgConf").checked,occ:$("tgOcc").checked,subj:$("tgSubj").checked});
 
 function setStatus(s,e=false){$("status").textContent=s;$("status").className="status"+(e?" err":"");}
 function note(s){$("status2").textContent=s;}
@@ -205,10 +219,10 @@ function applyExercise(){ex=EX[$("exercise").value];$("exerciseHelp").textConten
 $("exercise").onchange=applyExercise;
 $("overlaySeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;overlayPipe=b.dataset.p;[...$("overlaySeg").children].forEach(x=>x.classList.toggle("active",x===b));};
 
-function reset(){base=mkPipe();imp=mkPipe();raw=[];frameIdx=0;smB.reset();smI.reset();confEst=new ConfidenceEstimator();occI.reset();sel.reset();calB=null;calI=null;renderCmp();$("frameCount").textContent="0 frames";$("exportCsv").disabled=$("exportJson").disabled=true;$("cue").textContent="";octx&&octx.clearRect(0,0,overlay.width,overlay.height);}
+function reset(){base=mkPipe();imp=mkPipe();raw=[];frameIdx=0;recFrames=0;lastRecT=0;maxGapMs=0;stalls=0;lastIdx=null;smB.reset();smI.reset();confEst=new ConfidenceEstimator();occI.reset();sel.reset();calB=null;calI=null;renderCmp();$("frameCount").textContent="0 frames";$("exportCsv").disabled=$("exportJson").disabled=true;$("cue").textContent="";octx&&octx.clearRect(0,0,overlay.width,overlay.height);}
 $("resetBtn").onclick=reset;
 
-async function loadModel(){setStatus("loading model…");try{const fs=await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");const mk=d=>PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task",delegate:d},runningMode:"VIDEO",numPoses:3,minPoseDetectionConfidence:0.5,minTrackingConfidence:0.5});try{model=await mk("GPU");}catch{model=await mk("CPU");}$("modelPill").textContent="mediapipe-full";$("modelPill").className="pill on";setStatus("model ready");return true;}catch(e){setStatus("model load failed: "+e.message,true);$("modelPill").className="pill off";return false;}}
+async function loadModel(){setStatus("loading model…");try{const fs=await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");const mk=d=>PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task",delegate:d},runningMode:"VIDEO",numPoses:2,minPoseDetectionConfidence:0.5,minTrackingConfidence:0.5});try{model=await mk("GPU");}catch{model=await mk("CPU");}$("modelPill").textContent="mediapipe-full";$("modelPill").className="pill on";setStatus("model ready");return true;}catch(e){setStatus("model load failed: "+e.message,true);$("modelPill").className="pill off";return false;}}
 
 /* convert a MediaPipe person (landmarks+world) to {image:[],world:[]} arrays */
 function toPerson(lm,wld){return{image:lm.map(p=>({x:p.x,y:p.y,z:p.z,visibility:p.visibility})),world:wld.map(p=>({x:p.x,y:p.y,z:p.z,visibility:p.visibility}))};}
@@ -230,11 +244,14 @@ function runPipeline(P,statusImg,statusWorld,t,isImproved){
   if(trackOk)P.tracked++;
   if(!trackOk&&P.wasTracked)P.interruptions++;
   P.wasTracked=trackOk;
-  // counts of estimated / rejected among required joints
-  for(const k of need){const s=statusImg[LM[k]];if(s.status==="estimated")P.estFrames++;else if(s.status==="hidden")P.rejFrames++;}
+  // estimated / rejected: count BOTH landmark-entries (per joint) AND frames (>=1 required joint).
+  let anyEst=false,anyRej=false;
+  for(const k of need){const s=statusImg[LM[k]];if(s.status==="estimated"){P.estLm++;anyEst=true;}else if(s.status==="hidden"){P.rejLm++;anyRej=true;}}
+  if(anyEst)P.estFr++; if(anyRej)P.rejFr++;
   // metric: clinical (observed-only) drives reps/ROM; tracking metric for continuity display
   const mc=metricFrom(statusImg,statusWorld,true);
   if(mc.val!=null){
+    P.validAngles++;
     const cal=isImproved?(calI??(calI=ex.baselineOf?0:0)):(calB??(calB=0));
     let v=mc.val;
     P.angMin=Math.min(P.angMin,v);P.angMax=Math.max(P.angMax,v);
@@ -252,52 +269,69 @@ function drawOverlay(statusImg,w,h){octx.clearRect(0,0,overlay.width,overlay.hei
 
 function renderCmp(){const rows=[
   ["Reps (full)",base.rep.full,imp.rep.full],["Reps (partial)",base.rep.partial,imp.rep.partial],
+  ["Valid angle frames",base.validAngles,imp.validAngles],
   ["Joint angle °",fmt(base.lastVal),fmt(imp.lastVal)],["ROM °",fmt(iso(base)),fmt(iso(imp))],
   ["Hold s",base.holdBest.toFixed(1),imp.holdBest.toFixed(1)],
   ["Continuity %",pct(base),pct(imp)],["Interruptions",base.interruptions,imp.interruptions],
-  ["Estimated frames","—",imp.estFrames],["Rejected frames",base.rejFrames,imp.rejFrames],
-  ["Subject switches",base.switches,imp.switches],
-  ["FPS",fps?fps.toFixed(1):"—",fps?fps.toFixed(1):"—"],["Latency ms",base.latEMA?base.latEMA.toFixed(0):"—",imp.latEMA?imp.latEMA.toFixed(0):"—"],
+  ["Estimated frames",base.estFr,imp.estFr],["Estimated landmark-entries",base.estLm,imp.estLm],
+  ["Rejected frames",base.rejFr,imp.rejFr],["Rejected landmark-entries",base.rejLm,imp.rejLm],
+  ["Subject switches (genuine)",base.switches,imp.switches],["Reacquisitions (idx re-pick)",base.reacq,imp.reacq],
+  ["FPS",fps?fps.toFixed(1):"—",fps?fps.toFixed(1):"—"],
+  ["Inference ms (detector)",inferMs?inferMs.toFixed(1):"—",inferMs?inferMs.toFixed(1):"—"],
  ];
  $("cmp").innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");}
 const fmt=v=>v==null?"—":(typeof v==="number"?v.toFixed(ex&&ex.hold?2:0):v);
 const iso=P=>Number.isFinite(P.angMax-P.angMin)?(P.angMax-P.angMin):null;
 const pct=P=>P.frames?((P.tracked/P.frames)*100).toFixed(1):"—";
 
-/* ===== main loop ===== */
+/* ===== main loop =====
+   Runs MediaPipe ONCE per frame. Detector time (now-t0) is the real inference latency, shared by both
+   pipelines. Persistent counters only advance while `recording`, so the summary JSON matches the CSV
+   exactly (no post-Stop drift). Ablation toggles (conf/occ/subj) select which improved algorithms run. */
 async function tick(){if(!running)return;const w=video.videoWidth,h=video.videoHeight;
   if(w&&h){if(overlay.width!==video.clientWidth||overlay.height!==video.clientHeight){overlay.width=video.clientWidth;overlay.height=video.clientHeight;}
     const t0=performance.now();let res;try{res=model.detectForVideo(video,t0);}catch(e){note("inference error: "+e.message);}
-    const now=performance.now();if(lastT){const inst=1000/Math.max(1,now-lastT);fps=fps?fps*0.9+inst*0.1:inst;}lastT=now;
+    const now=performance.now();inferMs=inferMs?inferMs*0.9+(now-t0)*0.1:(now-t0);   // detector time = true inference latency
+    if(lastT){const inst=1000/Math.max(1,now-lastT);fps=fps?fps*0.9+inst*0.1:inst;}lastT=now;
     const people=(res&&res.landmarks)?res.landmarks.map((lm,i)=>toPerson(lm,res.worldLandmarks[i])):[];
-    const floor=parseFloat($("confFloor").value)||0.5;
-    // subject selection
-    const bIdx=people.length?0:null;                       // baseline: first detection
-    const sres=sel.select(people); const iIdx=sres.idx;
-    if(sres.switched){imp.switches++;$("flash").style.display="block";setTimeout(()=>$("flash").style.display="none",700);}
-    let dispStatus=null;
+    const floor=parseFloat($("confFloor").value)||0.5;const ab=ablation();
+    // ---- subject selection (baseline always first-detection; improved uses smart selector only if toggled) ----
+    const bIdx=people.length?0:null;
+    const sres=ab.subj?sel.select(people):{idx:(people.length?0:null),switched:false};
+    const iIdx=sres.idx;
+    const rec=recording;                                    // snapshot: all persistent counting gated on this
+    if(rec&&sres.switched){imp.switches++;$("flash").style.display="block";setTimeout(()=>$("flash").style.display="none",700);}
+    if(rec&&iIdx!=null&&lastIdx!=null&&iIdx!==lastIdx&&!sres.switched)imp.reacq++;  // idx re-pick without hysteresis = reacquisition
+    if(iIdx!=null)lastIdx=iIdx;
+    let dispStatus=null,sB=null,sI=null;
+    // ---- baseline pipeline (Kynex-equivalent: raw-visibility gate, pause-on-hidden) ----
     if(bIdx!=null){
       const pB=people[bIdx];
-      const tb0=performance.now();
       const simgB=smB.apply(pB.image,t0,"i"),sworldB=smB.apply(pB.world,t0,"w");
-      const sB=gateBaseline(simgB,simgB.map(confidenceCurrent),floor);
-      runPipeline(base,sB,sworldB,t0,false);base.latEMA=base.latEMA?base.latEMA*0.9+(performance.now()-tb0)*0.1:(performance.now()-tb0);
+      sB=gateBaseline(simgB,simgB.map(confidenceCurrent),floor);
+      if(rec)runPipeline(base,sB,sworldB,t0,false);
       if(overlayPipe==="baseline")dispStatus={img:sB,w,h};
     }
+    // ---- improved pipeline (confidence/occlusion applied only when their toggle is on) ----
     if(iIdx!=null){
       const pI=people[iIdx];
-      const ti0=performance.now();
       const simgI=smI.apply(pI.image,t0,"i"),sworldI=smI.apply(pI.world,t0,"w");
-      const conf=confEst.update(simgI,t0);
-      const sI=occI.gate(simgI,conf,t0);
-      runPipeline(imp,sI,sworldI,t0,true);imp.latEMA=imp.latEMA?imp.latEMA*0.9+(performance.now()-ti0)*0.1:(performance.now()-ti0);
+      const conf=ab.conf?confEst.update(simgI,t0):simgI.map(confidenceCurrent);   // conf OFF => raw visibility
+      sI=ab.occ?occI.gate(simgI,conf,t0):gateBaseline(simgI,conf,floor);          // occ OFF => pause-on-hidden
+      if(rec)runPipeline(imp,sI,sworldI,t0,true);
       if(overlayPipe==="improved")dispStatus={img:sI,w,h};
-      if(recording){
-        const rowKeys=ex.req;const row={i:frameIdx,t:Math.round(t0),people:people.length,subj_base:bIdx,subj_imp:iIdx,switched:sres.switched?1:0,
-          base_angle:base.lastVal!=null?+base.lastVal.toFixed(2):"",imp_angle:imp.lastVal!=null?+imp.lastVal.toFixed(2):""};
-        for(const k of rowKeys){const b=(people[bIdx]?gateBaseline(smB.apply(people[bIdx].image,t0,"i"),people[bIdx].image.map(confidenceCurrent),floor)[LM[k]]:null);const s=sI[LM[k]];
-          row["b_"+k+"_st"]=b?b.status[0]:"";row["i_"+k+"_st"]=s.status[0];row["i_"+k+"_cf"]=+s.conf.toFixed(2);row["i_"+k+"_x"]=+s.x.toFixed(4);row["i_"+k+"_y"]=+s.y.toFixed(4);}
-        raw.push(row);$("frameCount").textContent=raw.length+" frames";}
+    }
+    // ---- recording: one CSV row PER recorded frame (even when nobody is detected), so the index is
+    //      contiguous and any capture stall shows up as a dt gap rather than a silent missing row ----
+    if(rec){
+      const gap=lastRecT?t0-lastRecT:0;if(gap>maxGapMs)maxGapMs=gap;if(gap>500)stalls++;lastRecT=t0;
+      const row={i:recFrames++,t:Math.round(t0),dt_ms:Math.round(gap),people:people.length,
+        subj_base:bIdx??"",subj_imp:iIdx??"",switched:sres.switched?1:0,
+        base_angle:base.lastVal!=null?+base.lastVal.toFixed(2):"",imp_angle:imp.lastVal!=null?+imp.lastVal.toFixed(2):""};
+      for(const k of ex.req){const b=sB?sB[LM[k]]:null,s=sI?sI[LM[k]]:null;
+        row["b_"+k+"_st"]=b?b.status[0]:"";
+        row["i_"+k+"_st"]=s?s.status[0]:"";row["i_"+k+"_cf"]=s?+s.conf.toFixed(2):"";row["i_"+k+"_x"]=s?+s.x.toFixed(4):"";row["i_"+k+"_y"]=s?+s.y.toFixed(4):"";}
+      raw.push(row);$("frameCount").textContent=raw.length+" frames";
     }
     if(dispStatus)drawOverlay(dispStatus.img,w,h);
     // cue
@@ -320,12 +354,15 @@ $("recBtn").onclick=()=>{recording=true;reset();recording=true;$("recBtn").disab
 $("stopBtn").onclick=()=>{recording=false;$("stopBtn").disabled=true;$("recBtn").disabled=false;$("recBtn").classList.remove("rec");$("exportCsv").disabled=$("exportJson").disabled=raw.length===0;note("stopped — "+raw.length+" frames. Enter references, then export.");};
 function dl(name,text,type){const b=new Blob([text],{type});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 function stamp(){return new Date().toISOString().replace(/[:.]/g,"-").slice(0,19);}
-function meta(){return{app:"cv_test_bench_v3",exercise:$("exercise").value,model:"mediapipe-full",scenario:$("scenario").value,subject:$("mSubject").value,device:$("mDevice").value,flex_enter:+$("flexEnter").value,full_angle:+$("fullAngle").value,conf_floor:+$("confFloor").value,ref_rom:$("refRom").value?+$("refRom").value:null,ref_reps:$("refReps").value?+$("refReps").value:null,ref_hold_s:$("refHold").value?+$("refHold").value:null};}
+function meta(){return{app:"cv_test_bench_v3",exercise:$("exercise").value,model:"mediapipe-full",scenario:$("scenario").value,subject:$("mSubject").value,device:$("mDevice").value,flex_enter:+$("flexEnter").value,full_angle:+$("fullAngle").value,conf_floor:+$("confFloor").value,ablation:ablation(),ref_rom:$("refRom").value?+$("refRom").value:null,ref_reps:$("refReps").value?+$("refReps").value:null,ref_hold_s:$("refHold").value?+$("refHold").value:null};}
 $("exportCsv").onclick=()=>{if(!raw.length)return;const cols=Object.keys(raw[0]);dl(`cvbench3_${$("exercise").value}_${$("scenario").value}_${stamp()}.csv`,cols.join(",")+"\n"+raw.map(r=>cols.map(c=>r[c]??"").join(",")).join("\n"),"text/csv");};
-$("exportJson").onclick=()=>{const sum=p=>({reps_full:p.rep.full,reps_partial:p.rep.partial,rom_deg:Number.isFinite(p.angMax-p.angMin)?+(p.angMax-p.angMin).toFixed(2):null,hold_s:+p.holdBest.toFixed(2),continuity:p.frames?+(p.tracked/p.frames).toFixed(4):0,interruptions:p.interruptions,estimated_frames:p.estFrames,rejected_frames:p.rejFrames,subject_switches:p.switches,latency_ms:+p.latEMA.toFixed(1)});
+$("exportJson").onclick=()=>{const sum=p=>({reps_full:p.rep.full,reps_partial:p.rep.partial,valid_angle_frames:p.validAngles,rom_deg:Number.isFinite(p.angMax-p.angMin)?+(p.angMax-p.angMin).toFixed(2):null,hold_s:+p.holdBest.toFixed(2),continuity:p.frames?+(p.tracked/p.frames).toFixed(4):0,interruptions:p.interruptions,
+    estimated_frames:p.estFr,estimated_landmark_entries:p.estLm,rejected_frames:p.rejFr,rejected_landmark_entries:p.rejLm,
+    subject_switches:p.switches,subject_reacquisitions:p.reacq});
   const m=meta(),acc={};if(m.ref_rom!=null){acc.baseline_rom_err=Number.isFinite(base.angMax-base.angMin)?+Math.abs((base.angMax-base.angMin)-m.ref_rom).toFixed(2):null;acc.improved_rom_err=Number.isFinite(imp.angMax-imp.angMin)?+Math.abs((imp.angMax-imp.angMin)-m.ref_rom).toFixed(2):null;}
   if(m.ref_reps!=null){acc.baseline_rep_err=base.rep.full-m.ref_reps;acc.improved_rep_err=imp.rep.full-m.ref_reps;}
-  dl(`cvbench3_${$("exercise").value}_${$("scenario").value}_${stamp()}.summary.json`,JSON.stringify({generated:new Date().toISOString(),meta:m,frames:raw.length,fps_mean:+fps.toFixed(1),baseline:sum(base),improved:sum(imp),accuracy_vs_reference:Object.keys(acc).length?acc:null,note:"Baseline approximates Kynex techniques (not its code). Measures model output/algorithm behaviour, not clinical accuracy."},null,2),"application/json");};
+  const diag={recorded_frames:raw.length,frames_counted:imp.frames,inference_ms:+inferMs.toFixed(1),fps_mean:+fps.toFixed(1),max_frame_gap_ms:Math.round(maxGapMs),stalls_over_500ms:stalls};
+  dl(`cvbench3_${$("exercise").value}_${$("scenario").value}_${stamp()}.summary.json`,JSON.stringify({generated:new Date().toISOString(),meta:m,frames:raw.length,diagnostics:diag,baseline:sum(base),improved:sum(imp),accuracy_vs_reference:Object.keys(acc).length?acc:null,note:"estimated_frames/rejected_frames = FRAMES with >=1 required joint est/hidden; *_landmark_entries = per-joint counts. subject_switches = hysteresis-confirmed; subject_reacquisitions = index re-picks. Baseline approximates Kynex techniques (not its code). Tracking-continuity metrics are NOT clinical-accuracy claims."},null,2),"application/json");};
 
 /* ===== self-check hook (headless verification; no camera needed) ===== */
 window.__selfcheck=function(){
@@ -334,7 +371,8 @@ window.__selfcheck=function(){
   occ.gate(mkImg(0.9),mkImg(0.9).map(confidenceCurrent),0);occ.gate(mkImg(0.9),mkImg(0.9).map(confidenceCurrent),33);
   const g=occ.gate(mkImg(0),mkImg(0).map(confidenceCurrent),66);
   const ce=new ConfidenceEstimator();ce.update(mkImg(0.95),0);const tele=mkImg(0.95);tele[LM.kneeL].x=0.1;tele[LM.kneeL].y=0.1;const c=ce.update(tele,33)[LM.kneeL];
-  return{exercises:Object.keys(EX).length,knee_estimated_status:g[LM.kneeL].status,knee_estimated_conf:+g[LM.kneeL].conf.toFixed(3),estimated_nonclinical:!usableClinical(g[LM.kneeL]),teleport_conf:+c.toFixed(3),teleport_rejected:c<0.5,world_angle:+angle3({x:0,y:1,z:0},{x:0,y:0,z:0},{x:1,y:0,z:0}).toFixed(1)};
+  const rec=ce.update(mkImg(0.95),66)[LM.kneeL];   // joint back on track the next frame
+  return{ablation:ablation(),recovered_conf:+rec.toFixed(3),recovered_ok:Math.abs(rec-0.95)<1e-6,exercises:Object.keys(EX).length,knee_estimated_status:g[LM.kneeL].status,knee_estimated_conf:+g[LM.kneeL].conf.toFixed(3),estimated_nonclinical:!usableClinical(g[LM.kneeL]),teleport_conf:+c.toFixed(3),teleport_rejected:c<0.5,world_angle:+angle3({x:0,y:1,z:0},{x:0,y:0,z:0},{x:1,y:0,z:0}).toFixed(1)};
 };
 
 applyExercise();renderCmp();
