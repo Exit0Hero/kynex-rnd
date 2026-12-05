@@ -3,80 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MSK CV Test Bench v2</title>
+<title>MSK CV Test Bench v3</title>
 <!--
-  EXPERIMENTAL pose-estimation test bench v2 (research only; independently-owned code).
-  Runs a commercially-licensed pose model (MediaPipe Pose / MoveNet) on LIVE camera or an
-  UPLOADED video, over 5 target exercises, and captures: joint angle, ROM, reps (full/partial),
-  hold time, per-joint landmark confidence, movement faults, FPS, inference latency, tracking
-  interruptions. Exports per-frame CSV + per-rep + summary JSON, with slots for MANUAL rep
-  annotation and GONIOMETER reference, so results can be scored offline (experiments/x1_cv).
-
-  NOT a medical device. NOT validated. Measures MODEL OUTPUT, not clinical accuracy. Clinical
-  accuracy requires comparison vs a goniometer/mocap reference (see x1_cv/BENCHMARK_PROTOCOL.md).
-  Licensing (verified): MediaPipe Pose Landmarker — Apache-2.0; MoveNet + tfjs-models — Apache-2.0.
-  Requires HTTPS (or localhost) for camera. Front + rear camera supported.
+  v3 — DUAL-PIPELINE COMPARISON. Runs MediaPipe once, then two gate strategies on identical frames:
+    BASELINE (Kynex-equivalent): One-Euro smoothing + 3D world-landmark angles + visibility gate that
+      PAUSES on hidden joints + raw-visibility confidence + first-detection subject (numPoses picks [0]).
+    IMPROVED: same smoothing/angles + SOFT confidence (temporal spike rejection) + short-horizon occlusion
+      estimation (estimated landmarks tagged, conf<0.5, barred from clinical use) + smart subject selection.
+  Side-by-side metrics + landmark-status overlay + full export. Synthetic/real: measures ALGORITHM
+  behaviour and MODEL output, NOT clinical accuracy. The IMPROVED algorithms mirror the PR-ready TS in
+  experiments/cv_improvements/ (Kynex-compatible). Baseline here approximates KYNEX'S engine techniques
+  so improvements are compared against Kynex, not our simpler earlier bench. NOT Kynex's actual code.
 -->
 <style>
-  :root{
-    --bg:#0f1419; --panel:#1a2029; --panel2:#232c38; --fg:#e8edf2; --muted:#8b97a7;
-    --line:#2e3845; --accent:#39c0a8; --accent2:#5aa0ff; --warn:#e0a33e; --bad:#e2574c; --good:#49c17c;
-    --mono:"SFMono-Regular",ui-monospace,"Cascadia Code",Consolas,monospace;
-    --sans:"Inter",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;
-  }
-  *{box-sizing:border-box} html,body{margin:0}
+  :root{--bg:#0f1419;--panel:#1a2029;--panel2:#232c38;--fg:#e8edf2;--muted:#8b97a7;--line:#2e3845;--accent:#39c0a8;--good:#49c17c;--warn:#e0a33e;--bad:#e2574c;--est:#e0a33e;--sans:"Inter",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,Consolas,monospace}
+  *{box-sizing:border-box}html,body{margin:0}
   body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px;line-height:1.45;padding:12px}
-  h1{font-size:16px;margin:0;letter-spacing:.2px} h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
-  .wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  h1{font-size:16px;margin:0}h2{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 6px}
+  .wrap{max-width:1150px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
   .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .banner{background:#2a2016;border:1px solid var(--warn);color:#f1cf94;border-radius:8px;padding:8px 12px;font-size:12px}
-  .grid{display:grid;grid-template-columns:1.4fr 1fr;gap:12px} @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .grid{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}@media(max-width:860px){.grid{grid-template-columns:1fr}}
   .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
   .stage{position:relative;background:#000;border-radius:8px;overflow:hidden;aspect-ratio:3/4;max-height:70vh}
   .stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-  .cue{position:absolute;left:0;right:0;bottom:0;padding:8px 10px;background:linear-gradient(transparent,rgba(0,0,0,.75));font-weight:600}
-  .cue.bad{color:#ffb4ad} .cue.good{color:#8fe3b4}
+  .cue{position:absolute;left:0;right:0;bottom:0;padding:7px 10px;background:linear-gradient(transparent,rgba(0,0,0,.78));font-weight:600;font-size:13px}
+  .flash{position:absolute;top:8px;left:8px;background:rgba(226,87,76,.9);color:#fff;padding:3px 8px;border-radius:6px;font-size:12px;display:none}
   .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
   label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
   select,input,button{font-family:var(--sans);font-size:13px;background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:7px 9px}
-  input{width:100%} button{cursor:pointer;background:var(--accent);color:#06251f;border:none;font-weight:600}
+  input{width:100%}button{cursor:pointer;background:var(--accent);color:#06251f;border:none;font-weight:600}
   button.sec{background:var(--panel2);color:var(--fg);border:1px solid var(--line);font-weight:500}
-  button:disabled{opacity:.45;cursor:not-allowed} button.rec{background:var(--bad);color:#fff}
-  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .tile{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 9px}
-  .tile .k{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-  .tile .v{font-size:20px;font-variant-numeric:tabular-nums;margin-top:2px} .tile .u{font-size:10px;color:var(--muted)}
+  button:disabled{opacity:.45;cursor:not-allowed}button.rec{background:var(--bad);color:#fff}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:right}th:first-child,td:first-child{text-align:left;color:var(--muted)}
+  thead th{color:var(--muted);font-size:11px;text-transform:uppercase}
+  .v{font-variant-numeric:tabular-nums}
   .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line)}
-  .pill.on{background:#10342b;border-color:var(--good);color:var(--good)} .pill.off{background:#34211f;border-color:var(--bad);color:var(--bad)}
-  .row{display:flex;gap:8px;flex-wrap:wrap} .row>*{flex:1;min-width:110px}
-  .muted{color:var(--muted);font-size:12px} .err{color:var(--bad)}
-  details{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--panel)} summary{cursor:pointer;font-weight:600;font-size:13px}
+  .pill.on{background:#10342b;border-color:var(--good);color:var(--good)}.pill.off{background:#34211f;border-color:var(--bad);color:var(--bad)}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:6px}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:4px}
+  .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:110px}
+  .muted{color:var(--muted);font-size:12px}.err{color:var(--bad)}
+  .seg{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+  .seg button{border:none;border-radius:0;background:var(--panel2);font-weight:500}
+  .seg button.active{background:var(--accent);color:#06251f;font-weight:700}
+  details{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--panel)}summary{cursor:pointer;font-weight:600;font-size:13px}
   code{font-family:var(--mono);background:var(--panel2);padding:1px 5px;border-radius:4px}
-  .faultchip{display:inline-block;font-size:11px;padding:2px 7px;border-radius:999px;background:#34211f;border:1px solid var(--bad);color:#ffb4ad;margin:2px 2px 0 0}
   .status{font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="bar"><h1>MSK CV Test Bench <span class="muted">v2</span></h1><span class="pill" id="modelPill">no model</span><span class="status" id="status">idle</span></div>
-  <div class="banner">⚠ Experimental. Measures <b>model output</b>, not clinical accuracy. Record a goniometer reference separately. 5 target exercises · front/rear camera · exportable for offline scoring vs manual reps + goniometer.</div>
+  <div class="bar"><h1>MSK CV Test Bench <span class="muted">v3 · comparison</span></h1><span class="pill" id="modelPill">no model</span><span class="status" id="status">idle</span></div>
+  <div class="banner">⚠ Experimental. Runs <b>MediaPipe once</b>, compares a <b>Kynex-equivalent BASELINE</b> vs the <b>IMPROVED</b> algorithms on the same frames. Measures model output + algorithm behaviour — <b>not clinical accuracy</b>. Baseline here <b>approximates Kynex's techniques; it is not Kynex's actual code</b>.</div>
 
   <div class="grid">
     <div class="panel">
       <div class="stage">
         <video id="video" playsinline muted></video>
         <canvas id="overlay"></canvas>
+        <div class="flash" id="flash">subject switch</div>
         <div class="cue" id="cue"></div>
+      </div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--good)"></span>observed</span>
+        <span><span class="dot" style="background:var(--est)"></span>estimated (non-clinical)</span>
+        <span><span class="dot" style="background:var(--bad)"></span>rejected / low-confidence</span>
+        <span>overlay shows:</span>
+        <span class="seg" id="overlaySeg"><button data-p="improved" class="active">Improved</button><button data-p="baseline">Baseline</button></span>
       </div>
       <div class="controls" style="margin-top:10px">
         <label>Exercise<select id="exercise"></select></label>
         <label>Source<select id="source"><option value="camera">Live camera</option><option value="file">Uploaded video</option></select></label>
         <label>Camera<select id="facing"><option value="user">Front</option><option value="environment" selected>Rear</option></select></label>
-        <label>Model<select id="model">
-          <option value="mediapipe">MediaPipe Pose (33)</option>
-          <option value="movenet_light">MoveNet Lightning (17)</option>
-          <option value="movenet_thunder">MoveNet Thunder (17)</option>
-        </select></label>
+        <label>Scenario tag<select id="scenario"><option value="baseline">(none)</option><option>partial_visibility</option><option>temporary_occlusion</option><option>person_entering</option><option>rapid_movement</option><option>poor_lighting</option></select></label>
       </div>
       <div class="controls" style="margin-top:8px">
         <input type="file" id="fileInput" accept="video/*" hidden>
@@ -89,320 +90,255 @@
     </div>
 
     <div class="panel">
-      <h2>Live metrics</h2>
-      <div class="metrics">
-        <div class="tile"><div class="k">Metric</div><div class="v" id="mAngle">—</div><div class="u" id="mUnit">deg</div></div>
-        <div class="tile"><div class="k">ROM</div><div class="v" id="mRom">—</div><div class="u">deg (max−min)</div></div>
-        <div class="tile"><div class="k">Reps</div><div class="v" id="mReps">0</div><div class="u"><span id="mPartial">0</span> partial</div></div>
-        <div class="tile"><div class="k">Hold</div><div class="v" id="mHold">0.0</div><div class="u">s best</div></div>
-        <div class="tile"><div class="k">Min conf</div><div class="v" id="mConf">—</div><div class="u">tracked joints</div></div>
-        <div class="tile"><div class="k">FPS</div><div class="v" id="mFps">—</div><div class="u">processed</div></div>
-        <div class="tile"><div class="k">Latency</div><div class="v" id="mLat">—</div><div class="u">ms/infer</div></div>
-        <div class="tile"><div class="k">Interrupt</div><div class="v" id="mDrop">0</div><div class="u">lost-track</div></div>
-        <div class="tile"><div class="k">Sway</div><div class="v" id="mSway">—</div><div class="u">px SD (balance)</div></div>
-      </div>
-      <div id="faults" style="margin-top:8px;min-height:22px"></div>
-      <div style="margin-top:8px">
+      <h2>Side-by-side: baseline (Kynex-equiv) vs improved</h2>
+      <table><thead><tr><th>Metric</th><th>Baseline</th><th>Improved</th></tr></thead><tbody class="v" id="cmp"></tbody></table>
+      <div style="margin-top:10px">
         <h2>Thresholds (editable)</h2>
-        <div class="row">
-          <label>Flex enter °<input type="number" id="flexEnter"></label>
-          <label>Full rep °<input type="number" id="fullAngle"></label>
-          <label>Conf floor<input type="number" id="confFloor" value="0.5" step="0.05"></label>
-        </div>
-        <div class="row" style="margin-top:6px">
-          <label>Hold target °<input type="number" id="holdTarget"></label>
-          <label>Hold tol °<input type="number" id="holdTol" value="8"></label>
-          <label>Min sep (frames)<input type="number" id="minSep" value="6"></label>
-        </div>
+        <div class="row"><label>Flex enter °<input type="number" id="flexEnter"></label><label>Full rep °<input type="number" id="fullAngle"></label><label>Conf floor<input type="number" id="confFloor" value="0.5" step="0.05"></label></div>
+      </div>
+      <div style="margin-top:10px">
+        <h2>Reference (for export)</h2>
+        <div class="row"><label>Subject ID<input id="mSubject" placeholder="volunteer-01"></label><label>Device<input id="mDevice" placeholder="iQOO Neo 9"></label></div>
+        <div class="row" style="margin-top:6px"><label>Goniometer ROM °<input type="number" id="refRom"></label><label>Manual reps<input type="number" id="refReps"></label><label>Hold s<input type="number" id="refHold"></label></div>
+      </div>
+      <div class="controls" style="margin-top:10px">
+        <button class="sec" id="exportCsv" disabled>⬇ Per-frame CSV (both + landmarks)</button>
+        <button class="sec" id="exportJson" disabled>⬇ Summary JSON</button>
+        <span class="muted" id="frameCount">0 frames</span>
       </div>
     </div>
   </div>
 
-  <div class="panel">
-    <h2>Session metadata + reference (written into the export)</h2>
-    <div class="row">
-      <label>Subject ID (not a patient)<input id="mSubject" placeholder="volunteer-01"></label>
-      <label>Condition tags<input id="mCond" placeholder="sagittal,3m,chest,bright,full_body"></label>
-      <label>Device / phone<input id="mDevice" placeholder="Pixel 6a (mid)"></label>
-    </div>
-    <div class="row" style="margin-top:6px">
-      <label>Goniometer ROM ° (reference)<input type="number" id="refRom" placeholder="measured"></label>
-      <label>Manual rep count<input type="number" id="refReps" placeholder="counted"></label>
-      <label>Stopwatch hold s<input type="number" id="refHold" placeholder="timed"></label>
-    </div>
-    <div class="controls" style="margin-top:10px">
-      <button class="sec" id="exportCsv" disabled>⬇ Per-frame CSV</button>
-      <button class="sec" id="exportJson" disabled>⬇ Summary + per-rep JSON</button>
-      <span class="muted" id="frameCount">0 frames logged</span>
-    </div>
-  </div>
-
-  <details><summary>How to use & benchmark protocol</summary>
+  <details><summary>How to use (iQOO Neo 9 scenarios) & what's compared</summary>
     <div class="muted" style="margin-top:8px">
-      <p><b>1.</b> Pick the exercise + model + camera placement (the help line shows where to stand). Tap <b>Load model & start</b>.</p>
-      <p><b>2.</b> For <b>accuracy</b>: record a controlled clip with a goniometer reading visible, use <b>Uploaded video</b>; for <b>FPS/latency/interruptions</b>: use <b>Live camera</b> on the target phone.</p>
-      <p><b>3.</b> <b>Start recording</b> → perform 10 slow reps (pause ~2s at end-range), or a timed hold for balance → <b>Stop</b>.</p>
-      <p><b>4.</b> Enter the goniometer ROM, manual rep count and stopwatch hold → <b>export both files</b> → share them back. The offline harness (<code>experiments/x1_cv</code>) computes MAE / bias / 95% LoA / ICC vs your reference, and rep-count / hold error vs manual.</p>
-      <p class="err">This reports what the model output; it does not certify clinical accuracy.</p>
+      <p>Pick the exercise, set the <b>Scenario tag</b>, tap <b>Load model & start</b> (grant camera). For accuracy use <b>Uploaded video</b> of a controlled clip with a goniometer visible; for live robustness use <b>Live camera</b> on the iQOO.</p>
+      <p><b>Scenarios to perform:</b> partial body visibility (step a joint out of frame), temporary occlusion (briefly hide a knee), another person entering, rapid movement, poor lighting.</p>
+      <p><b>Start recording</b> → perform → <b>Stop</b> → enter references → export both files and share them. The CSV has per-frame angle + landmark status/confidence for BOTH pipelines + key-joint coordinates, so results can be analysed without subjective observation.</p>
+      <p class="err">Measures model output / algorithm behaviour, not clinical accuracy. Baseline approximates Kynex's techniques; it is not Kynex's actual engine.</p>
     </div>
   </details>
   <div class="status" id="status2"></div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core@4.22.0/dist/tf-core.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-converter@4.22.0/dist/tf-converter.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@4.22.0/dist/tf-backend-webgl.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection@2.1.3/dist/pose-detection.min.js"></script>
 <script type="module">
 import { FilesetResolver, PoseLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
 
-/* ---------- canonical landmark maps ---------- */
-const BLAZE={nose:0,shoulder_L:11,shoulder_R:12,elbow_L:13,elbow_R:14,wrist_L:15,wrist_R:16,hip_L:23,hip_R:24,knee_L:25,knee_R:26,ankle_L:27,ankle_R:28};
-const COCO={nose:0,shoulder_L:5,shoulder_R:6,elbow_L:7,elbow_R:8,wrist_L:9,wrist_R:10,hip_L:11,hip_R:12,knee_L:13,knee_R:14,ankle_L:15,ankle_R:16};
-const EDGES=[["shoulder_L","shoulder_R"],["shoulder_L","elbow_L"],["elbow_L","wrist_L"],["shoulder_R","elbow_R"],["elbow_R","wrist_R"],
-  ["shoulder_L","hip_L"],["shoulder_R","hip_R"],["hip_L","hip_R"],["hip_L","knee_L"],["knee_L","ankle_L"],["hip_R","knee_R"],["knee_R","ankle_R"]];
+/* ===== landmark maps (BlazePose-33) ===== */
+const LM={nose:0,shoulderL:11,shoulderR:12,elbowL:13,elbowR:14,wristL:15,wristR:16,hipL:23,hipR:24,kneeL:25,kneeR:26,ankleL:27,ankleR:28};
+const EDGES=[["shoulderL","shoulderR"],["shoulderL","elbowL"],["elbowL","wristL"],["shoulderR","elbowR"],["elbowR","wristR"],["shoulderL","hipL"],["shoulderR","hipR"],["hipL","hipR"],["hipL","kneeL"],["kneeL","ankleL"],["hipR","kneeR"],["kneeR","ankleR"]];
+const N=33;
 
-/* ---------- geometry (independent implementation; vector angles, aspect-corrected) ---------- */
-function angle(a,b,c){ // vertex b, pixel coords
-  const bax=a.x-b.x,bay=a.y-b.y,bcx=c.x-b.x,bcy=c.y-b.y;
-  const d=bax*bcx+bay*bcy,m=Math.hypot(bax,bay)*Math.hypot(bcx,bcy)+1e-9;
-  return Math.acos(Math.max(-1,Math.min(1,d/m)))*180/Math.PI;
-}
-function fromVertical(from,to){ const dx=to.x-from.x,dy=to.y-from.y,n=Math.hypot(dx,dy)+1e-9; return Math.acos(Math.max(-1,Math.min(1,-dy/n)))*180/Math.PI; }
-const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+/* ===== geometry (3D world + 2D image), matches Kynex angle math ===== */
+function angle3(a,b,c){const bax=a.x-b.x,bay=a.y-b.y,baz=a.z-b.z,bcx=c.x-b.x,bcy=c.y-b.y,bcz=c.z-b.z;const d=bax*bcx+bay*bcy+baz*bcz,m=Math.hypot(bax,bay,baz)*Math.hypot(bcx,bcy,bcz)+1e-9;return Math.acos(Math.max(-1,Math.min(1,d/m)))*180/Math.PI;}
+function angle2(a,b,c){const bax=a.x-b.x,bay=a.y-b.y,bcx=c.x-b.x,bcy=c.y-b.y;const d=bax*bcx+bay*bcy,m=Math.hypot(bax,bay)*Math.hypot(bcx,bcy)+1e-9;return Math.acos(Math.max(-1,Math.min(1,d/m)))*180/Math.PI;}
+const inFrame=p=>p&&p.x>-0.02&&p.x<1.02&&p.y>-0.02&&p.y<1.02;
 
-/* ---------- exercise configs (our own; thresholds configurable & clinician-reviewable) ----------
-   metric(pts) -> number (deg) | null ; higher-progress direction set by flexEnter/fullAngle polarity.
-   For most, a rep goes from 'rest' toward 'full' (angle DECREASES for squat/flexion-to-deep, INCREASES for extension).
-   'dir' = +1 if progress means metric INCREASES, -1 if DECREASES. */
-const EX = {
-  shoulder_flexion:{name:"Shoulder flexion (front raise)",unit:"deg",view:"side",help:"Stand side-on, ~2–3 m, phone at waist height. Working arm nearest camera; see shoulder, elbow, hip.",
-    req:["shoulder_L","elbow_L","hip_L"], dir:+1, rest:20, full:160, holdTarget:null,
-    metric:p=>angle(p.hip_L,p.shoulder_L,p.elbow_L),
-    faults:[{id:"trunk_lean",label:"Leaning back (trunk compensation)",test:p=>Math.abs(fromVertical(p.hip_L,p.shoulder_L))>20}]},
-  back_extension:{name:"Standing back extension",unit:"deg",view:"side",help:"Stand side-on, ~2–3 m, phone at waist height. Hands on lower back; see shoulder, hip, knee.",
-    req:["shoulder_L","hip_L","knee_L"], dir:+1, rest:0, full:20, holdTarget:null,
-    metric:p=>Math.max(0,fromVertical(p.hip_L,p.shoulder_L)),  // trunk backward lean from vertical (approx)
-    faults:[{id:"knee_bend",label:"Bending the knees",test:p=>angle(p.hip_L,p.knee_L,p.ankle_L)<160}]},
-  squat:{name:"Squat",unit:"deg",view:"front",help:"Face the camera, ~2–3 m, phone at waist height. See shoulders, hips, knees, ankles.",
-    req:["hip_L","knee_L","ankle_L","hip_R","knee_R","ankle_R"], dir:-1, rest:170, full:100, holdTarget:null,
-    metric:p=>{const l=angle(p.hip_L,p.knee_L,p.ankle_L),r=angle(p.hip_R,p.knee_R,p.ankle_R);return (l+r)/2;},
-    faults:[{id:"knee_valgus",label:"Knees falling inward (valgus)",test:p=>{
-      const hipW=Math.abs(p.hip_L.x-p.hip_R.x)+1e-6, kneeW=Math.abs(p.knee_L.x-p.knee_R.x), ankW=Math.abs(p.ankle_L.x-p.ankle_R.x);
-      return kneeW < 0.6*Math.min(hipW,ankW); }}]},
-  glute_bridge:{name:"Glute bridge",unit:"deg",view:"side",help:"Lie on your back, side-on to the camera, phone low. See shoulder, hip, knee.",
-    req:["shoulder_L","hip_L","knee_L"], dir:+1, rest:120, full:165, holdTarget:null,
-    metric:p=>angle(p.shoulder_L,p.hip_L,p.knee_L), // hip extension angle
-    faults:[{id:"incomplete_ext",label:"Hips not fully lifted",test:null}]},
-  single_leg_balance:{name:"Single-leg balance (hold)",unit:"deg",view:"front",help:"Face the camera, ~2–3 m. Stand on one leg; lift the other foot. See hips, knees, ankles.",
-    req:["hip_L","hip_R","ankle_L","ankle_R","knee_L","knee_R"], dir:+1, rest:0, full:1, holdTarget:1, hold:true,
-    metric:p=>{ // 'in hold' when one ankle clearly higher than the other (foot lifted); value = ankle height diff (px, normalized by hip width)
-      const hipW=Math.abs(p.hip_L.x-p.hip_R.x)+1e-6; return Math.abs(p.ankle_L.y-p.ankle_R.y)/hipW; },
-    swayOf:p=>mid(p.hip_L,p.hip_R).x,
-    faults:[{id:"foot_down",label:"Lifted foot touched down",test:null}]},
+/* ===== One-Euro filter (Casiez 2012, public-domain algorithm; shared by BOTH pipelines, as Kynex smooths) ===== */
+class OneEuro{constructor(mc,beta,dc=1){this.mc=mc;this.beta=beta;this.dc=dc;this.xp=null;this.dxp=0;this.tp=0;}
+  static a(co,dt){const tau=1/(2*Math.PI*co);return 1/(1+tau/dt);}
+  filter(x,t){if(!Number.isFinite(x))return x;if(this.xp===null){this.xp=x;this.tp=t;return x;}const dt=Math.max((t-this.tp)/1000,1e-3);const dx=(x-this.xp)/dt;const ad=OneEuro.a(this.dc,dt);const dxh=ad*dx+(1-ad)*this.dxp;const co=this.mc+this.beta*Math.abs(dxh);const a=OneEuro.a(co,dt);const xh=a*x+(1-a)*this.xp;this.xp=xh;this.dxp=dxh;this.tp=t;return xh;}}
+class Smoother{constructor(){this.f=new Map();this.mc=1.2;this.beta=0.05;}
+  k(key){let v=this.f.get(key);if(!v){v=new OneEuro(this.mc,this.beta);this.f.set(key,v);}return v;}
+  apply(pts,t,tag){return pts.map((p,i)=>({x:this.k(tag+i+"x").filter(p.x,t),y:this.k(tag+i+"y").filter(p.y,t),z:this.k(tag+i+"z").filter(p.z,t),visibility:p.visibility}));}
+  reset(){this.f.clear();}}
+
+/* ===== IMPROVED: soft confidence (temporal spike rejection) — mirrors cv_improvements/engine.ts ===== */
+class ConfidenceEstimator{constructor(){this.last=new Map();}
+  update(image,t){const out=new Array(image.length).fill(0);
+    for(let i=0;i<image.length;i++){const p=image[i];const vis=inFrame(p)?(p.visibility??1):0;const h=this.last.get(i);let rf=1;
+      if(h){const dt=Math.max((t-h.t)/1000,1e-3);const px=h.x+h.vx*dt,py=h.y+h.vy*dt;const r=Math.hypot(p.x-px,p.y-py);rf=r<=0.08?1:Math.max(0,1-(r-0.08)/0.15);if(inFrame(p))this.last.set(i,{x:p.x,y:p.y,t,vx:(p.x-h.x)/dt,vy:(p.y-h.y)/dt});}
+      else if(inFrame(p))this.last.set(i,{x:p.x,y:p.y,t,vx:0,vy:0});
+      out[i]=vis*rf;}
+    return out;}}
+
+/* ===== occlusion handlers. BASELINE: pause on hidden. IMPROVED: bounded extrapolation, tagged. ===== */
+function gateBaseline(image,conf,floor){return image.map((p,i)=>{const observed=inFrame(p)&&(conf[i]??p.visibility)>=floor;return observed?{...p,status:"observed",conf:conf[i]??p.visibility}:{...p,status:"hidden",conf:0};});}
+class OcclusionImproved{constructor(o={}){this.h=new Map();this.miss=new Map();this.floor=o.floor??0.5;this.maxMs=o.maxMs??300;this.maxFrames=o.maxFrames??9;this.tau=o.tau??150;}
+  gate(image,conf,t){return image.map((p,i)=>{const c=conf[i]??p.visibility??0;const observed=inFrame(p)&&c>=this.floor;
+    if(observed){const h=this.h.get(i);const dt=h?Math.max((t-h.t)/1000,1e-3):1e-3;this.h.set(i,{x:p.x,y:p.y,z:p.z,t,vx:h?(p.x-h.x)/dt:0,vy:h?(p.y-h.y)/dt:0,vz:h?(p.z-h.z)/dt:0,conf:c});this.miss.set(i,0);return {...p,status:"observed",conf:c};}
+    const h=this.h.get(i);const m=(this.miss.get(i)??0)+1;this.miss.set(i,m);
+    if(h){const age=t-h.t;if(age<=this.maxMs&&m<=this.maxFrames){const dt=age/1000;return {x:h.x+h.vx*dt,y:h.y+h.vy*dt,z:h.z+h.vz*dt,visibility:p.visibility,status:"estimated",conf:Math.min(h.conf,0.49)*Math.exp(-age/this.tau)};}}
+    return {...p,status:"hidden",conf:0};});}
+  reset(){this.h.clear();this.miss.clear();}}
+
+/* ===== IMPROVED: subject selection (vs baseline first-detection) ===== */
+function bbox(person){const pts=person.image.filter(p=>(p.visibility??0)>0.1&&inFrame(p));if(!pts.length)return{area:0,cx:.5,cy:.5};let x0=1,y0=1,x1=0,y1=0,sx=0,sy=0;for(const p of pts){x0=Math.min(x0,p.x);y0=Math.min(y0,p.y);x1=Math.max(x1,p.x);y1=Math.max(y1,p.y);sx+=p.x;sy+=p.y;}return{area:Math.max(0,x1-x0)*Math.max(0,y1-y0),cx:sx/pts.length,cy:sy/pts.length};}
+class SubjectSelector{constructor(){this.pc=null;this.ch=0;this.margin=0.25;this.stick=5;}
+  select(people){if(!people.length){this.pc=null;return{idx:null,switched:false};}
+    const sc=people.map(pr=>{const b=bbox(pr);const cen=1-Math.min(1,Math.hypot(b.cx-.5,b.cy-.5)/0.7);return{score:b.area*(0.5+0.5*cen),cx:b.cx,cy:b.cy};});
+    let cur=0;if(this.pc){let best=Infinity;sc.forEach((s,i)=>{const d=Math.hypot(s.cx-this.pc.cx,s.cy-this.pc.cy);if(d<best){best=d;cur=i;}});}else sc.forEach((s,i)=>{if(s.score>sc[cur].score)cur=i;});
+    let c=cur;sc.forEach((s,i)=>{if(i!==cur&&s.score>sc[c].score)c=i;});let switched=false;
+    if(c!==cur&&sc[c].score>sc[cur].score*(1+this.margin)){this.ch++;if(this.ch>=this.stick){switched=true;cur=c;this.ch=0;}}else this.ch=0;
+    this.pc={cx:sc[cur].cx,cy:sc[cur].cy};return{idx:cur,switched};}
+  reset(){this.pc=null;this.ch=0;}}
+
+const usableClinical=p=>p.status==="observed"&&p.conf>=0.5;
+const usableTracking=p=>p.status!=="hidden"&&p.conf>=0.3;
+
+/* ===== exercises (metric from 3D WORLD landmarks, like Kynex; faults in 2D image) ===== */
+const EX={
+ shoulder_flexion:{name:"Shoulder flexion",help:"Side-on, working arm nearest. See shoulder, elbow, hip.",req:["shoulderL","elbowL","hipL"],rest:30,full:150,metric:w=>angle3(w.hipL,w.shoulderL,w.elbowL)},
+ back_extension:{name:"Standing back extension",help:"Side-on. Hands on lower back; see shoulder, hip, knee.",req:["shoulderL","hipL","kneeL"],rest:0,full:20,metric:w=>{const v=angle3(w.kneeL,w.hipL,w.shoulderL);return Number.isFinite(v)?Math.max(0,180-v):null;}},
+ squat:{name:"Squat",help:"Face the camera. See shoulders, hips, knees, ankles.",req:["hipL","kneeL","ankleL","hipR","kneeR","ankleR"],rest:170,full:100,metric:w=>{const l=angle3(w.hipL,w.kneeL,w.ankleL),r=angle3(w.hipR,w.kneeR,w.ankleR);return (l+r)/2;}},
+ glute_bridge:{name:"Glute bridge",help:"Lie on your back, side-on. See shoulder, hip, knee.",req:["shoulderL","hipL","kneeL"],rest:125,full:165,metric:w=>angle3(w.shoulderL,w.hipL,w.kneeL)},
+ single_leg_balance:{name:"Single-leg balance (hold)",help:"Face the camera; stand on one leg.",req:["hipL","hipR","ankleL","ankleR"],rest:0,full:1,hold:true,metric:(w,img)=>{const hw=Math.abs(img.hipL.x-img.hipR.x)+1e-6;return Math.abs(img.ankleL.y-img.ankleR.y)/hw;}},
 };
 
-/* ---------- state ---------- */
+/* ===== a per-pipeline tracker (reps/continuity/counts) ===== */
+function mkPipe(){return{rep:{state:"rest",last:-999,peak:null,full:0,partial:0},angMin:Infinity,angMax:-Infinity,frames:0,tracked:0,estFrames:0,rejFrames:0,interruptions:0,wasTracked:true,holdBest:0,holdAcc:0,inHold:false,lastHoldT:0,switches:0,latEMA:0};}
+function progress(v,rest,full){const s=full-rest;return s===0?0:(v-rest)/s;}
+function stepRep(P,v,rest,full,enter,fi){const p=progress(v,rest,full),eP=progress(enter,rest,full),exit=0.15,part=0.5;
+  if(P.rep.state==="rest"){if(p>=eP){P.rep.state="active";P.rep.peak=p;}}
+  if(P.rep.state==="active"){if(p>P.rep.peak)P.rep.peak=p;if(p<=exit){P.rep.state="rest";if(P.rep.peak>=part&&fi-P.rep.last>=6){P.rep.last=fi;(P.rep.peak>=0.85?P.rep.full++:P.rep.partial++);}P.rep.peak=null;}}}
+
+/* ===== app state ===== */
 const $=id=>document.getElementById(id);
 const video=$("video"),overlay=$("overlay"),octx=overlay.getContext("2d");
-let backend=null,backendKind=null,running=false,recording=false,fileURL=null,rafId=null;
-let ex=null, series=[],rawLog=[],repLog=[],angMin=Infinity,angMax=-Infinity,frameIdx=0,dropFrames=0;
-let fpsEMA=0,latEMA=0,lastT=0, swayX=[], holdBest=0, holdAcc=0, lastHoldT=0, inHold=false;
-let rep={state:"rest",last:-999,peak:null,startPeak:null,full:0,partial:0,faultsInRep:new Set()};
-let faultState={}; // id -> {frames}
+let model=null,running=false,recording=false,fileURL=null,rafId=null,ex=null,overlayPipe="improved",lastT=0,fps=0;
+let smB=new Smoother(),smI=new Smoother(),confEst=new ConfidenceEstimator(),occI=new OcclusionImproved(),sel=new SubjectSelector();
+let base=mkPipe(),imp=mkPipe(),raw=[],frameIdx=0,calB=null,calI=null;
 
 function setStatus(s,e=false){$("status").textContent=s;$("status").className="status"+(e?" err":"");}
 function note(s){$("status2").textContent=s;}
-
-/* ---------- populate exercise selector ---------- */
-for(const [k,c] of Object.entries(EX)){ const o=document.createElement("option"); o.value=k; o.textContent=c.name; $("exercise").appendChild(o); }
-function applyExercise(){
-  ex=EX[$("exercise").value];
-  $("exerciseHelp").textContent=ex.help+(ex.view?` · view: ${ex.view}`:"");
-  $("mUnit").textContent=ex.hold?"idx":ex.unit;
-  // progress() already encodes direction via sign of (full-rest); enter at 35% of the range.
-  $("flexEnter").value=Math.round(ex.rest + (ex.full-ex.rest)*0.35);
-  $("fullAngle").value=ex.full;
-  $("holdTarget").value=ex.hold?"(auto)":"";
-  resetMetrics();
-}
+for(const [k,c] of Object.entries(EX)){const o=document.createElement("option");o.value=k;o.textContent=c.name;$("exercise").appendChild(o);}
+function applyExercise(){ex=EX[$("exercise").value];$("exerciseHelp").textContent=ex.help;$("flexEnter").value=Math.round(ex.rest+(ex.full-ex.rest)*0.35);$("fullAngle").value=ex.full;reset();}
 $("exercise").onchange=applyExercise;
+$("overlaySeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;overlayPipe=b.dataset.p;[...$("overlaySeg").children].forEach(x=>x.classList.toggle("active",x===b));};
 
-function resetMetrics(){
-  series=[];rawLog=[];repLog=[];angMin=Infinity;angMax=-Infinity;frameIdx=0;dropFrames=0;
-  fpsEMA=0;latEMA=0;swayX=[];holdBest=0;holdAcc=0;inHold=false;
-  rep={state:"rest",last:-999,peak:null,startPeak:null,full:0,partial:0,faultsInRep:new Set()};
-  faultState={};
-  for(const [id,v] of [["mAngle","—"],["mRom","—"],["mReps","0"],["mPartial","0"],["mHold","0.0"],["mConf","—"],["mFps","—"],["mLat","—"],["mDrop","0"],["mSway","—"]]) $(id).textContent=v;
-  $("faults").innerHTML=""; $("cue").textContent=""; $("frameCount").textContent="0 frames logged";
-  $("exportCsv").disabled=$("exportJson").disabled=true;
+function reset(){base=mkPipe();imp=mkPipe();raw=[];frameIdx=0;smB.reset();smI.reset();confEst=new ConfidenceEstimator();occI.reset();sel.reset();calB=null;calI=null;renderCmp();$("frameCount").textContent="0 frames";$("exportCsv").disabled=$("exportJson").disabled=true;$("cue").textContent="";octx&&octx.clearRect(0,0,overlay.width,overlay.height);}
+$("resetBtn").onclick=reset;
+
+async function loadModel(){setStatus("loading model…");try{const fs=await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");const mk=d=>PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task",delegate:d},runningMode:"VIDEO",numPoses:3,minPoseDetectionConfidence:0.5,minTrackingConfidence:0.5});try{model=await mk("GPU");}catch{model=await mk("CPU");}$("modelPill").textContent="mediapipe-full";$("modelPill").className="pill on";setStatus("model ready");return true;}catch(e){setStatus("model load failed: "+e.message,true);$("modelPill").className="pill off";return false;}}
+
+/* convert a MediaPipe person (landmarks+world) to {image:[],world:[]} arrays */
+function toPerson(lm,wld){return{image:lm.map(p=>({x:p.x,y:p.y,z:p.z,visibility:p.visibility})),world:wld.map(p=>({x:p.x,y:p.y,z:p.z,visibility:p.visibility}))};}
+function named(arr){const o={};for(const k in LM)o[k]=arr[LM[k]];return o;}
+
+function metricFrom(statusImg,statusWorld,clinical){ // returns {val, usableCount, allUsable}
+  const need=ex.req;const pred=clinical?usableClinical:usableTracking;
+  const okImg=need.every(k=>pred(statusImg[LM[k]]));
+  if(!okImg)return{val:null,ok:false};
+  const w=named(statusWorld),img=named(statusImg);
+  let v=ex.hold?ex.metric(w,img):ex.metric(w,img);
+  return{val:Number.isFinite(v)?v:null,ok:Number.isFinite(v)};
 }
-$("resetBtn").onclick=resetMetrics;
 
-/* ---------- model loading (licensing verified in header) ---------- */
-async function loadModel(){
-  const kind=$("model").value; setStatus("loading model…");
-  try{
-    if(kind==="mediapipe"){
-      const fs=await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
-      const make=d=>PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task",delegate:d},runningMode:"VIDEO",numPoses:1,minPoseDetectionConfidence:0.5,minTrackingConfidence:0.5});
-      try{ backend=await make("GPU"); }catch{ backend=await make("CPU"); }
-      backendKind="mediapipe";
-    }else{
-      await tf.setBackend("webgl");await tf.ready();
-      const type=kind==="movenet_thunder"?poseDetection.movenet.modelType.SINGLEPOSE_THUNDER:poseDetection.movenet.modelType.SINGLEPOSE_LIGHTNING;
-      backend=await poseDetection.createDetector(poseDetection.SupportedModels.MoveNet,{modelType:type}); backendKind="movenet";
+function runPipeline(P,statusImg,statusWorld,t,isImproved){
+  P.frames++;
+  const need=ex.req;
+  const trackOk=need.every(k=>usableTracking(statusImg[LM[k]]));
+  if(trackOk)P.tracked++;
+  if(!trackOk&&P.wasTracked)P.interruptions++;
+  P.wasTracked=trackOk;
+  // counts of estimated / rejected among required joints
+  for(const k of need){const s=statusImg[LM[k]];if(s.status==="estimated")P.estFrames++;else if(s.status==="hidden")P.rejFrames++;}
+  // metric: clinical (observed-only) drives reps/ROM; tracking metric for continuity display
+  const mc=metricFrom(statusImg,statusWorld,true);
+  if(mc.val!=null){
+    const cal=isImproved?(calI??(calI=ex.baselineOf?0:0)):(calB??(calB=0));
+    let v=mc.val;
+    P.angMin=Math.min(P.angMin,v);P.angMax=Math.max(P.angMax,v);
+    if(ex.hold){const inz=v>=0.25;if(inz){if(!P.inHold){P.inHold=true;P.holdAcc=0;P.lastHoldT=t;}else{P.holdAcc+=Math.min(t-P.lastHoldT,200);P.lastHoldT=t;}P.holdBest=Math.max(P.holdBest,P.holdAcc/1000);}else P.inHold=false;}
+    else stepRep(P,v,ex.rest,parseFloat($("fullAngle").value),parseFloat($("flexEnter").value),frameIdx);
+    P.lastVal=v;
+  } else P.lastVal=null;
+  return mc.val;
+}
+
+function drawOverlay(statusImg,w,h){octx.clearRect(0,0,overlay.width,overlay.height);const sx=video.clientWidth/w,sy=video.clientHeight/h;octx.lineWidth=3;octx.lineCap="round";
+  const col=s=>s.status==="observed"?"#49c17c":s.status==="estimated"?"#e0a33e":(s.status==="hidden"?null:"#e2574c");
+  for(const [a,b] of EDGES){const pa=statusImg[LM[a]],pb=statusImg[LM[b]];const ca=col(pa),cb=col(pb);if(pa&&pb&&ca&&cb){octx.strokeStyle=ca==="#49c17c"&&cb==="#49c17c"?"#49c17c":"#e0a33e";octx.beginPath();octx.moveTo(pa.x*w*sx,pa.y*h*sy);octx.lineTo(pb.x*w*sx,pb.y*h*sy);octx.stroke();}}
+  for(let i=11;i<N;i++){const p=statusImg[i];const c=col(p);if(!p||!c)continue;octx.fillStyle=c;octx.beginPath();octx.arc(p.x*w*sx,p.y*h*sy,p.status==="estimated"?6:5,0,7);octx.fill();}}
+
+function renderCmp(){const rows=[
+  ["Reps (full)",base.rep.full,imp.rep.full],["Reps (partial)",base.rep.partial,imp.rep.partial],
+  ["Joint angle °",fmt(base.lastVal),fmt(imp.lastVal)],["ROM °",fmt(iso(base)),fmt(iso(imp))],
+  ["Hold s",base.holdBest.toFixed(1),imp.holdBest.toFixed(1)],
+  ["Continuity %",pct(base),pct(imp)],["Interruptions",base.interruptions,imp.interruptions],
+  ["Estimated frames","—",imp.estFrames],["Rejected frames",base.rejFrames,imp.rejFrames],
+  ["Subject switches",base.switches,imp.switches],
+  ["FPS",fps?fps.toFixed(1):"—",fps?fps.toFixed(1):"—"],["Latency ms",base.latEMA?base.latEMA.toFixed(0):"—",imp.latEMA?imp.latEMA.toFixed(0):"—"],
+ ];
+ $("cmp").innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");}
+const fmt=v=>v==null?"—":(typeof v==="number"?v.toFixed(ex&&ex.hold?2:0):v);
+const iso=P=>Number.isFinite(P.angMax-P.angMin)?(P.angMax-P.angMin):null;
+const pct=P=>P.frames?((P.tracked/P.frames)*100).toFixed(1):"—";
+
+/* ===== main loop ===== */
+async function tick(){if(!running)return;const w=video.videoWidth,h=video.videoHeight;
+  if(w&&h){if(overlay.width!==video.clientWidth||overlay.height!==video.clientHeight){overlay.width=video.clientWidth;overlay.height=video.clientHeight;}
+    const t0=performance.now();let res;try{res=model.detectForVideo(video,t0);}catch(e){note("inference error: "+e.message);}
+    const now=performance.now();if(lastT){const inst=1000/Math.max(1,now-lastT);fps=fps?fps*0.9+inst*0.1:inst;}lastT=now;
+    const people=(res&&res.landmarks)?res.landmarks.map((lm,i)=>toPerson(lm,res.worldLandmarks[i])):[];
+    const floor=parseFloat($("confFloor").value)||0.5;
+    // subject selection
+    const bIdx=people.length?0:null;                       // baseline: first detection
+    const sres=sel.select(people); const iIdx=sres.idx;
+    if(sres.switched){imp.switches++;$("flash").style.display="block";setTimeout(()=>$("flash").style.display="none",700);}
+    let dispStatus=null;
+    if(bIdx!=null){
+      const pB=people[bIdx];
+      const tb0=performance.now();
+      const simgB=smB.apply(pB.image,t0,"i"),sworldB=smB.apply(pB.world,t0,"w");
+      const sB=gateBaseline(simgB,simgB.map(confidenceCurrent),floor);
+      runPipeline(base,sB,sworldB,t0,false);base.latEMA=base.latEMA?base.latEMA*0.9+(performance.now()-tb0)*0.1:(performance.now()-tb0);
+      if(overlayPipe==="baseline")dispStatus={img:sB,w,h};
     }
-    $("modelPill").textContent=kind;$("modelPill").className="pill on";setStatus("model ready");return true;
-  }catch(e){ setStatus("model load failed: "+e.message,true);$("modelPill").className="pill off";return false; }
-}
-
-function extract(result,w,h){
-  const out={},conf={};
-  if(backendKind==="mediapipe"){
-    if(!result.landmarks||!result.landmarks.length) return null;
-    const lm=result.landmarks[0];
-    for(const [n,i] of Object.entries(BLAZE)){const p=lm[i];out[n]={x:p.x*w,y:p.y*h};conf[n]=p.visibility??1;}
-  }else{
-    if(!result||!result.length||!result[0].keypoints) return null;
-    const kp=result[0].keypoints;
-    for(const [n,i] of Object.entries(COCO)){const p=kp[i];out[n]={x:p.x,y:p.y};conf[n]=p.score??1;}
+    if(iIdx!=null){
+      const pI=people[iIdx];
+      const ti0=performance.now();
+      const simgI=smI.apply(pI.image,t0,"i"),sworldI=smI.apply(pI.world,t0,"w");
+      const conf=confEst.update(simgI,t0);
+      const sI=occI.gate(simgI,conf,t0);
+      runPipeline(imp,sI,sworldI,t0,true);imp.latEMA=imp.latEMA?imp.latEMA*0.9+(performance.now()-ti0)*0.1:(performance.now()-ti0);
+      if(overlayPipe==="improved")dispStatus={img:sI,w,h};
+      if(recording){
+        const rowKeys=ex.req;const row={i:frameIdx,t:Math.round(t0),people:people.length,subj_base:bIdx,subj_imp:iIdx,switched:sres.switched?1:0,
+          base_angle:base.lastVal!=null?+base.lastVal.toFixed(2):"",imp_angle:imp.lastVal!=null?+imp.lastVal.toFixed(2):""};
+        for(const k of rowKeys){const b=(people[bIdx]?gateBaseline(smB.apply(people[bIdx].image,t0,"i"),people[bIdx].image.map(confidenceCurrent),floor)[LM[k]]:null);const s=sI[LM[k]];
+          row["b_"+k+"_st"]=b?b.status[0]:"";row["i_"+k+"_st"]=s.status[0];row["i_"+k+"_cf"]=+s.conf.toFixed(2);row["i_"+k+"_x"]=+s.x.toFixed(4);row["i_"+k+"_y"]=+s.y.toFixed(4);}
+        raw.push(row);$("frameCount").textContent=raw.length+" frames";}
+    }
+    if(dispStatus)drawOverlay(dispStatus.img,w,h);
+    // cue
+    const trackOk=ex.req.every(k=> (overlayPipe==="improved"?imp:base) && true);
+    $("cue").textContent=`${overlayPipe}: ${(overlayPipe==="improved"?imp:base).rep.full} reps · continuity ${pct(overlayPipe==="improved"?imp:base)}%`;
+    $("cue").className="cue";
+    renderCmp();frameIdx++;
   }
-  return {pts:out,conf};
-}
-function drawSkeleton(pts,sx,sy,focus){
-  octx.clearRect(0,0,overlay.width,overlay.height); octx.lineWidth=3; octx.lineCap="round";
-  for(const [a,b] of EDGES){ if(pts[a]&&pts[b]){octx.strokeStyle=(focus.has(a)&&focus.has(b))?"#39c0a8":"rgba(255,255,255,.4)";octx.beginPath();octx.moveTo(pts[a].x*sx,pts[a].y*sy);octx.lineTo(pts[b].x*sx,pts[b].y*sy);octx.stroke();} }
-  for(const n in pts){ if(n==="_")continue; octx.fillStyle=focus.has(n)?"#5aa0ff":"rgba(255,255,255,.7)";octx.beginPath();octx.arc(pts[n].x*sx,pts[n].y*sy,focus.has(n)?5:3,0,7);octx.fill(); }
-}
+  rafId=requestAnimationFrame(tick);}
 
-/* ---------- rep state machine (hysteresis on progress 0..1) ---------- */
-function progress(v){ const rest=ex.rest, full=parseFloat($("fullAngle").value); const span=full-rest; return span===0?0:(v-rest)/span; } // normalized so full≈1
-function stepRep(v,t){
-  const enterP=progress(parseFloat($("flexEnter").value)), p=progress(v), fullP=1.0, exitP=0.15, partialP=0.5, minSep=parseInt($("minSep").value)||6;
-  if(rep.state==="rest"){ if(p>=enterP){ rep.state="active"; rep.peak=p; rep.faultsInRep=new Set(); } }
-  if(rep.state==="active"){
-    if(p>rep.peak) rep.peak=p;
-    if(p<=exitP){
-      rep.state="rest";
-      if(rep.peak>=partialP && frameIdx-rep.last>=minSep){
-        rep.last=frameIdx;
-        const full=rep.peak>=fullP*0.85 && rep.faultsInRep.size===0;
-        (full?rep.full++:rep.partial++);
-        repLog.push({rep:repLog.length+1,peakProgress:+rep.peak.toFixed(3),full,faults:[...rep.faultsInRep],frame:frameIdx});
-      }
-      rep.peak=null;
-    }
-  }
-}
+function confidenceCurrent(p){return inFrame(p)?(p.visibility??1):0;}
 
-async function tick(){
-  if(!running)return;
-  const w=video.videoWidth,h=video.videoHeight;
-  if(w&&h){
-    if(overlay.width!==video.clientWidth||overlay.height!==video.clientHeight){overlay.width=video.clientWidth;overlay.height=video.clientHeight;}
-    const t0=performance.now(); let result;
-    try{ result=backendKind==="mediapipe"?backend.detectForVideo(video,t0):await backend.estimatePoses(video,{flipHorizontal:false}); }catch(e){ note("inference error: "+e.message); }
-    const lat=performance.now()-t0; latEMA=latEMA?latEMA*0.9+lat*0.1:lat;
-    const now=performance.now(); if(lastT){const inst=1000/Math.max(1,now-lastT);fpsEMA=fpsEMA?fpsEMA*0.9+inst*0.1:inst;} lastT=now;
-
-    const E=extract(result,w,h); const confFloor=parseFloat($("confFloor").value)||0;
-    let val=null,minc=null,tracked=false,activeFaults=[];
-    if(E && ex.req.every(j=>E.pts[j])){
-      minc=Math.min(...ex.req.map(j=>E.conf[j]));
-      if(minc>=confFloor){
-        val=ex.metric(E.pts); tracked=Number.isFinite(val);
-        if(tracked){
-          const sx=video.clientWidth/w,sy=video.clientHeight/h; drawSkeleton(E.pts,sx,sy,new Set(ex.req));
-          // faults (persistence gate: 5 frames)
-          for(const f of ex.faults){ if(!f.test)continue; let hit=false; try{hit=f.test(E.pts);}catch{} const st=faultState[f.id]||(faultState[f.id]={frames:0}); st.frames=hit?st.frames+1:0; if(st.frames>=5){activeFaults.push(f);} }
-          // sway (balance)
-          if(ex.swayOf){ swayX.push(ex.swayOf(E.pts)); if(swayX.length>90)swayX.shift(); }
-        }
-      }
-    }
-    if(!tracked){ dropFrames++; octx.clearRect(0,0,overlay.width,overlay.height); }
-
-    if(val!=null){
-      series.push(val); angMin=Math.min(angMin,val); angMax=Math.max(angMax,val);
-      if(ex.hold){ // hold logic for balance
-        const inZone=val>=0.25; // ankle height diff threshold (normalized) => foot lifted
-        if(inZone){ if(!inHold){inHold=true;holdAcc=0;lastHoldT=lastT;} else {holdAcc+=Math.min(lastT-lastHoldT,200);lastHoldT=lastT;} holdBest=Math.max(holdBest,holdAcc/1000); }
-        else { inHold=false; }
-        $("mHold").textContent=(holdBest).toFixed(1);
-        if(swayX.length>5){const m=swayX.reduce((a,b)=>a+b,0)/swayX.length;const sd=Math.sqrt(swayX.reduce((a,b)=>a+(b-m)*(b-m),0)/swayX.length);$("mSway").textContent=sd.toFixed(1);}
-      } else {
-        stepRep(val,lastT);
-        for(const f of activeFaults) rep.faultsInRep.add(f.id);
-      }
-      $("mAngle").textContent=ex.hold?val.toFixed(2):val.toFixed(0);
-      $("mRom").textContent=(angMax-angMin).toFixed(0);
-      $("mReps").textContent=rep.full; $("mPartial").textContent=rep.partial;
-      $("mConf").textContent=minc.toFixed(2);
-    }
-    $("mFps").textContent=fpsEMA?fpsEMA.toFixed(1):"—"; $("mLat").textContent=latEMA?latEMA.toFixed(0):"—"; $("mDrop").textContent=dropFrames;
-    // cue + fault chips
-    $("faults").innerHTML=activeFaults.map(f=>`<span class="faultchip">⚠ ${f.label}</span>`).join("");
-    const cue=$("cue"); if(!tracked){cue.textContent="Step into view — can't see the required joints";cue.className="cue bad";}
-    else if(activeFaults.length){cue.textContent=activeFaults[0].label;cue.className="cue bad";}
-    else {cue.textContent=ex.hold?`Hold — ${holdBest.toFixed(1)}s`:`${rep.full} reps`;cue.className="cue good";}
-
-    if(recording){
-      const row={i:frameIdx,t_ms:Math.round(t0),value:val!=null?+val.toFixed(3):"",min_conf:minc!=null?+minc.toFixed(3):"",tracked:tracked?1:0,lat_ms:+lat.toFixed(1),faults:activeFaults.map(f=>f.id).join("|")};
-      for(const j of ex.req) row["conf_"+j]=E&&E.conf[j]!=null?+E.conf[j].toFixed(3):"";
-      rawLog.push(row); $("frameCount").textContent=rawLog.length+" frames logged";
-    }
-    frameIdx++;
-  }
-  rafId=requestAnimationFrame(tick);
-}
-
-/* ---------- camera / file ---------- */
-async function startCamera(){
-  try{ const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:$("facing").value,width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30}},audio:false});
-    video.srcObject=s;video.removeAttribute("src");await video.play();return true;
-  }catch(e){ setStatus("camera denied/unavailable: "+e.message+" (needs HTTPS)",true);return false; }
-}
-function startFile(f){ if(fileURL)URL.revokeObjectURL(fileURL); fileURL=URL.createObjectURL(f); video.srcObject=null; video.src=fileURL; video.controls=true; video.muted=true; video.play(); }
-$("source").onchange=()=>{ $("facing").parentElement.style.display=$("source").value==="file"?"none":"flex"; };
-
-$("loadBtn").onclick=async()=>{
-  if(!backend||$("modelPill").textContent!==$("model").value){ if(!await loadModel())return; }
-  if($("source").value==="camera"){ if(!await startCamera())return; } else { $("fileInput").click(); return; }
-  running=true;$("recBtn").disabled=false;setStatus("running (camera)");cancelAnimationFrame(rafId);tick();
-};
-$("fileInput").onchange=e=>{const f=e.target.files[0];if(!f)return;startFile(f);running=true;$("recBtn").disabled=false;setStatus("running (file: "+f.name+")");cancelAnimationFrame(rafId);tick();};
-$("recBtn").onclick=()=>{recording=true;resetMetrics();$("recBtn").disabled=true;$("stopBtn").disabled=false;$("recBtn").classList.add("rec");note("recording…");};
-$("stopBtn").onclick=()=>{recording=false;$("stopBtn").disabled=true;$("recBtn").disabled=false;$("recBtn").classList.remove("rec");$("exportCsv").disabled=$("exportJson").disabled=rawLog.length===0;note("stopped — "+rawLog.length+" frames. Enter reference values, then export.");};
-
-/* ---------- export ---------- */
-function download(name,text,type){const b=new Blob([text],{type});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+/* ===== camera / file / export ===== */
+async function startCamera(){try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:$("facing").value,width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30}},audio:false});video.srcObject=s;video.removeAttribute("src");await video.play();return true;}catch(e){setStatus("camera denied/unavailable: "+e.message+" (needs HTTPS)",true);return false;}}
+function startFile(f){if(fileURL)URL.revokeObjectURL(fileURL);fileURL=URL.createObjectURL(f);video.srcObject=null;video.src=fileURL;video.controls=true;video.muted=true;video.play();}
+$("source").onchange=()=>{$("facing").parentElement.style.display=$("source").value==="file"?"none":"flex";};
+$("loadBtn").onclick=async()=>{if(!model){if(!await loadModel())return;}if($("source").value==="camera"){if(!await startCamera())return;}else{$("fileInput").click();return;}running=true;$("recBtn").disabled=false;setStatus("running");cancelAnimationFrame(rafId);tick();};
+$("fileInput").onchange=e=>{const f=e.target.files[0];if(!f)return;startFile(f);running=true;$("recBtn").disabled=false;setStatus("running (file)");cancelAnimationFrame(rafId);tick();};
+$("recBtn").onclick=()=>{recording=true;reset();recording=true;$("recBtn").disabled=true;$("stopBtn").disabled=false;$("recBtn").classList.add("rec");note("recording…");};
+$("stopBtn").onclick=()=>{recording=false;$("stopBtn").disabled=true;$("recBtn").disabled=false;$("recBtn").classList.remove("rec");$("exportCsv").disabled=$("exportJson").disabled=raw.length===0;note("stopped — "+raw.length+" frames. Enter references, then export.");};
+function dl(name,text,type){const b=new Blob([text],{type});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 function stamp(){return new Date().toISOString().replace(/[:.]/g,"-").slice(0,19);}
-function meta(){return {app:"cv_test_bench_v2",exercise:$("exercise").value,model:$("model").value,source:$("source").value,subject:$("mSubject").value,condition:$("mCond").value,device:$("mDevice").value,
-  flex_enter:+$("flexEnter").value,full_angle:+$("fullAngle").value,hold_tol:+$("holdTol").value,conf_floor:+$("confFloor").value,
-  ref_rom:$("refRom").value?+$("refRom").value:null,ref_reps:$("refReps").value?+$("refReps").value:null,ref_hold_s:$("refHold").value?+$("refHold").value:null};}
-$("exportCsv").onclick=()=>{
-  const cols=["i","t_ms","value","min_conf","tracked","lat_ms","faults",...ex.req.map(j=>"conf_"+j)];
-  const head=cols.join(",")+"\n"; const rows=rawLog.map(r=>cols.map(c=>r[c]??"").join(",")).join("\n");
-  download(`cvbench2_${$("exercise").value}_${$("model").value}_${stamp()}.raw.csv`,head+rows,"text/csv");
-};
-$("exportJson").onclick=()=>{
-  const tracked=rawLog.filter(r=>r.tracked).length;
-  const m=meta(),acc={};
-  if(m.ref_rom!=null&&isFinite(angMax-angMin))acc.rom_abs_error_deg=+Math.abs((angMax-angMin)-m.ref_rom).toFixed(2);
-  if(m.ref_reps!=null)acc.rep_count_error=rep.full-m.ref_reps;
-  if(m.ref_hold_s!=null)acc.hold_abs_error_s=+Math.abs(holdBest-m.ref_hold_s).toFixed(2);
-  const summary={tier:$("source").value==="camera"?"device_live":"recorded",generated:new Date().toISOString(),meta:m,
-    frames:rawLog.length,frames_tracked:tracked,detection_rate:rawLog.length?+(tracked/rawLog.length).toFixed(4):0,interruption_rate:rawLog.length?+(1-tracked/rawLog.length).toFixed(4):1,
-    rom_deg:isFinite(angMax-angMin)?+(angMax-angMin).toFixed(2):null,reps_full:rep.full,reps_partial:rep.partial,hold_s_best:+holdBest.toFixed(2),
-    fps_mean:+fpsEMA.toFixed(1),latency_ms_mean:+latEMA.toFixed(1),reps:repLog,
-    accuracy_vs_reference:Object.keys(acc).length?acc:null,
-    note:"Measures model output, not clinical accuracy. device_live FPS/latency valid on the physical device only."};
-  download(`cvbench2_${$("exercise").value}_${$("model").value}_${stamp()}.summary.json`,JSON.stringify(summary,null,2),"application/json");
+function meta(){return{app:"cv_test_bench_v3",exercise:$("exercise").value,model:"mediapipe-full",scenario:$("scenario").value,subject:$("mSubject").value,device:$("mDevice").value,flex_enter:+$("flexEnter").value,full_angle:+$("fullAngle").value,conf_floor:+$("confFloor").value,ref_rom:$("refRom").value?+$("refRom").value:null,ref_reps:$("refReps").value?+$("refReps").value:null,ref_hold_s:$("refHold").value?+$("refHold").value:null};}
+$("exportCsv").onclick=()=>{if(!raw.length)return;const cols=Object.keys(raw[0]);dl(`cvbench3_${$("exercise").value}_${$("scenario").value}_${stamp()}.csv`,cols.join(",")+"\n"+raw.map(r=>cols.map(c=>r[c]??"").join(",")).join("\n"),"text/csv");};
+$("exportJson").onclick=()=>{const sum=p=>({reps_full:p.rep.full,reps_partial:p.rep.partial,rom_deg:Number.isFinite(p.angMax-p.angMin)?+(p.angMax-p.angMin).toFixed(2):null,hold_s:+p.holdBest.toFixed(2),continuity:p.frames?+(p.tracked/p.frames).toFixed(4):0,interruptions:p.interruptions,estimated_frames:p.estFrames,rejected_frames:p.rejFrames,subject_switches:p.switches,latency_ms:+p.latEMA.toFixed(1)});
+  const m=meta(),acc={};if(m.ref_rom!=null){acc.baseline_rom_err=Number.isFinite(base.angMax-base.angMin)?+Math.abs((base.angMax-base.angMin)-m.ref_rom).toFixed(2):null;acc.improved_rom_err=Number.isFinite(imp.angMax-imp.angMin)?+Math.abs((imp.angMax-imp.angMin)-m.ref_rom).toFixed(2):null;}
+  if(m.ref_reps!=null){acc.baseline_rep_err=base.rep.full-m.ref_reps;acc.improved_rep_err=imp.rep.full-m.ref_reps;}
+  dl(`cvbench3_${$("exercise").value}_${$("scenario").value}_${stamp()}.summary.json`,JSON.stringify({generated:new Date().toISOString(),meta:m,frames:raw.length,fps_mean:+fps.toFixed(1),baseline:sum(base),improved:sum(imp),accuracy_vs_reference:Object.keys(acc).length?acc:null,note:"Baseline approximates Kynex techniques (not its code). Measures model output/algorithm behaviour, not clinical accuracy."},null,2),"application/json");};
+
+/* ===== self-check hook (headless verification; no camera needed) ===== */
+window.__selfcheck=function(){
+  const mkImg=(vis)=>{const a=Array.from({length:N},()=>({x:0.5,y:0.5,z:0,visibility:0}));a[LM.hipL]={x:.5,y:.45,z:0,visibility:1};a[LM.kneeL]={x:.5,y:.6,z:0,visibility:vis};a[LM.ankleL]={x:.5,y:.75,z:0,visibility:1};return a;};
+  const occ=new OcclusionImproved({floor:0.5,maxMs:300,maxFrames:9});
+  occ.gate(mkImg(0.9),mkImg(0.9).map(confidenceCurrent),0);occ.gate(mkImg(0.9),mkImg(0.9).map(confidenceCurrent),33);
+  const g=occ.gate(mkImg(0),mkImg(0).map(confidenceCurrent),66);
+  const ce=new ConfidenceEstimator();ce.update(mkImg(0.95),0);const tele=mkImg(0.95);tele[LM.kneeL].x=0.1;tele[LM.kneeL].y=0.1;const c=ce.update(tele,33)[LM.kneeL];
+  return{exercises:Object.keys(EX).length,knee_estimated_status:g[LM.kneeL].status,knee_estimated_conf:+g[LM.kneeL].conf.toFixed(3),estimated_nonclinical:!usableClinical(g[LM.kneeL]),teleport_conf:+c.toFixed(3),teleport_rejected:c<0.5,world_angle:+angle3({x:0,y:1,z:0},{x:0,y:0,z:0},{x:1,y:0,z:0}).toFixed(1)};
 };
 
-applyExercise();
-setStatus("ready — choose exercise, model & source, then Load");
+applyExercise();renderCmp();
+setStatus("ready — choose exercise & source, then Load");
 </script>
 </body>
 </html>
