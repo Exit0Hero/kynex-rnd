@@ -1,0 +1,3 @@
+Pose logs (kynex-replay-v1) from the user's second phone screen recording of 2026-12-05 (`WhatsApp Video 2026-12-05 at 1.35.31 PM.mp4`, 65 s). The video is not committed because it shows the face. Crop: x 99-477, y 376-1050 (379x675), the same as recording 1. 720 frames between 3.5 and 27.5 s; `frame_times.json` gives each frame's video time.
+Segments used by benchmarks.json: 8.0-17.6 s, front-view bilateral shoulder abduction (5 raises); 17.0-26.0 s, side-view shoulder flexion (4 reps, held out). Truth: REPORT_2026-12-06_catalogue.md.
+Models: A full 30 fps, B lite, C heavy, E full 15 fps (tasks-vision 1.2.3, VIDEO mode, numPoses 1).

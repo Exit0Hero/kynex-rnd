@@ -1,0 +1,157 @@
+{
+  "about": "Permanent real-video regression benchmark for the Kynex motion engine. Each case = one exercise segment of a real recording, replayed from MediaPipe pose logs (kynex-replay-v1) produced by several models / frame rates. Truth comes from frame-by-frame review of the source video (see the REPORT_*.md files). Tracking/measurement behaviour only, NOT clinical accuracy. Run: node benchmark.ts <candidate>/lib/motion/src [<baseline>/lib/motion/src]",
+  "cases": [
+    {
+      "id": "v1-side-shoulder-flexion",
+      "video": "2026-12-05 phone screen recording 10.45.24 PM, 7 straight-arm reps side-on",
+      "exercise": "shoulder-flexion",
+      "logs": [
+        "data/2026-12-05_shoulder_video/A_full_30fps.json.gz",
+        "data/2026-12-05_shoulder_video/B_lite_30fps.json.gz",
+        "data/2026-12-05_shoulder_video/C_heavy_30fps.json.gz",
+        "data/2026-12-05_shoulder_video/D_full_lowthr.json.gz",
+        "data/2026-12-05_shoulder_video/E_full_15fps.json.gz",
+        "data/2026-12-05_shoulder_video/F_full_bright.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": 7,
+        "full": [
+          7,
+          7
+        ],
+        "max_fault_cues": 0
+      },
+      "max_peak_spread_deg": 15
+    },
+    {
+      "id": "v2-side-shoulder-flexion",
+      "video": "2026-12-05 phone screen recording 1.35.31 PM, 17.0-26.0 s: 4 reps side-on to ~131-137 deg (image plane), elbows straight; full status is borderline (threshold 132 deg)",
+      "exercise": "shoulder-flexion",
+      "logs": [
+        "data/2026-12-05_arm_raises_video/A_full_30fps.json.gz",
+        "data/2026-12-05_arm_raises_video/B_lite_30fps.json.gz",
+        "data/2026-12-05_arm_raises_video/C_heavy_30fps.json.gz",
+        "data/2026-12-05_arm_raises_video/E_full_15fps.json.gz"
+      ],
+      "slice_ms": [
+        17000,
+        26000
+      ],
+      "truth": {
+        "reps": 4,
+        "full": [
+          2,
+          4
+        ],
+        "max_fault_cues": 0
+      },
+      "max_peak_spread_deg": 10
+    },
+    {
+      "id": "v2-front-shoulder-abduction",
+      "video": "2026-12-05 phone screen recording 1.35.31 PM, 8.0-17.6 s: 5 bilateral side raises facing the camera = 10 arm reps; elbows straight (no fault). Per-arm peaks: 2 raises overhead (~160-169), 4 arm-reps 129-138 (borderline), 2 short (~122). At 13.0 s one hand leaves the frame (MediaPipe guesses the wrist inside the frame).",
+      "exercise": "shoulder-abduction",
+      "logs": [
+        "data/2026-12-05_arm_raises_video/A_full_30fps.json.gz",
+        "data/2026-12-05_arm_raises_video/B_lite_30fps.json.gz",
+        "data/2026-12-05_arm_raises_video/C_heavy_30fps.json.gz",
+        "data/2026-12-05_arm_raises_video/E_full_15fps.json.gz"
+      ],
+      "slice_ms": [
+        8000,
+        17600
+      ],
+      "truth": {
+        "reps": 10,
+        "full": [
+          4,
+          8
+        ],
+        "max_fault_cues": 1,
+        "note": "max 1 cue tolerated per log: the out-of-frame wrist at 13.0 s (open issue, see REPORT)"
+      },
+      "max_peak_spread_deg": 8
+    },
+    {
+      "id": "lic-side-standing-knee-calf-raise",
+      "kind": "rule",
+      "video": "Wikimedia Commons 'Squat and Frontal Raise.webm' (Taco fleur, CC BY-SA 4.0), side view. Straight standing legs at 1.2/4.0/11.5/17.3 s (visual review); genuine knee bend ~140 deg (kettlebell swing) at 10.5 s.",
+      "exercise": "calf-raise",
+      "fault": "knee-bent",
+      "threshold_deg": 160,
+      "logs": [
+        "data/licensed_squat_side/full.json.gz",
+        "data/licensed_squat_side/lite.json.gz",
+        "data/licensed_squat_side/heavy.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 900,
+          "to_ms": 1500,
+          "expect": "silent"
+        },
+        {
+          "from_ms": 3700,
+          "to_ms": 4300,
+          "expect": "silent"
+        },
+        {
+          "from_ms": 11200,
+          "to_ms": 11800,
+          "expect": "silent"
+        },
+        {
+          "from_ms": 17000,
+          "to_ms": 17600,
+          "expect": "silent"
+        },
+        {
+          "from_ms": 10200,
+          "to_ms": 10800,
+          "expect": "fire"
+        }
+      ]
+    },
+    {
+      "id": "lic-side-standing-knee-hip-extension",
+      "kind": "rule",
+      "video": "Wikimedia Commons 'Squat and Frontal Raise.webm' (Taco fleur, CC BY-SA 4.0), side view. Straight standing legs at 1.2/4.0/11.5/17.3 s (visual review); genuine knee bend ~140 deg (kettlebell swing) at 10.5 s.",
+      "exercise": "hip-extension",
+      "fault": "knee-bent",
+      "threshold_deg": 150,
+      "logs": [
+        "data/licensed_squat_side/full.json.gz",
+        "data/licensed_squat_side/lite.json.gz",
+        "data/licensed_squat_side/heavy.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 900,
+          "to_ms": 1500,
+          "expect": "silent"
+        },
+        {
+          "from_ms": 3700,
+          "to_ms": 4300,
+          "expect": "silent"
+        },
+        {
+          "from_ms": 11200,
+          "to_ms": 11800,
+          "expect": "silent"
+        },
+        {
+          "from_ms": 17000,
+          "to_ms": 17600,
+          "expect": "silent"
+        },
+        {
+          "from_ms": 10200,
+          "to_ms": 10800,
+          "expect": "fire"
+        }
+      ]
+    }
+  ]
+}
