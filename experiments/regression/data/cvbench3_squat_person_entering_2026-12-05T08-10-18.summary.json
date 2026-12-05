@@ -1,0 +1,45 @@
+{
+  "generated": "2026-12-05T08:10:18.538Z",
+  "meta": {
+    "app": "cv_test_bench_v3",
+    "exercise": "squat",
+    "model": "mediapipe-full",
+    "scenario": "person_entering",
+    "subject": "",
+    "device": "",
+    "flex_enter": 146,
+    "full_angle": 100,
+    "conf_floor": 0.5,
+    "ref_rom": null,
+    "ref_reps": null,
+    "ref_hold_s": null
+  },
+  "frames": 474,
+  "fps_mean": 12.1,
+  "baseline": {
+    "reps_full": 1,
+    "reps_partial": 0,
+    "rom_deg": 87.61,
+    "hold_s": 0,
+    "continuity": 0.0841,
+    "interruptions": 25,
+    "estimated_frames": 0,
+    "rejected_frames": 1689,
+    "subject_switches": 0,
+    "latency_ms": 0.2
+  },
+  "improved": {
+    "reps_full": 1,
+    "reps_partial": 0,
+    "rom_deg": 87.61,
+    "hold_s": 0,
+    "continuity": 0.1252,
+    "interruptions": 18,
+    "estimated_frames": 228,
+    "rejected_frames": 1475,
+    "subject_switches": 4,
+    "latency_ms": 0.2
+  },
+  "accuracy_vs_reference": null,
+  "note": "Baseline approximates Kynex techniques (not its code). Measures model output/algorithm behaviour, not clinical accuracy."
+}

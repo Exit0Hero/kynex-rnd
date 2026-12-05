@@ -1,8 +1,15 @@
 # CV Test Bench — deployment record
 
 **Live:** https://msk-cv-bench.vercel.app  ·  Vercel project `msk-cv-bench` (team exit0heros-projects).
-**Current: v3.2 — raw 3D world-landmark export** (deployed 2026-12-05, deploy id dpl_GeS7GbxkHLbfgnMH66jRozMnzneA; live file byte-identical to repo, sha256 000e9173469ecf45…; live `__selfcheck` passed).
-Previous: v3.1 dpl_7Vp1LE6yiESaqVCFR4gD4bCwmwFz · v3 dpl_3XikKmK2kjx3BwWfWTdzHv6Hb1Dv.
+**Current: v3.3 — rejection layers removed, raw landmark log for real-engine replay** (deployed 2026-12-05, deploy id dpl_78AL8qShXmeviJaqX6SKdwz9ANeu; live file byte-identical to repo, sha256 fcdc4c4aeee395aa…; live `__selfcheck` passed: version v3.3, gate_matches_kynex true, confidence_estimator_removed true).
+Previous: v3.2 dpl_GeS7GbxkHLbfgnMH66jRozMnzneA · v3.1 dpl_7Vp1LE6yiESaqVCFR4gD4bCwmwFz · v3 dpl_3XikKmK2kjx3BwWfWTdzHv6Hb1Dv.
+
+## v3.3 changes (regression investigation)
+- **Removed** ConfidenceEstimator (its conf-0 lockout rejected 169/224 shoulder frames in the real shoulder recording, including a 3.5 s lockout) and SubjectSelector. `numPoses: 1`, as in Kynex.
+- **Baseline gate now matches Kynex**: mean visibility of the required joints ≥ 0.5 and every joint on-screen with visibility ≥ 0.2 (v3–v3.2 wrongly required every joint ≥ 0.5).
+- The occlusion model is the only remaining option, and it is **off by default** (`tgOcc`).
+- **Raw landmark log** button: downloads `cvbench_raw_<exercise>_<scenario>_<stamp>.json` (format `kynex-replay-v1`: all 33 image + world landmarks per frame, with timestamps). Replay it through real Kynex revisions with `experiments/regression/replay_kynex.ts`. The pipeline was validated end-to-end with a no-person video only; the with-person branch has not run yet.
+- Export meta `app` = `cv_test_bench_v3.3`.
 
 ## v3.2 changes
 Each CSV row adds the RAW (unsmoothed) world coordinates, visibility and on-screen flag of the 12 body joints of the improved subject (`w<j>_x/_y/_z/_v/_in`, j = 11–16, 23–28). Purpose: measure real segment-length noise offline with `experiments/kynex_pr/segment_noise.ts`, which replays the CSV through Kynex's actual `SegmentLengthGuard`. Export meta `app` = `cv_test_bench_v3.2`. Nothing else changed. The CSV row path was code-reviewed but not exercised headlessly (needs a camera or video).
