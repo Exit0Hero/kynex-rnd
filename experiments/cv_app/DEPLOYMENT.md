@@ -1,18 +1,19 @@
-# CV Test Bench — Deployment record
+# CV Test Bench — deployment record
 
-**Deployed 2026-12-03.** The isolated experimental CV test bench (`index.html` only) is live on Vercel.
+**Live:** https://msk-cv-bench.vercel.app  ·  Vercel project `msk-cv-bench` (team exit0heros-projects).
+**Current: v3 — dual-pipeline comparison** (deployed 2026-12-05, deploy id dpl_3XikKmK2kjx3BwWfWTdzHv6Hb1Dv).
 
-- **Live URL:** https://msk-cv-bench.vercel.app
-- **Vercel project:** `msk-cv-bench` (id `prj_sAQdSBitf1AwWtvIexKoZmQUw6B1`), scope `exit0heros-projects`.
-- **Deployment id:** `dpl_C4Gp3QDPoXDJLKHd7R7Aj7eNXjMV` · target: production · state: READY.
-- **Contents:** a single static `index.html`. No other repo file was deployed. Verified clean (no PII / credentials / proprietary research strings) before publishing.
-- **Access:** SSO/deployment protection disabled so the page opens on a phone without a Vercel login → the URL is **public but unlisted**. No password option on the hobby plan.
-- **Privacy:** all pose inference runs on-device (WASM/WebGL). The only outbound requests are GETs for the model libraries (jsDelivr) and MediaPipe weights (Google storage). No upload endpoint, no analytics, no telemetry. Exports are local file downloads only.
+## What v3 is
+Runs MediaPipe Pose Full once, then compares two gate strategies on identical frames:
+- **BASELINE (Kynex-equivalent):** One-Euro smoothing + 3D world-landmark angles + pause-on-hidden + raw-visibility confidence + first-detection subject. Approximates Kynex's techniques — NOT Kynex's actual code.
+- **IMPROVED:** + soft confidence (spike rejection) + short-horizon occlusion estimation (estimated landmarks tagged, conf<0.5, barred from clinical use) + smart subject selection.
+Side-by-side metrics, landmark-status overlay (observed/estimated/rejected), subject-switch flash, scenario tagging, per-frame CSV (both pipelines + per-joint status/conf/coords) + summary JSON.
 
-## Redeploy (after editing index.html)
-Re-run a Vercel deployment of `experiments/cv_app/index.html` to project `msk-cv-bench` (production). The source of truth is this repo file; the deployed copy must match it.
+## Verified live (window.__selfcheck on the deployed app)
+5 exercises; occlusion → estimated (conf 0.393, non-clinical=true); teleport → conf 0 (rejected); 3D angle math OK. Only console error = favicon 404 (benign).
 
-## Delete when finished
-Delete the Vercel project `msk-cv-bench` (or pause it) to take the URL offline. Deleting is immediate and stops the link working for everyone.
+## Privacy / scope
+All inference on-device; only model libraries + weights are fetched. No upload/telemetry. Exports are local files. Measures model output / algorithm behaviour, NOT clinical accuracy. Public-but-unlisted URL (hobby plan); delete the Vercel project to take offline.
 
-**Status:** this is the isolated experimental tool only. Production development remains paused. No gate in the readiness register (105) changes until real measurements exist.
+## Canonical source
+Repo `experiments/cv_app/index.html` is canonical; the deployed copy is a whitespace-trimmed equivalent. Improved algorithms mirror the PR-ready TS in `experiments/cv_improvements/`. Redeploy = re-run a Vercel deployment of index.html to project `msk-cv-bench` (production). No Kynex change.
