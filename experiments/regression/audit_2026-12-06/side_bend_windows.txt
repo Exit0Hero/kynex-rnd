@@ -1,0 +1,6 @@
+cand dev      genuine side-bend windows caught (>=50% of frames): 395/398
+cand heldout  genuine side-bend windows caught (>=50% of frames): 268/268
+cand total: 663/666
+base dev      genuine side-bend windows caught (>=50% of frames): 396/398
+base heldout  genuine side-bend windows caught (>=50% of frames): 268/268
+base total: 664/666

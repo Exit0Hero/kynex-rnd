@@ -1,0 +1,49 @@
+== candidate full
+1.24s fault leaning-back
+3.84s partial side=left peak=170.9 full=false
+5.84s fault leaning-back
+8.56s partial side=left peak=170.0 full=false
+10.48s fault leaning-back
+13.08s partial side=left peak=166.8 full=false
+15.00s fault leaning-back
+18.08s partial side=left peak=167.7 full=false
+== candidate lite
+1.16s fault leaning-back
+3.72s partial side=left peak=156.5 full=false
+5.80s fault leaning-back
+8.32s partial side=left peak=156.1 full=false
+10.44s fault leaning-back
+12.88s partial side=left peak=158.3 full=false
+14.96s fault leaning-back
+17.72s partial side=left peak=155.0 full=false
+== candidate heavy
+1.16s fault leaning-back
+10.44s fault leaning-back
+13.56s partial side=left peak=166.8 full=false
+15.00s fault leaning-back
+== original full
+4.12s fault leaning-back
+4.12s partial side=left peak=141.7 full=false
+8.76s fault leaning-back
+8.76s partial side=left peak=143.7 full=false
+13.28s fault leaning-back
+13.28s partial side=left peak=142.7 full=false
+18.12s fault leaning-back
+18.12s partial side=left peak=140.3 full=false
+== original lite
+1.24s fault leaning-back
+3.84s partial side=left peak=150.0 full=false
+5.80s fault leaning-back
+8.40s partial side=left peak=153.3 full=false
+10.44s fault leaning-back
+12.88s partial side=left peak=152.4 full=false
+15.00s fault leaning-back
+17.80s partial side=left peak=152.3 full=false
+== original heavy
+1.32s fault leaning-back
+8.96s fault leaning-back
+8.96s partial side=left peak=160.8 full=false
+13.56s fault leaning-back
+13.56s partial side=left peak=161.8 full=false
+18.40s fault leaning-back
+18.40s partial side=left peak=163.2 full=false

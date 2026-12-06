@@ -1,0 +1,44 @@
+== 9cef973
+9cef973 fix(camera): remove rejection layers that made real-camera tracking worse
+ artifacts/web/src/lib/pose.ts             | 32 ++++++++--------
+ lib/motion/src/filters.ts                 | 14 +++++--
+ lib/motion/src/index.ts                   |  1 -
+ lib/motion/src/subject.ts                 | 52 -------------------------
+ lib/motion/src/tracker.ts                 | 38 +++++++++++++------
+ lib/motion/test/anatomy.test.ts           | 14 +++----
+ lib/motion/test/camera-dropouts.test.ts   | 63 +++++++++++++++++++++++++++++++
+ lib/motion/test/framing.test.ts           | 18 ++++-----
+ lib/motion/test/subject.test.ts           | 42 ---------------------
+ lib/motion/test/temporal-outliers.test.ts | 25 ++++++++----
+== b9f5de0
+b9f5de0 fix(camera): side-view measurement and side choice, verified on a real recording
+ lib/motion/src/exercises/helpers.ts    | 34 +++++++++++--
+ lib/motion/src/exercises/neck-upper.ts |  6 +--
+ lib/motion/src/filters.ts              |  2 +-
+ lib/motion/src/tracker.ts              | 15 ++++--
+ lib/motion/test/filters.test.ts        | 23 +++++++++
+ lib/motion/test/side-view.test.ts      | 91 ++++++++++++++++++++++++++++++++++
+== 165acd7
+165acd7 fix(camera): front-view shoulder abduction measured in the image (coronal) plane
+ lib/motion/src/exercises/neck-upper.ts |  6 ++-
+ lib/motion/test/front-view.test.ts     | 67 ++++++++++++++++++++++++++++++++++
+== 21d44db
+21d44db fix(camera): side-view standing knee checks in the image plane (calf raise, hip extension)
+ lib/motion/src/exercises/helpers.ts | 10 +++++++--
+ lib/motion/src/exercises/lower.ts   |  4 ++--
+ lib/motion/test/side-knee.test.ts   | 44 +++++++++++++++++++++++++++++++++++++
+== 6f80fdf
+6f80fdf fix(form): don't read oblique-camera forward flexion as a sideways lean
+ lib/motion/src/exercises/helpers.ts | 26 ++++++++++++++-
+ lib/motion/test/side-lean.test.ts   | 65 +++++++++++++++++++++++++++++++++++++
+== c08cb7c
+c08cb7c fix(reps): squat counts reps when a straight knee reads short of 168 deg
+ lib/motion/src/exercises/lower.ts  |   4 +-
+ lib/motion/src/tracker.ts          | 134 +++++++++++++++++++++++++++----------
+ lib/motion/src/types.ts            |   7 ++
+ lib/motion/test/squat-rest.test.ts |  79 ++++++++++++++++++++++
+== 44f78bf
+44f78bf fix(camera): seated knee extension in the image plane; view gate holds mid-rep
+ lib/motion/src/exercises/lower.ts |  3 ++-
+ lib/motion/src/tracker.ts         | 12 +++++++++++-
+ lib/motion/test/side-knee.test.ts | 17 +++++++++++++++++

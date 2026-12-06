@@ -1,0 +1,51 @@
+<!DOCTYPE html><meta charset="utf-8"><title>video frame decoder</title>
+<script type="module">
+// Sequential frame capture for any codec Chromium can play (Theora .ogv, VP8/VP9 .webm, AV1 ...).
+// Seeking is NOT used: some streams (e.g. Theora without a seek index) stall on seek in headless
+// Chromium. The video plays at a reduced rate; requestVideoFrameCallback pauses on each presented
+// frame, the frame is drawn to a canvas and uploaded as JPEG together with its real media time.
+// Output: <dir>/00000.jpg ... and <dir>/manifest.json [{k, t}] -- the same layout run.html reads.
+//   await decodeVideo({ src: "x.ogv", dir: "lic_x", maxDim: 854, rate: 0.5, timeoutMs: 900000 })
+const up = (dir, name, body) => fetch(`/save?dir=${encodeURIComponent(dir)}&name=${encodeURIComponent(name)}`, { method: "POST", body });
+
+window.decodeVideo = async (cfg) => {
+  const v = document.createElement("video");
+  v.src = cfg.src; v.muted = true; v.playsInline = true; v.preload = "auto";
+  await new Promise((res, rej) => { v.onloadeddata = res; v.onerror = () => rej(new Error("cannot load " + cfg.src)); });
+  const s = Math.min(1, (cfg.maxDim ?? 854) / Math.max(v.videoWidth, v.videoHeight));
+  const W = Math.round(v.videoWidth * s), H = Math.round(v.videoHeight * s);
+  const c = new OffscreenCanvas(W, H), x = c.getContext("2d");
+  const man = []; let lastT = -1, dup = 0, uploads = [];
+  const t0 = performance.now();
+  await new Promise((resolve) => {
+    const done = () => resolve();
+    v.onended = done;
+    setTimeout(done, cfg.timeoutMs ?? 900000);
+    const onFrame = async (_now, meta) => {
+      v.pause();
+      const t = Math.round(meta.mediaTime * 1000 * 10) / 10;
+      if (t > lastT) {
+        x.drawImage(v, 0, 0, W, H);
+        const k = man.length;
+        const blob = await c.convertToBlob({ type: "image/jpeg", quality: 0.92 });
+        uploads.push(up(cfg.dir, `${String(k).padStart(5, "0")}.jpg`, blob));
+        if (uploads.length > 16) { await Promise.all(uploads); uploads = []; }
+        man.push({ k, t }); lastT = t;
+      } else dup++;
+      if (v.ended) return done();
+      v.requestVideoFrameCallback(onFrame);
+      v.play().catch(done);
+    };
+    v.playbackRate = cfg.rate ?? 0.5;
+    v.requestVideoFrameCallback(onFrame);
+    v.play().catch(done);
+  });
+  await Promise.all(uploads);
+  await up(cfg.dir, "manifest.json", JSON.stringify(man));
+  const dts = man.slice(1).map((m, i) => m.t - man[i].t).sort((a, b) => a - b);
+  return { dir: cfg.dir, frames: man.length, width: W, height: H, duration_s: v.duration, last_t_s: lastT / 1000,
+    median_dt_ms: dts[dts.length >> 1] ?? null, max_dt_ms: dts[dts.length - 1] ?? null, duplicates: dup,
+    wall_s: Math.round((performance.now() - t0) / 1000) };
+};
+window.ready = true;
+</script>

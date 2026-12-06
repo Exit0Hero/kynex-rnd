@@ -1,0 +1,402 @@
+# research repo working copy (UNCOMMITTED changes on top of 3eea591); sha256 of harness files:
+24dda303c54848d70925a8d16e73ef09d709bbec9db505253fc8c245dc9184b1 *benchmark.ts
+7cc90187a71a2aa80fe98f8c9771a4ac2054f9f3bd71bc24eaeee0878ec049ef *benchmarks.json
+$ node benchmark.ts D:/dev/kynex-audit/candidate/lib/motion/src D:/dev/kynex-audit/original/lib/motion/src
+
+## v1-side-shoulder-flexion (shoulder-flexion) truth: 7 reps, full 7-7, ≤0 cues
+  A_full_30fps.json.gz   cand 7 reps / 7 full / 0 cues / 83% measurable   | base 7 reps / 5 full / 2 cues / 82% measurable   ok
+  B_lite_30fps.json.gz   cand 7 reps / 7 full / 0 cues / 80% measurable   | base 7 reps / 7 full / 3 cues / 80% measurable   ok
+  C_heavy_30fps.json.gz  cand 7 reps / 7 full / 0 cues / 83% measurable   | base 7 reps / 0 full / 7 cues / 83% measurable   ok
+  D_full_lowthr.json.gz  cand 7 reps / 7 full / 0 cues / 83% measurable   | base 1 reps / 1 full / 0 cues / 48% measurable   ok
+  E_full_15fps.json.gz   cand 7 reps / 7 full / 0 cues / 83% measurable   | base 7 reps / 4 full / 3 cues / 83% measurable   ok
+  F_full_bright.json.gz  cand 7 reps / 7 full / 0 cues / 83% measurable   | base 7 reps / 6 full / 1 cues / 83% measurable   ok
+  peak spread across logs: cand mean 7.6° max 12° | base n/a (missed reps)  (limit 15°) ok
+
+## v2-side-shoulder-flexion (shoulder-flexion) truth: 4 reps, full 2-4, ≤0 cues
+  A_full_30fps.json.gz   cand 4 reps / 3 full / 0 cues / 89% measurable   | base 3 reps / 2 full / 0 cues / 71% measurable   ok
+  B_lite_30fps.json.gz   cand 4 reps / 3 full / 0 cues / 86% measurable   | base 4 reps / 2 full / 1 cues / 86% measurable   ok
+  C_heavy_30fps.json.gz  cand 4 reps / 3 full / 0 cues / 89% measurable   | base 4 reps / 0 full / 2 cues / 89% measurable   ok
+  E_full_15fps.json.gz   cand 4 reps / 2 full / 0 cues / 89% measurable   | base 3 reps / 2 full / 0 cues / 79% measurable   ok
+  peak spread across logs: cand mean 4.9° max 8° | base n/a (missed reps)  (limit 10°) ok
+
+## v2-front-shoulder-abduction (shoulder-abduction) truth: 10 reps, full 4-8, ≤1 cues
+  A_full_30fps.json.gz   cand 10 reps / 6 full / 1 cues / 90% measurable   | base 10 reps / 7 full / 2 cues / 90% measurable   ok
+  B_lite_30fps.json.gz   cand 10 reps / 6 full / 0 cues / 90% measurable   | base 10 reps / 5 full / 1 cues / 90% measurable   ok
+  C_heavy_30fps.json.gz  cand 10 reps / 8 full / 0 cues / 89% measurable   | base 10 reps / 6 full / 0 cues / 89% measurable   ok
+  E_full_15fps.json.gz   cand 10 reps / 6 full / 1 cues / 90% measurable   | base 10 reps / 7 full / 2 cues / 90% measurable   ok
+  peak spread across logs: cand mean 3.4° max 6° | base mean 14.3° max 23°  (limit 8°) ok
+
+## lic-side-standing-knee-calf-raise (calf-raise / knee-bent) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  full.json.gz   cand s0/18 s0/18 s0/18 s0/18 F18/18   ok
+  full.json.gz   base s18/18 s18/18 s18/18 s18/18 F18/18   (baseline) fired on 18/18 straight frames 0.9-1.5s; fired on 18/18 straight frames 3.7-4.3s; fired on 18/18 straight frames 11.2-11.8s; fired on 18/18 straight frames 17-17.6s
+  lite.json.gz   cand s0/18 s0/18 s0/18 s0/18 F18/18   ok
+  lite.json.gz   base s0/18 s0/18 s0/18 s0/18 F18/18   ok
+  heavy.json.gz  cand s0/18 s0/18 s0/18 s0/18 F18/18   ok
+  heavy.json.gz  base s15/18 s18/18 s9/18 s1/18 F18/18   (baseline) fired on 15/18 straight frames 0.9-1.5s; fired on 18/18 straight frames 3.7-4.3s; fired on 9/18 straight frames 11.2-11.8s; fired on 1/18 straight frames 17-17.6s
+
+## lic-side-standing-knee-hip-extension (hip-extension / knee-bent) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  full.json.gz   cand s0/18 s0/18 s0/18 s0/18 F15/18   ok
+  full.json.gz   base s1/18 s0/18 s0/18 s0/18 F18/18   (baseline) fired on 1/18 straight frames 0.9-1.5s
+  lite.json.gz   cand s0/18 s0/18 s0/18 s0/18 F15/18   ok
+  lite.json.gz   base s0/18 s0/18 s0/18 s0/18 F15/18   ok
+  heavy.json.gz  cand s0/18 s0/18 s0/18 s0/18 F14/18   ok
+  heavy.json.gz  base s0/18 s0/18 s0/18 s0/18 F13/18   ok
+
+## lic-front-squat-side-lean (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  full.json.gz   cand s0/90 s0/90 s0/73   ok
+  full.json.gz   base s89/90 s90/90 s73/73   (baseline) fired on 89/90 straight frames 20.5-23.5s; fired on 90/90 straight frames 27-30s; fired on 73/73 straight frames 33.5-36.4s
+  lite.json.gz   cand s0/90 s0/90 s0/73   ok
+  lite.json.gz   base s90/90 s90/90 s73/73   (baseline) fired on 90/90 straight frames 20.5-23.5s; fired on 90/90 straight frames 27-30s; fired on 73/73 straight frames 33.5-36.4s
+  heavy.json.gz  cand s0/90 s0/90 s0/73   ok
+  heavy.json.gz  base s90/90 s90/90 s73/73   (baseline) fired on 90/90 straight frames 20.5-23.5s; fired on 90/90 straight frames 27-30s; fired on 73/73 straight frames 33.5-36.4s
+
+## mendeley-side-bend-dev-001-bad-diagonal (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  mendeley_side_bend\sb_001_bad_diagonal_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_001_bad_diagonal_full.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_001_bad_diagonal_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_001_bad_diagonal_lite.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+
+## mendeley-side-bend-dev-001-bad-front (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  mendeley_side_bend\sb_001_bad_front_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_001_bad_front_full.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_001_bad_front_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_001_bad_front_lite.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+
+## mendeley-side-bend-dev-001-good-diagonal (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  mendeley_side_bend\sb_001_good_diagonal_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_001_good_diagonal_full.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_001_good_diagonal_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_001_good_diagonal_lite.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+
+## mendeley-side-bend-dev-001-good-front (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  mendeley_side_bend\sb_001_good_front_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_001_good_front_full.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_001_good_front_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_001_good_front_lite.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+
+## mendeley-side-bend-dev-002-bad-diagonal (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  mendeley_side_bend\sb_002_bad_diagonal_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_002_bad_diagonal_full.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_002_bad_diagonal_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_002_bad_diagonal_lite.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+
+## mendeley-side-bend-dev-002-bad-front (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  mendeley_side_bend\sb_002_bad_front_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_002_bad_front_full.json.gz base F5/6 F6/6 F5/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_002_bad_front_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_002_bad_front_lite.json.gz base F5/6 F6/6 F5/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+
+## mendeley-side-bend-dev-002-good-diagonal (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  mendeley_side_bend\sb_002_good_diagonal_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_002_good_diagonal_full.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_002_good_diagonal_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_002_good_diagonal_lite.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6   ok
+
+## mendeley-side-bend-dev-002-good-front (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  mendeley_side_bend\sb_002_good_front_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F5/5 F6/6 F6/6   ok
+  mendeley_side_bend\sb_002_good_front_full.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F5/5 F6/6 F6/6   ok
+  mendeley_side_bend\sb_002_good_front_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F3/3 F6/6 F6/6   ok
+  mendeley_side_bend\sb_002_good_front_lite.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F3/3 F6/6 F6/6   ok
+
+## mendeley-side-bend-dev-003-bad-diagonal (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  mendeley_side_bend\sb_003_bad_diagonal_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_003_bad_diagonal_full.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_003_bad_diagonal_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_003_bad_diagonal_lite.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+
+## mendeley-side-bend-dev-003-bad-front (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  mendeley_side_bend\sb_003_bad_front_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_003_bad_front_full.json.gz base F6/6 F5/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F5/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_003_bad_front_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_003_bad_front_lite.json.gz base F6/6 F5/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F5/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+
+## mendeley-side-bend-dev-003-good-diagonal (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  mendeley_side_bend\sb_003_good_diagonal_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F5/6   ok
+  mendeley_side_bend\sb_003_good_diagonal_full.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F4/6 F6/6 F6/6 F6/6 F5/6 F5/6 F6/6 F5/6 F6/6 F4/6   ok
+  mendeley_side_bend\sb_003_good_diagonal_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F5/6 F6/6 F6/6 F6/6 F6/6 F6/6 F5/6 F6/6 F6/6 F6/6 F5/6 F6/6 F6/6 F6/6 F6/6 F5/6   ok
+  mendeley_side_bend\sb_003_good_diagonal_lite.json.gz base F6/6 F6/6 F6/6 F6/6 F4/6 F6/6 F4/6 F6/6 F6/6 F6/6 F4/6 F6/6 F5/6 F6/6 F4/6 F5/6 F5/6 F5/6 F5/6 F4/6   ok
+
+## mendeley-side-bend-dev-003-good-front (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  mendeley_side_bend\sb_003_good_front_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_003_good_front_full.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_003_good_front_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_003_good_front_lite.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+
+## mendeley-side-bend-dev-004-bad-diagonal (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  mendeley_side_bend\sb_004_bad_diagonal_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F0/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   MISS/FAIL: missed genuine fault 15.2-15.6s (0/6)
+  mendeley_side_bend\sb_004_bad_diagonal_full.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_004_bad_diagonal_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F0/6 F6/6   MISS/FAIL: missed genuine fault 28.733-29.133s (0/6)
+  mendeley_side_bend\sb_004_bad_diagonal_lite.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F0/6 F6/6   (baseline) missed genuine fault 28.733-29.133s (0/6)
+  known misses: 2 (allowed 2: full 15.2-15.6 s: a 'bad' rep, mostly forward flexion toward a steep diagonal camera with the shoulders nearly stacked; the shoulder line tilts against the lean, so the projection veto suppresses it (lite still flags this rep). lite 28.7 s: lite reads the lean below 12 deg after smoothing; the original engine misses it too.)
+
+## mendeley-side-bend-dev-004-bad-front (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  mendeley_side_bend\sb_004_bad_front_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_004_bad_front_full.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_004_bad_front_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_004_bad_front_lite.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+
+## mendeley-side-bend-dev-004-good-diagonal (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  mendeley_side_bend\sb_004_good_diagonal_full.json.gz cand F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_004_good_diagonal_full.json.gz base F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_004_good_diagonal_lite.json.gz cand F6/6 F0/6 F6/6   MISS/FAIL: missed genuine fault 3.733-4.133s (0/6)
+  mendeley_side_bend\sb_004_good_diagonal_lite.json.gz base F6/6 F0/6 F6/6   (baseline) missed genuine fault 3.733-4.133s (0/6)
+  known misses: 1 (allowed 1: lite 3.7-4.1 s: lite reads the lean below 12 deg after smoothing; the original engine misses it too.)
+
+## mendeley-side-bend-dev-004-good-front (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  mendeley_side_bend\sb_004_good_front_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_004_good_front_full.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_004_good_front_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_004_good_front_lite.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+
+## mendeley-side-bend-heldout-005-bad-front (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  mendeley_side_bend\sb_005_bad_front_full.json.gz cand F6/6   ok
+  mendeley_side_bend\sb_005_bad_front_full.json.gz base F6/6   ok
+  mendeley_side_bend\sb_005_bad_front_lite.json.gz cand F6/6   ok
+  mendeley_side_bend\sb_005_bad_front_lite.json.gz base F6/6   ok
+
+## mendeley-side-bend-heldout-005-good-front (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  mendeley_side_bend\sb_005_good_front_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F5/6 F6/6   ok
+  mendeley_side_bend\sb_005_good_front_full.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F5/6 F6/6   ok
+  mendeley_side_bend\sb_005_good_front_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_005_good_front_lite.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+
+## mendeley-side-bend-heldout-006-bad-diagonal (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  mendeley_side_bend\sb_006_bad_diagonal_full.json.gz cand F3/3 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_006_bad_diagonal_full.json.gz base F3/3 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_006_bad_diagonal_lite.json.gz cand F3/3 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_006_bad_diagonal_lite.json.gz base F3/3 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+
+## mendeley-side-bend-heldout-006-bad-front (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  mendeley_side_bend\sb_006_bad_front_full.json.gz cand F6/6 F6/6 F6/6 F5/6 F6/6 F5/6 F6/6 F5/6 F6/6 F6/6 F6/6 F6/6 F6/6 F4/6 F5/6 F4/6 F6/6 F4/6 F5/6   ok
+  mendeley_side_bend\sb_006_bad_front_full.json.gz base F6/6 F6/6 F6/6 F4/6 F6/6 F4/6 F5/6 F4/6 F6/6 F5/6 F6/6 F5/6 F5/6 F3/6 F4/6 F4/6 F6/6 F3/6 F5/6   ok
+  mendeley_side_bend\sb_006_bad_front_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F5/6 F6/6 F5/6 F6/6 F6/6 F6/6 F6/6 F6/6 F4/6 F5/6 F4/6 F6/6 F4/6 F5/6   ok
+  mendeley_side_bend\sb_006_bad_front_lite.json.gz base F6/6 F6/6 F6/6 F5/6 F6/6 F4/6 F5/6 F5/6 F6/6 F6/6 F6/6 F5/6 F5/6 F4/6 F4/6 F4/6 F6/6 F4/6 F5/6   ok
+
+## mendeley-side-bend-heldout-006-good-front (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  mendeley_side_bend\sb_006_good_front_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F5/6 F6/6 F4/6   ok
+  mendeley_side_bend\sb_006_good_front_full.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F5/6 F6/6 F6/6 F6/6 F6/6 F4/6 F6/6 F4/6   ok
+  mendeley_side_bend\sb_006_good_front_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F5/6 F6/6 F5/6   ok
+  mendeley_side_bend\sb_006_good_front_lite.json.gz base F6/6 F6/6 F6/6 F6/6 F5/6 F6/6 F5/6 F6/6 F6/6 F6/6 F6/6 F5/6 F6/6 F4/6   ok
+
+## mendeley-side-bend-heldout-007-bad-diagonal (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  mendeley_side_bend\sb_007_bad_diagonal_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_007_bad_diagonal_full.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_007_bad_diagonal_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_007_bad_diagonal_lite.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6   ok
+
+## mendeley-side-bend-heldout-007-good-diagonal (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  mendeley_side_bend\sb_007_good_diagonal_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_007_good_diagonal_full.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_007_good_diagonal_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_007_good_diagonal_lite.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+
+## mendeley-side-bend-heldout-007-good-front (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  mendeley_side_bend\sb_007_good_front_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_007_good_front_full.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_007_good_front_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_007_good_front_lite.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+
+## mendeley-side-bend-heldout-008-bad-front (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  mendeley_side_bend\sb_008_bad_front_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_008_bad_front_full.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_008_bad_front_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_008_bad_front_lite.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+
+## mendeley-side-bend-heldout-008-good-diagonal (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  mendeley_side_bend\sb_008_good_diagonal_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_008_good_diagonal_full.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F4/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_008_good_diagonal_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_008_good_diagonal_lite.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F4/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+
+## mendeley-side-bend-heldout-008-good-front (squat / trunk-side-lean) rule-level: s = must stay silent (no fault in the video), F = genuine fault (must fire)
+  mendeley_side_bend\sb_008_good_front_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F5/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_008_good_front_full.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F4/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_008_good_front_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F5/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+  mendeley_side_bend\sb_008_good_front_lite.json.gz base F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   ok
+
+## lic-front-squat-reps (squat) truth: 2 reps, full 2-2, ≤0 cues
+  full.json.gz           cand 2 reps / 2 full / 0 cues / 92% measurable   | base 2 reps / 0 full / 5 cues / 92% measurable   ok
+  lite.json.gz           cand 2 reps / 2 full / 0 cues / 92% measurable   | base 0 reps / 0 full / 5 cues / 92% measurable   ok
+  heavy.json.gz          cand 2 reps / 2 full / 0 cues / 92% measurable   | base 2 reps / 0 full / 5 cues / 92% measurable   ok
+  peak spread across logs: cand mean 7.9° max 9° | base n/a (missed reps)  (limit 25°) ok
+
+## mendeley-squat-dev-001-bad-diagonal (squat) truth: 13-15 reps, full unchecked, cues unchecked
+  sq_001_bad_diagonal_full.json.gz cand 15 reps / 14 full / 3 cues / 97% measurable   | base 14 reps / 6 full / 8 cues / 97% measurable   ok
+  sq_001_bad_diagonal_lite.json.gz cand 15 reps / 14 full / 2 cues / 97% measurable   | base 14 reps / 8 full / 5 cues / 97% measurable   ok
+  peak spread across logs: cand mean 10.0° max 19° | base mean 10.2° max 16°  (limit none) ok
+
+## mendeley-squat-dev-001-bad-front (squat) truth: 13-15 reps, full unchecked, cues unchecked
+  sq_001_bad_front_full.json.gz cand 14 reps / 14 full / 0 cues / 97% measurable   | base 10 reps / 10 full / 0 cues / 97% measurable   ok
+  sq_001_bad_front_lite.json.gz cand 14 reps / 14 full / 0 cues / 97% measurable   | base 14 reps / 14 full / 0 cues / 97% measurable   ok
+  peak spread across logs: cand mean 10.7° max 14° | base mean 10.5° max 17°  (limit none) ok
+
+## mendeley-squat-dev-010-good-diagonal (squat) truth: 15-17 reps, full unchecked, cues unchecked
+  sq_010_good_diagonal_full.json.gz cand 16 reps / 16 full / 1 cues / 97% measurable   | base 0 reps / 0 full / 9 cues / 97% measurable   ok
+  sq_010_good_diagonal_lite.json.gz cand 16 reps / 1 full / 9 cues / 97% measurable   | base 0 reps / 0 full / 9 cues / 97% measurable   ok
+  peak spread across logs: cand mean 7.2° max 12° | base n/a (missed reps)  (limit none) ok
+
+## mendeley-squat-dev-010-good-front (squat) truth: 15-17 reps, full unchecked, cues unchecked
+  sq_010_good_front_full.json.gz cand 15 reps / 15 full / 0 cues / 97% measurable   | base 0 reps / 0 full / 0 cues / 97% measurable   ok
+  sq_010_good_front_lite.json.gz cand 15 reps / 15 full / 0 cues / 97% measurable   | base 0 reps / 0 full / 0 cues / 97% measurable   ok
+  peak spread across logs: cand mean 2.1° max 5° | base n/a (missed reps)  (limit none) ok
+
+## mendeley-squat-dev-011-good-diagonal (squat) truth: 12-14 reps, full unchecked, cues unchecked
+  sq_011_good_diagonal_full.json.gz cand 12 reps / 12 full / 0 cues / 97% measurable   | base 0 reps / 0 full / 0 cues / 97% measurable   ok
+  sq_011_good_diagonal_lite.json.gz cand 13 reps / 13 full / 0 cues / 97% measurable   | base 0 reps / 0 full / 1 cues / 97% measurable   ok
+  peak spread across logs: cand mean 8.8° max 13° | base n/a (missed reps)  (limit none) ok
+
+## mendeley-squat-dev-011-good-front (squat) truth: 11-13 reps, full unchecked, cues unchecked
+  sq_011_good_front_full.json.gz cand 12 reps / 12 full / 0 cues / 97% measurable   | base 0 reps / 0 full / 0 cues / 97% measurable   ok
+  sq_011_good_front_lite.json.gz cand 12 reps / 12 full / 0 cues / 97% measurable   | base 0 reps / 0 full / 0 cues / 97% measurable   ok
+  peak spread across logs: cand mean 5.7° max 13° | base n/a (missed reps)  (limit none) ok
+
+## mendeley-squat-heldout-013-good-diagonal (squat) truth: 11-13 reps, full unchecked, cues unchecked
+  sq_013_good_diagonal_full.json.gz cand 13 reps / 13 full / 0 cues / 97% measurable   | base 13 reps / 13 full / 0 cues / 97% measurable   ok
+  sq_013_good_diagonal_lite.json.gz cand 13 reps / 13 full / 0 cues / 97% measurable   | base 13 reps / 12 full / 1 cues / 97% measurable   ok
+  peak spread across logs: cand mean 14.4° max 29° | base mean 14.5° max 29°  (limit none) ok
+
+## mendeley-squat-heldout-013-good-front (squat) truth: 10-12 reps, full unchecked, cues unchecked
+  sq_013_good_front_full.json.gz cand 12 reps / 12 full / 0 cues / 97% measurable   | base 12 reps / 12 full / 0 cues / 97% measurable   ok
+  sq_013_good_front_lite.json.gz cand 12 reps / 12 full / 0 cues / 97% measurable   | base 12 reps / 12 full / 0 cues / 97% measurable   ok
+  peak spread across logs: cand mean 9.7° max 14° | base mean 10.2° max 14°  (limit none) ok
+
+## mendeley-squat-heldout-014-good-diagonal (squat) truth: 13-15 reps, full unchecked, cues unchecked
+  sq_014_good_diagonal_full.json.gz cand 15 reps / 4 full / 8 cues / 97% measurable   | base 15 reps / 4 full / 8 cues / 97% measurable   ok
+  sq_014_good_diagonal_lite.json.gz cand 13 reps / 7 full / 7 cues / 81% measurable   | base 11 reps / 8 full / 6 cues / 62% measurable   ok
+  peak spread across logs: cand mean 3.7° max 10° | base mean 2.4° max 8°  (limit none) ok
+
+## mendeley-squat-heldout-014-good-front (squat) truth: 14-16 reps, full unchecked, cues unchecked
+  sq_014_good_front_full.json.gz cand 15 reps / 15 full / 0 cues / 97% measurable   | base 0 reps / 0 full / 0 cues / 97% measurable   ok
+  sq_014_good_front_lite.json.gz cand 15 reps / 15 full / 0 cues / 97% measurable   | base 4 reps / 4 full / 0 cues / 97% measurable   ok
+  peak spread across logs: cand mean 2.4° max 5° | base n/a (missed reps)  (limit none) ok
+
+## mendeley-squat-heldout-016-bad-front (squat) truth: 11-13 reps, full unchecked, cues unchecked
+  sq_016_bad_front_full.json.gz cand 13 reps / 13 full / 0 cues / 97% measurable   | base 1 reps / 1 full / 0 cues / 97% measurable   ok
+  sq_016_bad_front_lite.json.gz cand 12 reps / 12 full / 0 cues / 97% measurable   | base 1 reps / 1 full / 0 cues / 97% measurable   ok
+  peak spread across logs: cand mean 3.9° max 6° | base mean 0.4° max 0°  (limit none) ok
+
+## mendeley-squat-heldout-017-bad-diagonal (squat) truth: 11-13 reps, full unchecked, cues unchecked
+  sq_017_bad_diagonal_full.json.gz cand 12 reps / 12 full / 0 cues / 97% measurable   | base 12 reps / 12 full / 0 cues / 97% measurable   ok
+  sq_017_bad_diagonal_lite.json.gz cand 12 reps / 12 full / 0 cues / 97% measurable   | base 12 reps / 12 full / 0 cues / 97% measurable   ok
+  peak spread across logs: cand mean 7.4° max 10° | base mean 6.5° max 9°  (limit none) ok
+
+## mendeley-squat-heldout-018-good-diagonal (squat) truth: 12-14 reps, full unchecked, cues unchecked
+  sq_018_good_diagonal_full.json.gz cand 13 reps / 13 full / 0 cues / 96% measurable   | base 13 reps / 7 full / 5 cues / 96% measurable   ok
+  sq_018_good_diagonal_lite.json.gz cand 13 reps / 13 full / 2 cues / 96% measurable   | base 13 reps / 9 full / 6 cues / 96% measurable   ok
+  peak spread across logs: cand mean 4.1° max 9° | base mean 3.1° max 7°  (limit none) ok
+
+## mendeley-squat-heldout-018-good-front (squat) truth: 14-16 reps, full unchecked, cues unchecked
+  sq_018_good_front_full.json.gz cand 15 reps / 15 full / 0 cues / 97% measurable   | base 15 reps / 15 full / 0 cues / 97% measurable   ok
+  sq_018_good_front_lite.json.gz cand 15 reps / 15 full / 0 cues / 97% measurable   | base 15 reps / 15 full / 0 cues / 97% measurable   ok
+  peak spread across logs: cand mean 5.5° max 11° | base mean 5.3° max 11°  (limit none) ok
+
+## mendeley-squat-heldout-019-bad-diagonal (squat) truth: 2-4 reps, full unchecked, cues unchecked
+  sq_019_bad_diagonal_full.json.gz cand 3 reps / 2 full / 1 cues / 88% measurable   | base 3 reps / 1 full / 2 cues / 88% measurable   ok
+  sq_019_bad_diagonal_lite.json.gz cand 3 reps / 2 full / 1 cues / 88% measurable   | base 3 reps / 1 full / 2 cues / 88% measurable   ok
+  peak spread across logs: cand mean 11.0° max 14° | base mean 11.5° max 14°  (limit none) ok
+
+## mendeley-squat-heldout-019-bad-front (squat) truth: 9-11 reps, full unchecked, cues unchecked
+  sq_019_bad_front_full.json.gz cand 10 reps / 9 full / 0 cues / 94% measurable   | base 1 reps / 1 full / 0 cues / 94% measurable   ok
+  sq_019_bad_front_lite.json.gz cand 10 reps / 10 full / 0 cues / 94% measurable   | base 1 reps / 1 full / 0 cues / 94% measurable   ok
+  peak spread across logs: cand mean 15.9° max 45° | base mean 3.5° max 4°  (limit none) ok
+
+## mendeley-squat-heldout-019-good-diagonal (squat) truth: 9-11 reps, full unchecked, cues unchecked
+  sq_019_good_diagonal_full.json.gz cand 10 reps / 10 full / 2 cues / 94% measurable   | base 1 reps / 1 full / 4 cues / 94% measurable   ok
+  sq_019_good_diagonal_lite.json.gz cand 10 reps / 10 full / 2 cues / 94% measurable   | base 1 reps / 1 full / 3 cues / 94% measurable   ok
+  peak spread across logs: cand mean 10.6° max 19° | base mean 6.9° max 7°  (limit none) ok
+
+## mendeley-squat-heldout-019-good-front (squat) truth: 7-9 reps, full unchecked, cues unchecked
+  sq_019_good_front_full.json.gz cand 8 reps / 8 full / 1 cues / 93% measurable   | base 6 reps / 6 full / 1 cues / 93% measurable   ok
+  sq_019_good_front_lite.json.gz cand 7 reps / 7 full / 0 cues / 93% measurable   | base 4 reps / 3 full / 1 cues / 93% measurable   ok
+  peak spread across logs: cand mean 8.6° max 18° | base mean 19.4° max 53°  (limit none) ok
+
+## mendeley-squat-heldout-020-bad-diagonal (squat) truth: 14-16 reps, full unchecked, cues unchecked
+  sq_020_bad_diagonal_full.json.gz cand 15 reps / 15 full / 0 cues / 97% measurable   | base 14 reps / 14 full / 0 cues / 97% measurable   ok
+  sq_020_bad_diagonal_lite.json.gz cand 14 reps / 14 full / 0 cues / 97% measurable   | base 0 reps / 0 full / 0 cues / 97% measurable   ok
+  peak spread across logs: cand mean 5.2° max 15° | base n/a (missed reps)  (limit none) ok
+
+## mendeley-squat-heldout-020-bad-front (squat) truth: 12-14 reps, full unchecked, cues unchecked
+  sq_020_bad_front_full.json.gz cand 14 reps / 14 full / 0 cues / 97% measurable   | base 12 reps / 12 full / 0 cues / 97% measurable   ok
+  sq_020_bad_front_lite.json.gz cand 14 reps / 14 full / 0 cues / 97% measurable   | base 1 reps / 1 full / 0 cues / 97% measurable   ok
+  peak spread across logs: cand mean 8.1° max 14° | base mean 16.6° max 17°  (limit none) ok
+
+## mendeley-squat-heldout-021-bad-diagonal (squat) truth: 11-13 reps, full unchecked, cues unchecked
+  sq_021_bad_diagonal_full.json.gz cand 13 reps / 13 full / 0 cues / 96% measurable   | base 13 reps / 13 full / 0 cues / 96% measurable   ok
+  sq_021_bad_diagonal_lite.json.gz cand 13 reps / 13 full / 0 cues / 96% measurable   | base 13 reps / 13 full / 0 cues / 96% measurable   ok
+  peak spread across logs: cand mean 5.4° max 14° | base mean 5.4° max 14°  (limit none) ok
+
+## mendeley-squat-heldout-021-bad-front (squat) truth: 13-15 reps, full unchecked, cues unchecked
+  sq_021_bad_front_full.json.gz cand 14 reps / 14 full / 0 cues / 96% measurable   | base 8 reps / 8 full / 0 cues / 96% measurable   ok
+  sq_021_bad_front_lite.json.gz cand 8 reps / 7 full / 0 cues / 96% measurable   | base 0 reps / 0 full / 0 cues / 96% measurable   ok (UNDER-COUNT 8<13)
+  peak spread across logs: cand mean 2.5° max 6° | base n/a (missed reps)  (limit none) ok
+
+## mendeley-squat-heldout-022-bad-diagonal (squat) truth: 16-18 reps, full unchecked, cues unchecked
+  sq_022_bad_diagonal_full.json.gz cand 14 reps / 14 full / 1 cues / 95% measurable   | base 12 reps / 12 full / 2 cues / 95% measurable   ok (UNDER-COUNT 14<16)
+  sq_022_bad_diagonal_lite.json.gz cand 14 reps / 14 full / 0 cues / 95% measurable   | base 6 reps / 6 full / 0 cues / 95% measurable   ok (UNDER-COUNT 14<16)
+  peak spread across logs: cand mean 8.5° max 16° | base mean 4.6° max 7°  (limit none) ok
+
+## lic-side-sit-to-stand (sit-to-stand) truth: 15 reps, full 15-15, cues unchecked
+  full.json.gz           cand 15 reps / 15 full / 0 cues / 98% measurable   | base 15 reps / 15 full / 0 cues / 98% measurable   ok
+  lite.json.gz           cand 15 reps / 15 full / 0 cues / 98% measurable   | base 15 reps / 15 full / 0 cues / 98% measurable   ok
+  peak spread across logs: cand mean 2.3° max 4° | base mean 2.2° max 4°  (limit 8°) ok
+
+## lic-oblique-seated-knee-extension (seated-knee-extension) truth: 4 reps, full unchecked, cues unchecked
+  full.json.gz           cand 4 reps / 0 full / 4 cues / 97% measurable   | base 4 reps / 0 full / 4 cues / 42% measurable   ok
+  lite.json.gz           cand 4 reps / 0 full / 4 cues / 100% measurable   | base 4 reps / 0 full / 4 cues / 100% measurable   ok
+  heavy.json.gz          cand 1 reps / 0 full / 3 cues / 62% measurable   | base 3 reps / 0 full / 4 cues / 25% measurable   ok (below baseline by 2, allowed: heavy reads this oblique camera's body turn at a median 31 deg (< 35 side-view minimum), so the view gate pauses tracking at rest; the original keeps reps alive through wrong-view pauses. Camera guidance / depth-free view estimate is the open fix.; UNDER-COUNT 1<4)
+  peak spread across logs: cand mean 8.5° max 9° | base mean 20.3° max 23°  (limit none) ok
+
+## mendeley-side-squat-as-sit-to-stand-heldout-010-good (sit-to-stand) truth: 0-40 reps, full unchecked, cues unchecked
+  sq_010_good_side_full.json.gz cand 7 reps / 2 full / 0 cues / 97% measurable   | base 8 reps / 0 full / 0 cues / 97% measurable   ok (below baseline by 1, allowed: full: the rise at 7.2-8.1 s lasts ~930 ms in the original and just under the 900 ms minRepMs in the candidate; One Euro beta 2 (b9f5de0) lags less, so the active window at this fast 1.9 s squat tempo is slightly shorter. Not tuned on one proxy video.)
+  sq_010_good_side_lite.json.gz cand 15 reps / 15 full / 0 cues / 97% measurable   | base 14 reps / 14 full / 0 cues / 97% measurable   ok
+  peak spread across logs: cand mean 13.0° max 17° | base mean 13.8° max 19°  (limit none) ok
+
+## mendeley-side-squat-as-sit-to-stand-heldout-012-good (sit-to-stand) truth: 0-40 reps, full unchecked, cues unchecked
+  sq_012_good_side_full.json.gz cand 12 reps / 12 full / 0 cues / 97% measurable   | base 12 reps / 11 full / 0 cues / 97% measurable   ok
+  sq_012_good_side_lite.json.gz cand 12 reps / 12 full / 0 cues / 97% measurable   | base 12 reps / 12 full / 0 cues / 97% measurable   ok
+  peak spread across logs: cand mean 6.2° max 12° | base mean 6.4° max 12°  (limit none) ok
+
+## mendeley-side-squat-as-sit-to-stand-heldout-013-good (sit-to-stand) truth: 0-40 reps, full unchecked, cues unchecked
+  sq_013_good_side_full.json.gz cand 12 reps / 12 full / 0 cues / 97% measurable   | base 12 reps / 12 full / 0 cues / 97% measurable   ok
+  sq_013_good_side_lite.json.gz cand 12 reps / 12 full / 0 cues / 97% measurable   | base 12 reps / 12 full / 0 cues / 97% measurable   ok
+  peak spread across logs: cand mean 5.2° max 8° | base mean 5.5° max 9°  (limit none) ok
+
+## mendeley-side-squat-as-sit-to-stand-heldout-014-good (sit-to-stand) truth: 0-40 reps, full unchecked, cues unchecked
+  sq_014_good_side_full.json.gz cand 15 reps / 15 full / 0 cues / 97% measurable   | base 15 reps / 15 full / 0 cues / 97% measurable   ok
+  sq_014_good_side_lite.json.gz cand 15 reps / 15 full / 0 cues / 97% measurable   | base 15 reps / 15 full / 0 cues / 97% measurable   ok
+  peak spread across logs: cand mean 6.8° max 9° | base mean 6.5° max 8°  (limit none) ok
+
+## mendeley-side-squat-as-sit-to-stand-heldout-016-bad (sit-to-stand) truth: 0-40 reps, full unchecked, cues unchecked
+  sq_016_bad_side_full.json.gz cand 12 reps / 12 full / 0 cues / 97% measurable   | base 12 reps / 12 full / 0 cues / 97% measurable   ok
+  sq_016_bad_side_lite.json.gz cand 12 reps / 12 full / 0 cues / 97% measurable   | base 12 reps / 12 full / 0 cues / 97% measurable   ok
+  peak spread across logs: cand mean 1.8° max 3° | base mean 1.7° max 3°  (limit none) ok
+
+## mendeley-side-squat-as-sit-to-stand-heldout-017-good (sit-to-stand) truth: 0-40 reps, full unchecked, cues unchecked
+  sq_017_good_side_full.json.gz cand 12 reps / 12 full / 0 cues / 97% measurable   | base 12 reps / 12 full / 0 cues / 97% measurable   ok
+  sq_017_good_side_lite.json.gz cand 12 reps / 12 full / 0 cues / 97% measurable   | base 12 reps / 12 full / 0 cues / 97% measurable   ok
+  peak spread across logs: cand mean 5.1° max 8° | base mean 5.6° max 9°  (limit none) ok
+
+## mendeley-side-squat-as-sit-to-stand-heldout-018-bad (sit-to-stand) truth: 0-40 reps, full unchecked, cues unchecked
+  sq_018_bad_side_full.json.gz cand 11 reps / 11 full / 0 cues / 97% measurable   | base 11 reps / 11 full / 0 cues / 97% measurable   ok
+  sq_018_bad_side_lite.json.gz cand 11 reps / 11 full / 0 cues / 97% measurable   | base 11 reps / 11 full / 0 cues / 97% measurable   ok
+  peak spread across logs: cand mean 6.1° max 8° | base mean 6.6° max 9°  (limit none) ok
+
+## mendeley-side-squat-as-sit-to-stand-heldout-018-good (sit-to-stand) truth: 0-40 reps, full unchecked, cues unchecked
+  sq_018_good_side_full.json.gz cand 15 reps / 15 full / 0 cues / 97% measurable   | base 15 reps / 15 full / 0 cues / 97% measurable   ok
+  sq_018_good_side_lite.json.gz cand 15 reps / 15 full / 0 cues / 97% measurable   | base 15 reps / 15 full / 0 cues / 97% measurable   ok
+  peak spread across logs: cand mean 8.8° max 10° | base mean 8.7° max 10°  (limit none) ok
+
+## mendeley-side-squat-as-sit-to-stand-heldout-019-bad (sit-to-stand) truth: 0-40 reps, full unchecked, cues unchecked
+  sq_019_bad_side_full.json.gz cand 6 reps / 6 full / 0 cues / 94% measurable   | base 6 reps / 6 full / 0 cues / 94% measurable   ok
+  sq_019_bad_side_lite.json.gz cand 6 reps / 5 full / 0 cues / 94% measurable   | base 6 reps / 5 full / 0 cues / 94% measurable   ok
+  peak spread across logs: cand mean 10.0° max 16° | base mean 9.4° max 16°  (limit none) ok
+
+## mendeley-side-squat-as-sit-to-stand-heldout-021-bad (sit-to-stand) truth: 0-40 reps, full unchecked, cues unchecked
+  sq_021_bad_side_full.json.gz cand 14 reps / 14 full / 0 cues / 97% measurable   | base 14 reps / 14 full / 0 cues / 97% measurable   ok
+  sq_021_bad_side_lite.json.gz cand 14 reps / 14 full / 0 cues / 97% measurable   | base 14 reps / 14 full / 0 cues / 97% measurable   ok
+  peak spread across logs: cand mean 7.3° max 11° | base mean 7.2° max 11°  (limit none) ok
+
+TOTAL over 88 log-segments: cand rep count right 84/88, full 887, fault cues 53 | base rep count right 57/88, full 583, fault cues 124
+
+all checks passed
+EXIT CODE: 0

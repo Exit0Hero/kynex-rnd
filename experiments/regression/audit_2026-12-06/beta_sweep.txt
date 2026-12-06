@@ -1,0 +1,48 @@
+$ SMOOTHER='{"beta":0.05}' node benchmark.ts D:/dev/kynex-audit/candidate/lib/motion/src D:/dev/kynex-audit/original/lib/motion/src
+  B_lite_30fps.json.gz   cand 7 reps / 7 full / 1 cues / 80% measurable   | base 7 reps / 7 full / 3 cues / 80% measurable   FAIL: 1 cues {"elbow-bent":1}
+  A_full_30fps.json.gz   cand 4 reps / 1 full / 0 cues / 89% measurable   | base 3 reps / 2 full / 0 cues / 71% measurable   FAIL: full 1∉[2,4]
+  E_full_15fps.json.gz   cand 4 reps / 0 full / 0 cues / 89% measurable   | base 3 reps / 2 full / 0 cues / 79% measurable   FAIL: full 0∉[2,4]
+  A_full_30fps.json.gz   cand 10 reps / 4 full / 2 cues / 90% measurable   | base 10 reps / 7 full / 2 cues / 90% measurable   FAIL: 2 cues {"elbow-bent":2}
+  E_full_15fps.json.gz   cand 10 reps / 4 full / 2 cues / 90% measurable   | base 10 reps / 7 full / 2 cues / 90% measurable   FAIL: 2 cues {"elbow-bent":2}
+  full.json.gz   cand s1/18 s0/18 s0/18 s0/18 F18/18   MISS/FAIL: fired on 1/18 straight frames 0.9-1.5s
+  mendeley_side_bend\sb_004_bad_diagonal_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F0/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   MISS/FAIL: missed genuine fault 15.2-15.6s (0/6)
+  mendeley_side_bend\sb_004_bad_diagonal_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F0/6 F6/6   MISS/FAIL: missed genuine fault 28.733-29.133s (0/6)
+  mendeley_side_bend\sb_004_good_diagonal_lite.json.gz cand F6/6 F0/6 F6/6   MISS/FAIL: missed genuine fault 3.733-4.133s (0/6)
+TOTAL over 88 log-segments: cand rep count right 84/88, full 867, fault cues 56 | base rep count right 57/88, full 583, fault cues 124
+6 check(s) FAILED
+
+$ SMOOTHER='{"beta":0.5}' node benchmark.ts D:/dev/kynex-audit/candidate/lib/motion/src D:/dev/kynex-audit/original/lib/motion/src
+  B_lite_30fps.json.gz   cand 7 reps / 7 full / 1 cues / 80% measurable   | base 7 reps / 7 full / 2 cues / 80% measurable   FAIL: 1 cues {"elbow-bent":1}
+  E_full_15fps.json.gz   cand 4 reps / 1 full / 0 cues / 89% measurable   | base 3 reps / 3 full / 0 cues / 79% measurable   FAIL: full 1∉[2,4]
+  A_full_30fps.json.gz   cand 10 reps / 5 full / 2 cues / 90% measurable   | base 10 reps / 7 full / 2 cues / 90% measurable   FAIL: 2 cues {"elbow-bent":2}
+  full.json.gz   cand s1/18 s0/18 s0/18 s0/18 F18/18   MISS/FAIL: fired on 1/18 straight frames 0.9-1.5s
+  mendeley_side_bend\sb_004_bad_diagonal_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F0/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   MISS/FAIL: missed genuine fault 15.2-15.6s (0/6)
+  mendeley_side_bend\sb_004_bad_diagonal_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F0/6 F6/6   MISS/FAIL: missed genuine fault 28.733-29.133s (0/6)
+  mendeley_side_bend\sb_004_good_diagonal_lite.json.gz cand F6/6 F0/6 F6/6   MISS/FAIL: missed genuine fault 3.733-4.133s (0/6)
+TOTAL over 88 log-segments: cand rep count right 84/88, full 874, fault cues 56 | base rep count right 57/88, full 599, fault cues 125
+4 check(s) FAILED
+
+$ SMOOTHER='{"beta":1}' node benchmark.ts D:/dev/kynex-audit/candidate/lib/motion/src D:/dev/kynex-audit/original/lib/motion/src
+  full.json.gz   cand s1/18 s0/18 s0/18 s0/18 F18/18   MISS/FAIL: fired on 1/18 straight frames 0.9-1.5s
+  mendeley_side_bend\sb_004_bad_diagonal_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F0/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   MISS/FAIL: missed genuine fault 15.2-15.6s (0/6)
+  mendeley_side_bend\sb_004_bad_diagonal_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F0/6 F6/6   MISS/FAIL: missed genuine fault 28.733-29.133s (0/6)
+  mendeley_side_bend\sb_004_good_diagonal_lite.json.gz cand F6/6 F0/6 F6/6   MISS/FAIL: missed genuine fault 3.733-4.133s (0/6)
+TOTAL over 88 log-segments: cand rep count right 84/88, full 882, fault cues 54 | base rep count right 59/88, full 614, fault cues 125
+1 check(s) FAILED
+
+$ SMOOTHER='{"beta":2}' node benchmark.ts D:/dev/kynex-audit/candidate/lib/motion/src D:/dev/kynex-audit/original/lib/motion/src
+  mendeley_side_bend\sb_004_bad_diagonal_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F0/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   MISS/FAIL: missed genuine fault 15.2-15.6s (0/6)
+  mendeley_side_bend\sb_004_bad_diagonal_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F0/6 F6/6   MISS/FAIL: missed genuine fault 28.733-29.133s (0/6)
+  mendeley_side_bend\sb_004_good_diagonal_lite.json.gz cand F6/6 F0/6 F6/6   MISS/FAIL: missed genuine fault 3.733-4.133s (0/6)
+TOTAL over 88 log-segments: cand rep count right 84/88, full 887, fault cues 53 | base rep count right 60/88, full 621, fault cues 125
+all checks passed
+
+$ SMOOTHER='{"beta":4}' node benchmark.ts D:/dev/kynex-audit/candidate/lib/motion/src D:/dev/kynex-audit/original/lib/motion/src
+  D_full_lowthr.json.gz  cand 8 reps / 7 full / 0 cues / 83% measurable   | base 4 reps / 4 full / 0 cues / 48% measurable   FAIL: reps 8∉[7,7]
+  lite.json.gz   cand s0/90 s1/90 s0/73   MISS/FAIL: fired on 1/90 straight frames 27-30s
+  mendeley_side_bend\sb_004_bad_diagonal_full.json.gz cand F6/6 F6/6 F6/6 F6/6 F0/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6   MISS/FAIL: missed genuine fault 15.2-15.6s (0/6)
+  mendeley_side_bend\sb_004_bad_diagonal_lite.json.gz cand F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F6/6 F0/6 F6/6   MISS/FAIL: missed genuine fault 28.733-29.133s (0/6)
+  mendeley_side_bend\sb_004_good_diagonal_lite.json.gz cand F6/6 F0/6 F6/6   MISS/FAIL: missed genuine fault 3.733-4.133s (0/6)
+TOTAL over 88 log-segments: cand rep count right 83/88, full 881, fault cues 54 | base rep count right 61/88, full 625, fault cues 126
+2 check(s) FAILED
+

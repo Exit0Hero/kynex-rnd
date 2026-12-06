@@ -1,0 +1,11 @@
+Per-group totals parsed from benchmark_working_copy_uncommitted.txt (candidate 44f78bf vs original 3512231)
+group                                                                            n  | reps in ref range cand/base | reps cand/base (ref) | full cand/base | cues cand/base | over-counts cand/base | mean measurable% cand/base
+v1-side-shoulder-flexion                                                          6 |  6/ 5 | 42/36 (42) | 42/23 | 0/16 | 0/0 | 82/76
+v2-side-shoulder-flexion                                                          4 |  4/ 2 | 16/14 (16) | 11/6 | 0/3 | 0/0 | 88/81
+v2-front-shoulder-abduction                                                       4 |  4/ 4 | 40/40 (40) | 26/25 | 2/5 | 0/0 | 90/90
+lic-front-squat-reps                                                              3 |  3/ 2 | 6/4 (6) | 6/0 | 0/15 | 0/0 | 92/92
+Mendeley squat 'dev' (subjects 001/010/011), automatic reference                 12 | 12/ 3 | 169/52 (158-182) | 152/38 | 15/32 | 0/0 | 97/97
+Mendeley squat 'held-out' (NOT independent, see audit), automatic reference      34 | 31/17 | 407/261 (378-446) | 386/231 | 25/41 | 0/0 | 95/95
+lic-side-sit-to-stand                                                             2 |  2/ 2 | 30/30 (30) | 30/30 | 0/0 | 0/0 | 98/98
+lic-oblique-seated-knee-extension                                                 3 |  2/ 2 | 9/11 (12) | 0/0 | 11/12 | 0/0 | 86/56
+sit-to-stand proxy (no truth: range 0-40)                                        20 | 20/20 | 240/240 (0-800) | 234/230 | 0/0 | 0/0 | 97/97

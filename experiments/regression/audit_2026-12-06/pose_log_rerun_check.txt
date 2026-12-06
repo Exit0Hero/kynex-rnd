@@ -1,0 +1,5 @@
+Fresh MediaPipe re-run (headless Chromium, run.html, tasks-vision 1.2.3, same decoded frames) vs the stored benchmark log
+data/licensed_leg_extension_oblique/full.json.gz: frames stored 463, re-run 463, compared 463; image x/y abs diff median 0.00e+00, p99 0.00e+00, max 0.00e+00
+data/licensed_leg_extension_oblique/lite.json.gz: frames stored 463, re-run 463, compared 463; image x/y abs diff median 0.00e+00, p99 0.00e+00, max 0.00e+00
+data/mendeley_side_bend/sb_005_bad_front_full.json.gz: frames stored 459, re-run 459, compared 459; image x/y abs diff median 0.00e+00, p99 0.00e+00, max 0.00e+00
+data/mendeley_side_bend/sb_005_bad_front_lite.json.gz: frames stored 459, re-run 459, compared 459; image x/y abs diff median 0.00e+00, p99 0.00e+00, max 0.00e+00

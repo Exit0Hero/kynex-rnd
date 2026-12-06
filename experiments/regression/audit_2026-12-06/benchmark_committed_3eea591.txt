@@ -1,0 +1,46 @@
+# research repo 3eea591 (committed, clean checkout); candidate fork 44f78bf; baseline upstream 3512231 (fresh GitHub clones)
+$ node benchmark.ts D:/dev/kynex-audit/candidate/lib/motion/src D:/dev/kynex-audit/original/lib/motion/src
+
+## v1-side-shoulder-flexion (shoulder-flexion) truth: 7 reps, full 7-7, ≤0 cues
+  A_full_30fps.json.gz   cand 7 reps / 7 full / 0 cues / 83% measurable   | base 7 reps / 5 full / 2 cues / 82% measurable   ok
+  B_lite_30fps.json.gz   cand 7 reps / 7 full / 0 cues / 80% measurable   | base 7 reps / 7 full / 3 cues / 80% measurable   ok
+  C_heavy_30fps.json.gz  cand 7 reps / 7 full / 0 cues / 83% measurable   | base 7 reps / 0 full / 7 cues / 83% measurable   ok
+  D_full_lowthr.json.gz  cand 7 reps / 7 full / 0 cues / 83% measurable   | base 1 reps / 1 full / 0 cues / 48% measurable   ok
+  E_full_15fps.json.gz   cand 7 reps / 7 full / 0 cues / 83% measurable   | base 7 reps / 4 full / 3 cues / 83% measurable   ok
+  F_full_bright.json.gz  cand 7 reps / 7 full / 0 cues / 83% measurable   | base 7 reps / 6 full / 1 cues / 83% measurable   ok
+  peak spread across logs: cand mean 7.6° max 12° | base n/a (missed reps)  (limit 15°) ok
+
+## v2-side-shoulder-flexion (shoulder-flexion) truth: 4 reps, full 2-4, ≤0 cues
+  A_full_30fps.json.gz   cand 4 reps / 3 full / 0 cues / 89% measurable   | base 3 reps / 2 full / 0 cues / 71% measurable   ok
+  B_lite_30fps.json.gz   cand 4 reps / 3 full / 0 cues / 86% measurable   | base 4 reps / 2 full / 1 cues / 86% measurable   ok
+  C_heavy_30fps.json.gz  cand 4 reps / 3 full / 0 cues / 89% measurable   | base 4 reps / 0 full / 2 cues / 89% measurable   ok
+  E_full_15fps.json.gz   cand 4 reps / 2 full / 0 cues / 89% measurable   | base 3 reps / 2 full / 0 cues / 79% measurable   ok
+  peak spread across logs: cand mean 4.9° max 8° | base n/a (missed reps)  (limit 10°) ok
+
+## v2-front-shoulder-abduction (shoulder-abduction) truth: 10 reps, full 4-8, ≤1 cues
+  A_full_30fps.json.gz   cand 10 reps / 6 full / 1 cues / 90% measurable   | base 10 reps / 7 full / 2 cues / 90% measurable   ok
+  B_lite_30fps.json.gz   cand 10 reps / 6 full / 0 cues / 90% measurable   | base 10 reps / 5 full / 1 cues / 90% measurable   ok
+  C_heavy_30fps.json.gz  cand 10 reps / 8 full / 0 cues / 89% measurable   | base 10 reps / 6 full / 0 cues / 89% measurable   ok
+  E_full_15fps.json.gz   cand 10 reps / 6 full / 1 cues / 90% measurable   | base 10 reps / 7 full / 2 cues / 90% measurable   ok
+  peak spread across logs: cand mean 3.4° max 6° | base mean 14.3° max 23°  (limit 8°) ok
+
+## lic-side-standing-knee-calf-raise (calf-raise / knee-bent) rule-level: s = straight (must stay silent), F = genuine fault (must fire)
+  full.json.gz   cand s0/18 s0/18 s0/18 s0/18 F18/18   ok
+  full.json.gz   base s18/18 s18/18 s18/18 s18/18 F18/18   (baseline) fired on 18/18 straight frames 0.9-1.5s; fired on 18/18 straight frames 3.7-4.3s; fired on 18/18 straight frames 11.2-11.8s; fired on 18/18 straight frames 17-17.6s
+  lite.json.gz   cand s0/18 s0/18 s0/18 s0/18 F18/18   ok
+  lite.json.gz   base s0/18 s0/18 s0/18 s0/18 F18/18   ok
+  heavy.json.gz  cand s0/18 s0/18 s0/18 s0/18 F18/18   ok
+  heavy.json.gz  base s15/18 s18/18 s9/18 s1/18 F18/18   (baseline) fired on 15/18 straight frames 0.9-1.5s; fired on 18/18 straight frames 3.7-4.3s; fired on 9/18 straight frames 11.2-11.8s; fired on 1/18 straight frames 17-17.6s
+
+## lic-side-standing-knee-hip-extension (hip-extension / knee-bent) rule-level: s = straight (must stay silent), F = genuine fault (must fire)
+  full.json.gz   cand s0/18 s0/18 s0/18 s0/18 F15/18   ok
+  full.json.gz   base s1/18 s0/18 s0/18 s0/18 F18/18   (baseline) fired on 1/18 straight frames 0.9-1.5s
+  lite.json.gz   cand s0/18 s0/18 s0/18 s0/18 F15/18   ok
+  lite.json.gz   base s0/18 s0/18 s0/18 s0/18 F15/18   ok
+  heavy.json.gz  cand s0/18 s0/18 s0/18 s0/18 F14/18   ok
+  heavy.json.gz  base s0/18 s0/18 s0/18 s0/18 F13/18   ok
+
+TOTAL over 14 log-segments: cand exact rep count 14/14, full 79, fault cues 2 | base exact rep count 11/14, full 54, fault cues 24
+
+all checks passed
+EXIT CODE: 0

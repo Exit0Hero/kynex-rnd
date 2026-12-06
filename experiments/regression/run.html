@@ -3,13 +3,11 @@
 import { FilesetResolver, PoseLandmarker } from "./mp/vision_bundle.mjs";
 const r4 = (v) => Math.round(v * 1e4) / 1e4;
 let fileset = null;
-const bitmaps = new Map();
-async function frame(k) {
-  if (!bitmaps.has(k)) {
-    const b = await (await fetch(`crops/${String(k).padStart(5, "0")}.jpg`)).blob();
-    bitmaps.set(k, await createImageBitmap(b));
-  }
-  return bitmaps.get(k);
+// Frames are decoded one at a time and released after inference: caching decoded bitmaps ran the
+// tab out of memory after a few 30 s videos.
+async function frame(k, dir) {
+  const b = await (await fetch(`${dir}/${String(k).padStart(5, "0")}.jpg`)).blob();
+  return createImageBitmap(b);
 }
 // cfg: {name, model, step (keep every Nth 30fps frame), det, pres, track, numPoses, pre ("none"|"gamma")}
 window.runPose = async (cfg) => {
@@ -19,12 +17,12 @@ window.runPose = async (cfg) => {
     runningMode: "VIDEO", numPoses: cfg.numPoses ?? 1,
     minPoseDetectionConfidence: cfg.det ?? 0.5, minPosePresenceConfidence: cfg.pres ?? 0.5, minTrackingConfidence: cfg.track ?? 0.5,
   });
-  const man = await (await fetch("crops/manifest.json")).json();
-  const frames = []; let inf = 0, n = 0, maxInf = 0;
+  const man = await (await fetch(`${cfg.dir ?? "crops"}/manifest.json`)).json();
+  let W = 0, H = 0; const frames = []; let inf = 0, n = 0, maxInf = 0;
   let canvas = null, ctx = null;
   for (const e of man) {
     if (e.k % (cfg.step ?? 1)) continue;
-    let img = await frame(e.k);
+    const bmp = await frame(e.k, cfg.dir ?? "crops"); let img = bmp; W = img.width; H = img.height;
     if (cfg.pre === "gamma") {
       canvas ??= new OffscreenCanvas(img.width, img.height); ctx ??= canvas.getContext("2d");
       ctx.filter = "brightness(1.25) contrast(1.25)"; ctx.drawImage(img, 0, 0); img = canvas;
@@ -32,13 +30,14 @@ window.runPose = async (cfg) => {
     const t0 = performance.now();
     const res = lm.detectForVideo(img, e.t);
     const dt = performance.now() - t0; inf += dt; n++; maxInf = Math.max(maxInf, dt);
+    bmp.close();
     frames.push({ t: Math.round(e.t), poses: res.landmarks.map((p, i) => ({
       i: p.map((q) => [r4(q.x), r4(q.y), r4(q.z), r4(q.visibility ?? 0)]),
       w: res.worldLandmarks[i].map((q) => [r4(q.x), r4(q.y), r4(q.z)]) })) });
   }
   lm.close();
-  const out = { format: "kynex-replay-v1", meta: { source: "screen-recording crop 379x675, 2026-12-05 shoulder flexion", ...cfg,
-    inference_ms_mean: r4(inf / n), inference_ms_max: r4(maxInf) }, aspect: 379 / 675, width: 379, height: 675, frames };
+  const out = { format: "kynex-replay-v1", meta: { source: cfg.source ?? "screen-recording crop 379x675, 2026-12-05", ...cfg,
+    inference_ms_mean: r4(inf / n), inference_ms_max: r4(maxInf) }, aspect: W / H, width: W, height: H, frames };
   await fetch(`/save?name=${cfg.name}.json`, { method: "POST", body: JSON.stringify(out) });
   return { name: cfg.name, frames: n, detected: frames.filter((f) => f.poses.length).length, inference_ms_mean: r4(inf / n) };
 };

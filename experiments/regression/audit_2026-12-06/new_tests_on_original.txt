@@ -1,0 +1,178 @@
+# candidate 44f78bf lib/motion/test/*.test.ts run against ORIGINAL 3512231 lib/motion/src
+$ node --test test/side-lean.test.ts test/squat-rest.test.ts test/side-knee.test.ts
+✖ calf-raise: depth error on a straight knee is not a bent knee (side view) (4.0422ms)
+✔ calf-raise: a really bent knee is still flagged (side view) (0.6147ms)
+✖ hip-extension: depth error on a straight knee is not a bent knee (side view) (0.4614ms)
+✔ hip-extension: a really bent knee is still flagged (side view) (0.215ms)
+✔ front-view hip abduction keeps the 3D knee check (the knee bends toward the camera) (0.3005ms)
+✖ seated knee extension: depth error on a straight knee does not lower the reading (0.4281ms)
+✔ seated knee extension: a really bent knee still reads as bent (0.2306ms)
+file:///C:/Users/lenovo/AppData/Local/Temp/claude/5d34158f4618432f/3503a7bc-d498-4dc7-a104-7c5c0037cac8/scratchpad/audit_xtest/test/side-lean.test.ts:9
+import { trunkSideLean, shoulderLineAgreement, trunkLean } from "../src/exercises/helpers.ts";
+                        ^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: The requested module '../src/exercises/helpers.ts' does not provide an export named 'shoulderLineAgreement'
+    at #asyncInstantiate (node:internal/modules/esm/module_job:463:21)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:561:5)
+    at async node:internal/modules/esm/loader:650:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)
+
+Node.js v26.13.1
+✖ test\side-lean.test.ts (253.1791ms)
+✖ squat: knees that read 150 deg when straight, continuous reps without a pause, are all counted (19.2977ms)
+✖ squat: knees that read 150 deg when straight, with a pause at the top, are all counted (10.7607ms)
+✖ squat: wobbling at the bottom does not split one rep into several (6.6793ms)
+✔ squat: small bobbing near the top is not counted as reps (5.4989ms)
+✖ squat: the depth target is unchanged; shallow continuous squats stay partial (5.3394ms)
+✔ squat: a person whose knees read straight (175 deg) still uses the normal thresholds (4.7152ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 6
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 414.8011
+
+✖ failing tests:
+
+test at test\side-knee.test.ts:29:3
+✖ calf-raise: depth error on a straight knee is not a bent knee (side view) (4.0422ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///C:/Users/lenovo/AppData/Local/Temp/claude/5d34158f4618432f/3503a7bc-d498-4dc7-a104-7c5c0037cac8/scratchpad/audit_xtest/test/side-knee.test.ts:31:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\side-knee.test.ts:29:3
+✖ hip-extension: depth error on a straight knee is not a bent knee (side view) (0.4614ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///C:/Users/lenovo/AppData/Local/Temp/claude/5d34158f4618432f/3503a7bc-d498-4dc7-a104-7c5c0037cac8/scratchpad/audit_xtest/test/side-knee.test.ts:31:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\side-knee.test.ts:51:1
+✖ seated knee extension: depth error on a straight knee does not lower the reading (0.4281ms)
+  AssertionError [ERR_ASSERTION]: reading 159.8388040249154
+      at TestContext.<anonymous> (file:///C:/Users/lenovo/AppData/Local/Temp/claude/5d34158f4618432f/3503a7bc-d498-4dc7-a104-7c5c0037cac8/scratchpad/audit_xtest/test/side-knee.test.ts:54:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test\side-lean.test.ts:1:1
+✖ test\side-lean.test.ts (253.1791ms)
+  'test failed'
+
+test at test\squat-rest.test.ts:34:1
+✖ squat: knees that read 150 deg when straight, continuous reps without a pause, are all counted (19.2977ms)
+  AssertionError [ERR_ASSERTION]: reps 0
+  
+  0 !== 8
+  
+      at TestContext.<anonymous> (file:///C:/Users/lenovo/AppData/Local/Temp/claude/5d34158f4618432f/3503a7bc-d498-4dc7-a104-7c5c0037cac8/scratchpad/audit_xtest/test/squat-rest.test.ts:36:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 8,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\squat-rest.test.ts:40:1
+✖ squat: knees that read 150 deg when straight, with a pause at the top, are all counted (10.7607ms)
+  AssertionError [ERR_ASSERTION]: reps 0
+  
+  0 !== 6
+  
+      at TestContext.<anonymous> (file:///C:/Users/lenovo/AppData/Local/Temp/claude/5d34158f4618432f/3503a7bc-d498-4dc7-a104-7c5c0037cac8/scratchpad/audit_xtest/test/squat-rest.test.ts:49:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 6,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\squat-rest.test.ts:52:1
+✖ squat: wobbling at the bottom does not split one rep into several (6.6793ms)
+  AssertionError [ERR_ASSERTION]: reps 0
+  
+  0 !== 5
+  
+      at TestContext.<anonymous> (file:///C:/Users/lenovo/AppData/Local/Temp/claude/5d34158f4618432f/3503a7bc-d498-4dc7-a104-7c5c0037cac8/scratchpad/audit_xtest/test/squat-rest.test.ts:55:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\squat-rest.test.ts:64:1
+✖ squat: the depth target is unchanged; shallow continuous squats stay partial (5.3394ms)
+  AssertionError [ERR_ASSERTION]: reps 0
+      at TestContext.<anonymous> (file:///C:/Users/lenovo/AppData/Local/Temp/claude/5d34158f4618432f/3503a7bc-d498-4dc7-a104-7c5c0037cac8/scratchpad/audit_xtest/test/squat-rest.test.ts:72:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+EXIT CODE: 1

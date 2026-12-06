@@ -1,0 +1,303 @@
+$ git rev-parse HEAD
+351223142dd374979d1797a096601d0ff814f920
+$ npx pnpm@10.20.0 check
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> kynex@ check D:\dev\kynex-audit\original
+> pnpm typecheck && pnpm test && pnpm build
+
+
+> kynex@ typecheck D:\dev\kynex-audit\original
+> pnpm -r typecheck
+
+Scope: 7 of 8 workspace projects
+lib/api-client-react typecheck$ tsc --noEmit
+lib/api-zod typecheck$ tsc --noEmit
+lib/db typecheck$ tsc --noEmit
+lib/motion typecheck$ tsc --noEmit
+lib/api-zod typecheck: Done
+lib/motion typecheck: Done
+lib/api-client-react typecheck: Done
+lib/db typecheck: Done
+artifacts/web typecheck$ tsc --noEmit
+artifacts/api-server typecheck$ tsc --noEmit
+artifacts/api-server typecheck: Done
+artifacts/web typecheck: Done
+
+> kynex@ test D:\dev\kynex-audit\original
+> pnpm -r test
+
+Scope: 7 of 8 workspace projects
+lib/motion test$ node --test "test/**/*.test.ts"
+lib/motion test: ✔ never speaks while the previous line is still playing (1.7797ms)
+lib/motion test: ✔ a count replaces a waiting tip, but a tip can't replace a waiting count (0.1591ms)
+lib/motion test: ✔ a newer count replaces an older waiting count (0.1102ms)
+lib/motion test: ✔ tips: at most one every 8 seconds, and the same tip at most every 20 seconds (0.1389ms)
+lib/motion test: ✔ a tip that waited too long is dropped (0.1272ms)
+lib/motion test: ✔ setup reminders repeat at most every 10 seconds (0.4007ms)
+lib/motion test: ✔ a start reading that had to be taken again asks the person to hold still (0.1314ms)
+lib/motion test: ✔ a rep that isn't complete doesn't count: the coach says why and asks for it again (0.2306ms)
+lib/motion test: ✔ a number is never announced twice (alternating sides) (0.2407ms)
+lib/motion test: ✔ nothing is spoken during a rep; one correction after a rep that had a problem (0.3269ms)
+lib/motion test: ✔ the same 'not complete' reason is said once, not after every rep (0.2462ms)
+lib/motion test: ✔ a rep number that could not be said in time is dropped (0.1958ms)
+lib/motion test: ✔ after clear() the next set is counted from 1 again (0.2022ms)
+lib/motion test: ✔ catalogue has 25 uniquely-identified exercises with complete content (1.1887ms)
+lib/motion test: ✔ shoulder abduction counts full reps on the moving arm only (10.6324ms)
+lib/motion test: ✔ a shallow rep is recorded as partial with a cue (4.7318ms)
+lib/motion test: ✔ squat depth is measured from both knees and counted bilaterally (4.0426ms)
+lib/motion test: ✔ noise below the start threshold does not count reps (4.4947ms)
+lib/motion test: ✔ single-leg balance completes a 30 s hold and reports sway (31.3467ms)
+lib/motion test: ✔ neck rotation captures a baseline then counts each side (5.9711ms)
+lib/motion test: ✔ neck rotation: a start reading taken while the head is turned is thrown away (7.0461ms)
+lib/motion test: ✔ a start reading taken while moving is thrown away (4.9929ms)
+lib/motion test: ✔ neck rotation: shoulders that stay still are not flagged (5.7234ms)
+lib/motion test: ✔ tracking pauses when required landmarks are not visible (2.1735ms)
+lib/motion test: ✔ a side-on exercise done facing the camera pauses with a wrong-view status (1.9622ms)
+lib/motion test: ✔ a facing exercise done side-on pauses, and resumes when the person turns back (8.0323ms)
+lib/motion test: ✔ tracking pauses and names the joints when part of the body is off-screen (1.8614ms)
+lib/motion test: ✔ box: reps done before the person is in the box don't count; counting starts once in place (9.5312ms)
+lib/motion test: ✔ box: stepping out pauses counting and says so; coming back resumes (13.7281ms)
+lib/motion test: ✔ without the placement option, behaviour is unchanged (always in place) (3.6972ms)
+lib/motion test: ✔ balance: a foot touching down before the target gives hold-broken (the timer starts again) (14.7448ms)
+lib/motion test: ✔ only complete reps count toward the snapshot's full totals (4.6509ms)
+lib/motion test: ✔ a rep with a form fault is not counted, and says why (4.6165ms)
+lib/motion test: ✔ a form rule is skipped when the body points it needs are off-screen (close-up shrug) (4.2918ms)
+lib/motion test: ✔ every form rule lists the body points it needs (0.1772ms)
+lib/motion test: ✔ persistence gate: a 300 ms wobble at the top doesn't fail the rep (8.0564ms)
+lib/motion test: ✔ judged at the peak: a fault held at the top of the movement fails the rep (7.8229ms)
+lib/motion test: ✔ judged at the peak: a short lean on the way down, after the top, doesn't fail the rep (6.6671ms)
+lib/motion test: ✔ framing: upper-body exercises need head to hips; leg exercises need the whole body (0.3536ms)
+lib/motion test: ✔ framing: with head-to-hips framing, feet out of the picture still count; full framing waits (5.116ms)
+lib/motion test: ℹ tests 40
+lib/motion test: ℹ suites 0
+lib/motion test: ℹ pass 40
+lib/motion test: ℹ fail 0
+lib/motion test: ℹ cancelled 0
+lib/motion test: ℹ skipped 0
+lib/motion test: ℹ todo 0
+lib/motion test: ℹ duration_ms 417.7506
+lib/motion test: Done
+artifacts/api-server test$ tsx --test "test/**/*.test.ts"
+artifacts/api-server test: Database up to date.
+artifacts/api-server test: Exercise library ready (25 exercises).
+artifacts/api-server test: Test accounts ready (20) in clinic "QI Spine".
+artifacts/api-server test: Published the bundled questions (version 1, 9 active).
+artifacts/api-server test: Database up to date.
+artifacts/api-server test: Exercise library ready (25 exercises).
+artifacts/api-server test: Test accounts ready (20) in clinic "QI Spine".
+artifacts/api-server test: Questions already published.
+artifacts/api-server test: ▶ staff sign-in with email
+artifacts/api-server test:   ✔ right password signs in and sets a protected cookie (234.9812ms)
+artifacts/api-server test:   ✔ patients can't use a password at all (128.0873ms)
+artifacts/api-server test:   ✔ wrong password and unknown email get the same answer (255.7098ms)
+artifacts/api-server test:   ✔ missing fields are rejected (3.5809ms)
+artifacts/api-server test:   ✔ not signed in: me is 401 (6.6372ms)
+artifacts/api-server test:   ✔ 5 wrong passwords lock the account, even against the right password (641.6414ms)
+artifacts/api-server test:   ✔ a sign-in from another website is blocked (1.716ms)
+artifacts/api-server test: ✔ staff sign-in with email (20988.4488ms)
+artifacts/api-server test: ▶ patient sign-in with a mobile code
+artifacts/api-server test:   ✔ a test number gets a code and signs the patient in (34.8647ms)
+artifacts/api-server test:   ✔ a new number creates a patient account the first time it signs in (46.6289ms)
+artifacts/api-server test:   ✔ a code can be used only once (19.6293ms)
+artifacts/api-server test:   ✔ a wrong code gets the same answer as an expired one (12.2542ms)
+artifacts/api-server test:   ✔ five wrong codes lock the number, even asking for a new code (38.7515ms)
+artifacts/api-server test: [dev only] sign-in code for •••• 0066: 835651
+artifacts/api-server test:   ✔ asking again within 30 seconds is refused with how long to wait (9.3548ms)
+artifacts/api-server test:   ✔ a bad mobile number is refused before anything is sent (3.6152ms)
+artifacts/api-server test: [dev only] sign-in code for •••• 2233: 277702
+artifacts/api-server test:   ✔ a live number (not a test number) is sent a real code, never the test code (9.192ms)
+artifacts/api-server test:   ✔ a patient's sign-in is kept to the patient role (21.97ms)
+artifacts/api-server test: ✔ patient sign-in with a mobile code (197.2674ms)
+artifacts/api-server test: ▶ sign-out
+artifacts/api-server test:   ✔ sign-out ends the session (29.9075ms)
+artifacts/api-server test: ✔ sign-out (30.1442ms)
+artifacts/api-server test: ▶ roles
+artifacts/api-server test:   ✔ patients and clinicians can't open the admin area (170.7046ms)
+artifacts/api-server test:   ✔ admin sees all 20 demo accounts, admin first, without password data (143.3162ms)
+artifacts/api-server test:   ✔ admin reset unlocks an account, signs it out everywhere and starts it fresh (309.8315ms)
+artifacts/api-server test:   ✔ admin can't reset their own account; bad ids are rejected (169.1471ms)
+artifacts/api-server test:   ✔ health counts the accounts (13.1265ms)
+artifacts/api-server test: ✔ roles (806.9426ms)
+artifacts/api-server test: Database up to date.
+artifacts/api-server test: Exercise library ready (25 exercises).
+artifacts/api-server test: Test accounts ready (20) in clinic "QI Spine".
+artifacts/api-server test: Published the bundled questions (version 1, 9 active).
+artifacts/api-server test: ▶ clinic patient list
+artifacts/api-server test:   ✔ a physio sees every patient at the clinic, with stage (63.9851ms)
+artifacts/api-server test:   ✔ patients and signed-out visitors can't open the clinic list (245.1768ms)
+artifacts/api-server test:   ✔ a physio adds a centre patient; the number can't be added twice (84.9819ms)
+artifacts/api-server test:   ✔ the added patient signs up, and skips the questionnaire (153.3427ms)
+artifacts/api-server test:   ✔ an open safety flag shows first; acknowledging it removes it (91.6472ms)
+artifacts/api-server test:   ✔ clinic invite: the code signs the patient in once, straight past the details step (114.5702ms)
+artifacts/api-server test:   ✔ clinic invite: wrong codes, bad input, demo codes and who can share (107.5152ms)
+artifacts/api-server test:   ✔ acknowledging needs staff, and an unknown flag is 404 (37.3378ms)
+artifacts/api-server test: ✔ clinic patient list (17212.405ms)
+artifacts/api-server test: ✔ health reports server and database ok (10569.3467ms)
+artifacts/api-server test: ✔ security headers are set (95.4419ms)
+artifacts/api-server test: ✔ unknown API paths return JSON 404 without internals (13.4143ms)
+artifacts/api-server test: Database up to date.
+artifacts/api-server test: Exercise library ready (25 exercises).
+artifacts/api-server test: Test accounts ready (20) in clinic "QI Spine".
+artifacts/api-server test: Published the bundled questions (version 1, 9 active).
+artifacts/api-server test: ▶ M3 plans
+artifacts/api-server test:   ✔ the doctor's list has the 18 demo patients; patients can't open it (326.1678ms)
+artifacts/api-server test:   ✔ a plan is checked, saved, logged, and shows on the patient's today page (270.5258ms)
+artifacts/api-server test: ✔ M3 plans (17466.0147ms)
+artifacts/api-server test: ▶ M4 sessions and reports
+artifacts/api-server test:   ✔ a red-flag answer stops the session and alerts the doctor (325.2316ms)
+artifacts/api-server test:   ✔ a full session: exercises saved with movement tracks, report with problems and 'better than last time' (412.5677ms)
+artifacts/api-server test:   ✔ the doctor sees pain going up, 'painful', the track, and can review; other patients can't see it (94.196ms)
+artifacts/api-server test: ✔ M4 sessions and reports (833.0319ms)
+artifacts/api-server test: ▶ M5b bookings
+artifacts/api-server test:   ✔ free times follow working hours, leave and the gap between visits (63.7247ms)
+artifacts/api-server test:   ✔ a patient books, can't double-book the doctor, and the doctor confirms (90.2627ms)
+artifacts/api-server test:   ✔ repeating visits: the preview shows clashes; booking skips them (79.2825ms)
+artifacts/api-server test:   ✔ waiting list: a cancelled visit is offered to the patient waiting, who takes it (109.0798ms)
+artifacts/api-server test:   ✔ the admin sees everything: numbers, patients, today's visits and the activity feed (156.4151ms)
+artifacts/api-server test:   ✔ admin reset clears a patient's whole journey (45.809ms)
+artifacts/api-server test: ✔ M5b bookings (545.7648ms)
+artifacts/api-server test: Database up to date.
+artifacts/api-server test: Exercise library ready (25 exercises).
+artifacts/api-server test: Test accounts ready (20) in clinic "QI Spine".
+artifacts/api-server test: Published the bundled questions (version 1, 9 active).
+artifacts/api-server test: Database up to date.
+artifacts/api-server test: Exercise library ready (25 exercises).
+artifacts/api-server test: Test accounts ready (20) in clinic "QI Spine".
+artifacts/api-server test: Questions already published.
+artifacts/api-server test: ▶ exercise library
+artifacts/api-server test:   ✔ clinicians see every camera-engine exercise exactly once (16.505ms)
+artifacts/api-server test:   ✔ one exercise comes with steps, precautions, dose and Hindi (14.8678ms)
+artifacts/api-server test:   ✔ unknown or malformed exercise names are 404 (15.8834ms)
+artifacts/api-server test:   ✔ patients can read the library (for Learn); signed-out visitors can't (22.0779ms)
+artifacts/api-server test:   ✔ admin hides and shows an exercise; clinicians see the change (49.2225ms)
+artifacts/api-server test:   ✔ only admins can hide, and the request must be well-formed (16.2016ms)
+artifacts/api-server test: ✔ exercise library (20033.7582ms)
+artifacts/api-server test: PIN code directory ready (2 areas).
+artifacts/api-server test: Database up to date.
+artifacts/api-server test: Exercise library ready (25 exercises).
+artifacts/api-server test: ▶ area search (PIN code directory)
+artifacts/api-server test:   ✔ signed-in patients only; finds areas by name, district and PIN code (35.4253ms)
+artifacts/api-server test: ✔ area search (PIN code directory) (35.745ms)
+artifacts/api-server test: ▶ bundled questions
+artifacts/api-server test:   ✔ restarting with the same bundled sheet doesn't publish a new version (3.5985ms)
+artifacts/api-server test: ✔ bundled questions (3.8724ms)
+artifacts/api-server test: Test accounts ready (20) in clinic "QI Spine".
+artifacts/api-server test: Questions already published.
+artifacts/api-server test: ▶ start-up on a database the host already changed
+artifacts/api-server test:   ✔ tables copied in without Kynex's migration record: start-up still fills the library (2563.8106ms)
+artifacts/api-server test: ✔ start-up on a database the host already changed (2564.1151ms)
+artifacts/api-server test: ✔ a free port starts normally (91.2627ms)
+artifacts/api-server test: ✔ a busy port is reported clearly instead of looking like a start (24.502ms)
+artifacts/api-server test: Database up to date.
+artifacts/api-server test: Exercise library ready (25 exercises).
+artifacts/api-server test: Test accounts ready (20) in clinic "QI Spine".
+artifacts/api-server test: Published the bundled questions (version 1, 9 active).
+artifacts/api-server test: ▶ signup journey: consent and profile
+artifacts/api-server test:   ✔ a new patient starts with nothing done (397.8551ms)
+artifacts/api-server test:   ✔ consent needs all three ticks (253.6627ms)
+artifacts/api-server test:   ✔ all three ticks are recorded, and ticking again is harmless (173.8786ms)
+artifacts/api-server test:   ✔ the profile saves name, birthday, gender, city and language (93.3971ms)
+artifacts/api-server test:   ✔ the profile refuses under 18, future dates and dates that don't exist (106.0629ms)
+artifacts/api-server test:   ✔ language and gender must be one of the offered choices (98.2079ms)
+artifacts/api-server test:   ✔ "Remind me later" hides the dashboard sheet, and it comes back after a day (113.5974ms)
+artifacts/api-server test:   ✔ signed-out visitors can't save either step (11.7013ms)
+artifacts/api-server test:   ✔ staff don't go through signup and can't use these steps (274.7473ms)
+artifacts/api-server test:   ✔ a ready-made test account can start the journey again; other patients can't (247.59ms)
+artifacts/api-server test: ✔ signup journey: consent and profile (17643.0244ms)
+artifacts/api-server test: Database up to date.
+artifacts/api-server test: Exercise library ready (25 exercises).
+artifacts/api-server test: Test accounts ready (20) in clinic "QI Spine".
+artifacts/api-server test: Published the bundled questions (version 1, 9 active).
+artifacts/api-server test: ▶ the questionnaire
+artifacts/api-server test:   ✔ shows only the questions asked of this person, in order (56.2869ms)
+artifacts/api-server test:   ✔ answers that don't fit the question are refused with a reason (158.5778ms)
+artifacts/api-server test:   ✔ a question that isn't asked can't be answered; an inactive one isn't found (82.8294ms)
+artifacts/api-server test:   ✔ finishing is refused while a needed answer is missing (35.1706ms)
+artifacts/api-server test:   ✔ 2.2 offers only the areas picked on 2.1, and the answer to 2.2 decides whether 2.7 is asked (339.9096ms)
+artifacts/api-server test:   ✔ a 'Yes' on an urgent safety question stops the questionnaire until the clinic speaks to the patient (153.2839ms)
+artifacts/api-server test:   ✔ changing that answer doesn't clear the stop; only the clinic can, once it has spoken to the patient (109.8764ms)
+artifacts/api-server test:   ✔ a physio-review safety answer is flagged without stopping (70.1921ms)
+artifacts/api-server test:   ✔ tingling in both legs raises an alert without stopping the questionnaire (49.127ms)
+artifacts/api-server test:   ✔ an empty optional answer clears it; a required one can't be cleared (44.9707ms)
+artifacts/api-server test:   ✔ finishing needs every required answer, then the questionnaire is done (261.1128ms)
+artifacts/api-server test:   ✔ an old stop from a question that has since been switched off no longer blocks (72.4191ms)
+artifacts/api-server test:   ✔ staff can't open or answer the patient questionnaire (18.724ms)
+artifacts/api-server test: ✔ the questionnaire (18170.0747ms)
+artifacts/api-server test: Database up to date.
+artifacts/api-server test: Exercise library ready (25 exercises).
+artifacts/api-server test: Test accounts ready (20) in clinic "QI Spine".
+artifacts/api-server test: Bundled questions skipped (SKIP_QUESTION_SEED).
+artifacts/api-server test: ▶ reading the sheet
+artifacts/api-server test:   ✔ commas and quotes inside cells don't break the columns (2.8402ms)
+artifacts/api-server test:   ✔ blank lines are ignored (0.3717ms)
+artifacts/api-server test: ✔ reading the sheet (17327.9375ms)
+artifacts/api-server test: ▶ checking the sheet
+artifacts/api-server test:   ✔ a valid sheet gives its questions in order (2.3819ms)
+artifacts/api-server test:   ✔ a duplicate ID stops the import and names both rows (0.7172ms)
+artifacts/api-server test:   ✔ an ID stored as a number (2.1 for 2.10) is caught (0.3171ms)
+artifacts/api-server test:   ✔ an answer type the app doesn't know is refused (0.4252ms)
+artifacts/api-server test:   ✔ a choice question with no options is refused (0.3169ms)
+artifacts/api-server test:   ✔ a slider needs a range, and Min must be below Max (0.3958ms)
+artifacts/api-server test:   ✔ a safety action or show-only-if condition the app can't act on is refused (0.3851ms)
+artifacts/api-server test:   ✔ Required and Active must be Yes or No (0.2776ms)
+artifacts/api-server test:   ✔ Active = No hides a question but keeps the row; at least one must be active (0.3281ms)
+artifacts/api-server test:   ✔ a sheet missing a column is refused and says which (0.3765ms)
+artifacts/api-server test:   ✔ every error is reported together, not just the first (0.1597ms)
+artifacts/api-server test: ✔ checking the sheet (7.0348ms)
+artifacts/api-server test: ▶ importing and reading the questions
+artifacts/api-server test:   ✔ nothing is published before an import (48.5667ms)
+artifacts/api-server test:   ✔ only admins can import (14.4741ms)
+artifacts/api-server test:   ✔ a sheet with an error is not published; the errors come back (31.3591ms)
+artifacts/api-server test:   ✔ a good sheet is published as version 1, and the app reads it (66.1217ms)
+artifacts/api-server test:   ✔ the next good import becomes version 2 and replaces what the app reads (40.7039ms)
+artifacts/api-server test: ✔ importing and reading the questions (203.0693ms)
+artifacts/api-server test: ✔ the caesarean question is shown only to women whose main area is the back (4.2809ms)
+artifacts/api-server test: ℹ tests 97
+artifacts/api-server test: ℹ suites 17
+artifacts/api-server test: ℹ pass 97
+artifacts/api-server test: ℹ fail 0
+artifacts/api-server test: ℹ cancelled 0
+artifacts/api-server test: ℹ skipped 0
+artifacts/api-server test: ℹ todo 0
+artifacts/api-server test: ℹ duration_ms 28776.5178
+artifacts/api-server test: Done
+
+> kynex@ build D:\dev\kynex-audit\original
+> pnpm --filter @kynex/web build && pnpm --filter @kynex/api-server build
+
+
+> @kynex/web@0.1.0 build D:\dev\kynex-audit\original\artifacts\web
+> node scripts/pose-assets.mjs && vite build
+
+[pose-assets] downloading pose_landmarker_full.task (9 MB)...
+[pose-assets] ready
+[36mvite v7.3.8 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32m✓[39m 172 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                                            [39m[1m[2m  0.76 kB[22m[1m[22m[2m │ gzip:   0.41 kB[22m
+[2mdist/[22m[32massets/inter-vietnamese-wght-normal-CBcvBZtf.woff2    [39m[1m[2m 10.25 kB[22m[1m[22m
+[2mdist/[22m[32massets/inter-greek-ext-wght-normal-DlzME5K_.woff2     [39m[1m[2m 11.23 kB[22m[1m[22m
+[2mdist/[22m[32massets/inter-cyrillic-wght-normal-DqGufNeO.woff2      [39m[1m[2m 18.75 kB[22m[1m[22m
+[2mdist/[22m[32massets/inter-greek-wght-normal-CkhJZR-_.woff2         [39m[1m[2m 19.00 kB[22m[1m[22m
+[2mdist/[22m[32massets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2  [39m[1m[2m 25.96 kB[22m[1m[22m
+[2mdist/[22m[32massets/inter-latin-wght-normal-Dx4kXJAl.woff2         [39m[1m[2m 48.26 kB[22m[1m[22m
+[2mdist/[22m[32massets/inter-latin-ext-wght-normal-DO1Apj_S.woff2     [39m[1m[2m 85.07 kB[22m[1m[22m
+[2mdist/[22m[35massets/index-C5AymGKV.css                             [39m[1m[2m 69.08 kB[22m[1m[22m[2m │ gzip:  13.14 kB[22m
+[2mdist/[22m[36massets/vision_bundle-yjxAy2T9.js                      [39m[1m[2m144.09 kB[22m[1m[22m[2m │ gzip:  43.63 kB[22m
+[2mdist/[22m[36massets/avatar-rCbkY4aM.js                             [39m[1m[33m633.65 kB[39m[22m[2m │ gzip: 161.33 kB[22m
+[2mdist/[22m[36massets/index-BTWvBjWq.js                              [39m[1m[33m721.87 kB[39m[22m[2m │ gzip: 212.30 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 4.69s[39m
+
+> @kynex/api-server@0.1.0 build D:\dev\kynex-audit\original\artifacts\api-server
+> node build.mjs
+
+Built dist/index.mjs
+EXIT CODE: 0

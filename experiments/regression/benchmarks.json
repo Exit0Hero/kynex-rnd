@@ -152,6 +152,3147 @@
           "expect": "fire"
         }
       ]
+    },
+    {
+      "id": "lic-front-squat-side-lean",
+      "kind": "rule",
+      "video": "Wikimedia Commons 'Muscle Strengthening at Home - Half squat.webm' (CDC, public domain), 16.3-36.4 s, front/slightly oblique camera. 3 half squats, trunk forward lean ~30-39 deg, NO sideways lean (visual review). Forward flexion projects to a 20-26 deg sideways image lean at each bottom.",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/licensed_cdc_half_squat/full.json.gz",
+        "data/licensed_cdc_half_squat/lite.json.gz",
+        "data/licensed_cdc_half_squat/heavy.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 20500,
+          "to_ms": 23500,
+          "expect": "silent"
+        },
+        {
+          "from_ms": 27000,
+          "to_ms": 30000,
+          "expect": "silent"
+        },
+        {
+          "from_ms": 33500,
+          "to_ms": 36400,
+          "expect": "silent"
+        }
+      ]
+    },
+    {
+      "id": "mendeley-side-bend-dev-001-bad-diagonal",
+      "kind": "rule",
+      "split": "dev",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_001_abs_bad_diagonal.mp4: standing dumbbell side bends, every rep a genuine sideways trunk bend (dataset label 'bad'). Fire windows = +-200 ms around each bend's deepest image lean >= 16 deg (well above the 12 deg squat threshold; windows where any model's skeleton is > 60 deg off vertical, e.g. picking the dumbbells up, are excluded, so the case tests the shoulder-line veto, not the threshold).",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/mendeley_side_bend\\sb_001_bad_diagonal_full.json.gz",
+        "data/mendeley_side_bend\\sb_001_bad_diagonal_lite.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 733,
+          "to_ms": 1133,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 3067,
+          "to_ms": 3467,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 5067,
+          "to_ms": 5467,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 7267,
+          "to_ms": 7667,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 9400,
+          "to_ms": 9800,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 12000,
+          "to_ms": 12400,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 14267,
+          "to_ms": 14667,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 16800,
+          "to_ms": 17200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 19200,
+          "to_ms": 19600,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 21667,
+          "to_ms": 22067,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 24133,
+          "to_ms": 24533,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 26800,
+          "to_ms": 27200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 29467,
+          "to_ms": 29867,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 31933,
+          "to_ms": 32333,
+          "expect": "fire",
+          "min_frac": 0.5
+        }
+      ]
+    },
+    {
+      "id": "mendeley-side-bend-dev-001-bad-front",
+      "kind": "rule",
+      "split": "dev",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_001_abs_bad_front.mp4: standing dumbbell side bends, every rep a genuine sideways trunk bend (dataset label 'bad'). Fire windows = +-200 ms around each bend's deepest image lean >= 16 deg (well above the 12 deg squat threshold; windows where any model's skeleton is > 60 deg off vertical, e.g. picking the dumbbells up, are excluded, so the case tests the shoulder-line veto, not the threshold).",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/mendeley_side_bend\\sb_001_bad_front_full.json.gz",
+        "data/mendeley_side_bend\\sb_001_bad_front_lite.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 600,
+          "to_ms": 1000,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 2800,
+          "to_ms": 3200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 4800,
+          "to_ms": 5200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 6933,
+          "to_ms": 7333,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 9133,
+          "to_ms": 9533,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 11733,
+          "to_ms": 12133,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 14000,
+          "to_ms": 14400,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 16467,
+          "to_ms": 16867,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 18867,
+          "to_ms": 19267,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 21333,
+          "to_ms": 21733,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 24067,
+          "to_ms": 24467,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 26600,
+          "to_ms": 27000,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 29133,
+          "to_ms": 29533,
+          "expect": "fire",
+          "min_frac": 0.5
+        }
+      ]
+    },
+    {
+      "id": "mendeley-side-bend-dev-001-good-diagonal",
+      "kind": "rule",
+      "split": "dev",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_001_abs_good_diagonal.mp4: standing dumbbell side bends, every rep a genuine sideways trunk bend (dataset label 'good'). Fire windows = +-200 ms around each bend's deepest image lean >= 16 deg (well above the 12 deg squat threshold; windows where any model's skeleton is > 60 deg off vertical, e.g. picking the dumbbells up, are excluded, so the case tests the shoulder-line veto, not the threshold).",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/mendeley_side_bend\\sb_001_good_diagonal_full.json.gz",
+        "data/mendeley_side_bend\\sb_001_good_diagonal_lite.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 8333,
+          "to_ms": 8733,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 10200,
+          "to_ms": 10600,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 12333,
+          "to_ms": 12733,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 14267,
+          "to_ms": 14667,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 16200,
+          "to_ms": 16600,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 18467,
+          "to_ms": 18867,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 20733,
+          "to_ms": 21133,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 22733,
+          "to_ms": 23133,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 25067,
+          "to_ms": 25467,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 27200,
+          "to_ms": 27600,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 29533,
+          "to_ms": 29933,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 31800,
+          "to_ms": 32200,
+          "expect": "fire",
+          "min_frac": 0.5
+        }
+      ]
+    },
+    {
+      "id": "mendeley-side-bend-dev-001-good-front",
+      "kind": "rule",
+      "split": "dev",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_001_abs_good_front.mp4: standing dumbbell side bends, every rep a genuine sideways trunk bend (dataset label 'good'). Fire windows = +-200 ms around each bend's deepest image lean >= 16 deg (well above the 12 deg squat threshold; windows where any model's skeleton is > 60 deg off vertical, e.g. picking the dumbbells up, are excluded, so the case tests the shoulder-line veto, not the threshold).",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/mendeley_side_bend\\sb_001_good_front_full.json.gz",
+        "data/mendeley_side_bend\\sb_001_good_front_lite.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 4867,
+          "to_ms": 5267,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 6867,
+          "to_ms": 7267,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 8800,
+          "to_ms": 9200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 10800,
+          "to_ms": 11200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 12800,
+          "to_ms": 13200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 14800,
+          "to_ms": 15200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 16800,
+          "to_ms": 17200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 18933,
+          "to_ms": 19333,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 21133,
+          "to_ms": 21533,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 23333,
+          "to_ms": 23733,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 25400,
+          "to_ms": 25800,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 27800,
+          "to_ms": 28200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 30000,
+          "to_ms": 30400,
+          "expect": "fire",
+          "min_frac": 0.5
+        }
+      ]
+    },
+    {
+      "id": "mendeley-side-bend-dev-002-bad-diagonal",
+      "kind": "rule",
+      "split": "dev",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_002_abs_bad_diagonal.mp4: standing dumbbell side bends, every rep a genuine sideways trunk bend (dataset label 'bad'). Fire windows = +-200 ms around each bend's deepest image lean >= 16 deg (well above the 12 deg squat threshold; windows where any model's skeleton is > 60 deg off vertical, e.g. picking the dumbbells up, are excluded, so the case tests the shoulder-line veto, not the threshold).",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/mendeley_side_bend\\sb_002_bad_diagonal_full.json.gz",
+        "data/mendeley_side_bend\\sb_002_bad_diagonal_lite.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 4267,
+          "to_ms": 4667,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 8533,
+          "to_ms": 8933,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 12867,
+          "to_ms": 13267,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 17667,
+          "to_ms": 18067,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 22467,
+          "to_ms": 22867,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 27533,
+          "to_ms": 27933,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 32000,
+          "to_ms": 32400,
+          "expect": "fire",
+          "min_frac": 0.5
+        }
+      ]
+    },
+    {
+      "id": "mendeley-side-bend-dev-002-bad-front",
+      "kind": "rule",
+      "split": "dev",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_002_abs_bad_front.mp4: standing dumbbell side bends, every rep a genuine sideways trunk bend (dataset label 'bad'). Fire windows = +-200 ms around each bend's deepest image lean >= 16 deg (well above the 12 deg squat threshold; windows where any model's skeleton is > 60 deg off vertical, e.g. picking the dumbbells up, are excluded, so the case tests the shoulder-line veto, not the threshold).",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/mendeley_side_bend\\sb_002_bad_front_full.json.gz",
+        "data/mendeley_side_bend\\sb_002_bad_front_lite.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 4867,
+          "to_ms": 5267,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 7067,
+          "to_ms": 7467,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 9067,
+          "to_ms": 9467,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 11333,
+          "to_ms": 11733,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 13467,
+          "to_ms": 13867,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 15867,
+          "to_ms": 16267,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 18333,
+          "to_ms": 18733,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 20667,
+          "to_ms": 21067,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 23067,
+          "to_ms": 23467,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 25600,
+          "to_ms": 26000,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 28000,
+          "to_ms": 28400,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 30533,
+          "to_ms": 30933,
+          "expect": "fire",
+          "min_frac": 0.5
+        }
+      ]
+    },
+    {
+      "id": "mendeley-side-bend-dev-002-good-diagonal",
+      "kind": "rule",
+      "split": "dev",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_002_abs_good_diagonal.mp4: standing dumbbell side bends, every rep a genuine sideways trunk bend (dataset label 'good'). Fire windows = +-200 ms around each bend's deepest image lean >= 16 deg (well above the 12 deg squat threshold; windows where any model's skeleton is > 60 deg off vertical, e.g. picking the dumbbells up, are excluded, so the case tests the shoulder-line veto, not the threshold).",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/mendeley_side_bend\\sb_002_good_diagonal_full.json.gz",
+        "data/mendeley_side_bend\\sb_002_good_diagonal_lite.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 133,
+          "to_ms": 533,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 7000,
+          "to_ms": 7400,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 13667,
+          "to_ms": 14067,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 20333,
+          "to_ms": 20733,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 29133,
+          "to_ms": 29533,
+          "expect": "fire",
+          "min_frac": 0.5
+        }
+      ]
+    },
+    {
+      "id": "mendeley-side-bend-dev-002-good-front",
+      "kind": "rule",
+      "split": "dev",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_002_abs_good_front.mp4: standing dumbbell side bends, every rep a genuine sideways trunk bend (dataset label 'good'). Fire windows = +-200 ms around each bend's deepest image lean >= 16 deg (well above the 12 deg squat threshold; windows where any model's skeleton is > 60 deg off vertical, e.g. picking the dumbbells up, are excluded, so the case tests the shoulder-line veto, not the threshold).",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/mendeley_side_bend\\sb_002_good_front_full.json.gz",
+        "data/mendeley_side_bend\\sb_002_good_front_lite.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 867,
+          "to_ms": 1267,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 4067,
+          "to_ms": 4467,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 7400,
+          "to_ms": 7800,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 10733,
+          "to_ms": 11133,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 14000,
+          "to_ms": 14400,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 17600,
+          "to_ms": 18000,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 20933,
+          "to_ms": 21333,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 23867,
+          "to_ms": 24267,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 29667,
+          "to_ms": 30067,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 32667,
+          "to_ms": 33067,
+          "expect": "fire",
+          "min_frac": 0.5
+        }
+      ]
+    },
+    {
+      "id": "mendeley-side-bend-dev-003-bad-diagonal",
+      "kind": "rule",
+      "split": "dev",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_003_abs_bad_diagonal.mp4: standing dumbbell side bends, every rep a genuine sideways trunk bend (dataset label 'bad'). Fire windows = +-200 ms around each bend's deepest image lean >= 16 deg (well above the 12 deg squat threshold; windows where any model's skeleton is > 60 deg off vertical, e.g. picking the dumbbells up, are excluded, so the case tests the shoulder-line veto, not the threshold).",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/mendeley_side_bend\\sb_003_bad_diagonal_full.json.gz",
+        "data/mendeley_side_bend\\sb_003_bad_diagonal_lite.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 667,
+          "to_ms": 1067,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 4000,
+          "to_ms": 4400,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 7467,
+          "to_ms": 7867,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 9067,
+          "to_ms": 9467,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 10933,
+          "to_ms": 11333,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 12667,
+          "to_ms": 13067,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 14400,
+          "to_ms": 14800,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 16133,
+          "to_ms": 16533,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 17867,
+          "to_ms": 18267,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 19733,
+          "to_ms": 20133,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 21400,
+          "to_ms": 21800,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 23267,
+          "to_ms": 23667,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 25067,
+          "to_ms": 25467,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 26800,
+          "to_ms": 27200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 28467,
+          "to_ms": 28867,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 30467,
+          "to_ms": 30867,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 32067,
+          "to_ms": 32467,
+          "expect": "fire",
+          "min_frac": 0.5
+        }
+      ]
+    },
+    {
+      "id": "mendeley-side-bend-dev-003-bad-front",
+      "kind": "rule",
+      "split": "dev",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_003_abs_bad_front.mp4: standing dumbbell side bends, every rep a genuine sideways trunk bend (dataset label 'bad'). Fire windows = +-200 ms around each bend's deepest image lean >= 16 deg (well above the 12 deg squat threshold; windows where any model's skeleton is > 60 deg off vertical, e.g. picking the dumbbells up, are excluded, so the case tests the shoulder-line veto, not the threshold).",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/mendeley_side_bend\\sb_003_bad_front_full.json.gz",
+        "data/mendeley_side_bend\\sb_003_bad_front_lite.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 333,
+          "to_ms": 733,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 1600,
+          "to_ms": 2000,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 2867,
+          "to_ms": 3267,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 4267,
+          "to_ms": 4667,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 5800,
+          "to_ms": 6200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 7200,
+          "to_ms": 7600,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 8600,
+          "to_ms": 9000,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 10067,
+          "to_ms": 10467,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 11600,
+          "to_ms": 12000,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 13000,
+          "to_ms": 13400,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 14400,
+          "to_ms": 14800,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 16000,
+          "to_ms": 16400,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 17400,
+          "to_ms": 17800,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 18800,
+          "to_ms": 19200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 20333,
+          "to_ms": 20733,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 21600,
+          "to_ms": 22000,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 23133,
+          "to_ms": 23533,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 24533,
+          "to_ms": 24933,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 26067,
+          "to_ms": 26467,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 27533,
+          "to_ms": 27933,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 29067,
+          "to_ms": 29467,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 30533,
+          "to_ms": 30933,
+          "expect": "fire",
+          "min_frac": 0.5
+        }
+      ]
+    },
+    {
+      "id": "mendeley-side-bend-dev-003-good-diagonal",
+      "kind": "rule",
+      "split": "dev",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_003_abs_good_diagonal.mp4: standing dumbbell side bends, every rep a genuine sideways trunk bend (dataset label 'good'). Fire windows = +-200 ms around each bend's deepest image lean >= 16 deg (well above the 12 deg squat threshold; windows where any model's skeleton is > 60 deg off vertical, e.g. picking the dumbbells up, are excluded, so the case tests the shoulder-line veto, not the threshold).",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/mendeley_side_bend\\sb_003_good_diagonal_full.json.gz",
+        "data/mendeley_side_bend\\sb_003_good_diagonal_lite.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 200,
+          "to_ms": 600,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 2733,
+          "to_ms": 3133,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 5600,
+          "to_ms": 6000,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 8467,
+          "to_ms": 8867,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 10000,
+          "to_ms": 10400,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 11267,
+          "to_ms": 11667,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 12800,
+          "to_ms": 13200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 14200,
+          "to_ms": 14600,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 15800,
+          "to_ms": 16200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 17267,
+          "to_ms": 17667,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 18667,
+          "to_ms": 19067,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 20067,
+          "to_ms": 20467,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 21533,
+          "to_ms": 21933,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 22933,
+          "to_ms": 23333,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 24400,
+          "to_ms": 24800,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 25800,
+          "to_ms": 26200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 27333,
+          "to_ms": 27733,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 28800,
+          "to_ms": 29200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 30333,
+          "to_ms": 30733,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 31667,
+          "to_ms": 32067,
+          "expect": "fire",
+          "min_frac": 0.5
+        }
+      ]
+    },
+    {
+      "id": "mendeley-side-bend-dev-003-good-front",
+      "kind": "rule",
+      "split": "dev",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_003_abs_good_front.mp4: standing dumbbell side bends, every rep a genuine sideways trunk bend (dataset label 'good'). Fire windows = +-200 ms around each bend's deepest image lean >= 16 deg (well above the 12 deg squat threshold; windows where any model's skeleton is > 60 deg off vertical, e.g. picking the dumbbells up, are excluded, so the case tests the shoulder-line veto, not the threshold).",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/mendeley_side_bend\\sb_003_good_front_full.json.gz",
+        "data/mendeley_side_bend\\sb_003_good_front_lite.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 733,
+          "to_ms": 1133,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 2267,
+          "to_ms": 2667,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 4000,
+          "to_ms": 4400,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 5800,
+          "to_ms": 6200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 7533,
+          "to_ms": 7933,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 9267,
+          "to_ms": 9667,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 11133,
+          "to_ms": 11533,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 12733,
+          "to_ms": 13133,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 14467,
+          "to_ms": 14867,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 16267,
+          "to_ms": 16667,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 18000,
+          "to_ms": 18400,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 19733,
+          "to_ms": 20133,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 21467,
+          "to_ms": 21867,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 23267,
+          "to_ms": 23667,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 25067,
+          "to_ms": 25467,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 26800,
+          "to_ms": 27200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 28600,
+          "to_ms": 29000,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 30400,
+          "to_ms": 30800,
+          "expect": "fire",
+          "min_frac": 0.5
+        }
+      ]
+    },
+    {
+      "id": "mendeley-side-bend-dev-004-bad-diagonal",
+      "kind": "rule",
+      "split": "dev",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_004_abs_bad_diagonal.mp4: standing dumbbell side bends, every rep a genuine sideways trunk bend (dataset label 'bad'). Fire windows = +-200 ms around each bend's deepest image lean >= 16 deg (well above the 12 deg squat threshold; windows where any model's skeleton is > 60 deg off vertical, e.g. picking the dumbbells up, are excluded, so the case tests the shoulder-line veto, not the threshold).",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/mendeley_side_bend\\sb_004_bad_diagonal_full.json.gz",
+        "data/mendeley_side_bend\\sb_004_bad_diagonal_lite.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 3667,
+          "to_ms": 4067,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 7600,
+          "to_ms": 8000,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 10200,
+          "to_ms": 10600,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 12733,
+          "to_ms": 13133,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 15200,
+          "to_ms": 15600,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 17400,
+          "to_ms": 17800,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 19800,
+          "to_ms": 20200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 22000,
+          "to_ms": 22400,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 26400,
+          "to_ms": 26800,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 28733,
+          "to_ms": 29133,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 31200,
+          "to_ms": 31600,
+          "expect": "fire",
+          "min_frac": 0.5
+        }
+      ],
+      "max_missed": 2,
+      "missed_note": "full 15.2-15.6 s: a 'bad' rep, mostly forward flexion toward a steep diagonal camera with the shoulders nearly stacked; the shoulder line tilts against the lean, so the projection veto suppresses it (lite still flags this rep). lite 28.7 s: lite reads the lean below 12 deg after smoothing; the original engine misses it too."
+    },
+    {
+      "id": "mendeley-side-bend-dev-004-bad-front",
+      "kind": "rule",
+      "split": "dev",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_004_abs_bad_front.mp4: standing dumbbell side bends, every rep a genuine sideways trunk bend (dataset label 'bad'). Fire windows = +-200 ms around each bend's deepest image lean >= 16 deg (well above the 12 deg squat threshold; windows where any model's skeleton is > 60 deg off vertical, e.g. picking the dumbbells up, are excluded, so the case tests the shoulder-line veto, not the threshold).",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/mendeley_side_bend\\sb_004_bad_front_full.json.gz",
+        "data/mendeley_side_bend\\sb_004_bad_front_lite.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 1200,
+          "to_ms": 1600,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 5200,
+          "to_ms": 5600,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 7800,
+          "to_ms": 8200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 10267,
+          "to_ms": 10667,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 12733,
+          "to_ms": 13133,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 15067,
+          "to_ms": 15467,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 17400,
+          "to_ms": 17800,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 19600,
+          "to_ms": 20000,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 22200,
+          "to_ms": 22600,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 24267,
+          "to_ms": 24667,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 26533,
+          "to_ms": 26933,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 28867,
+          "to_ms": 29267,
+          "expect": "fire",
+          "min_frac": 0.5
+        }
+      ]
+    },
+    {
+      "id": "mendeley-side-bend-dev-004-good-diagonal",
+      "kind": "rule",
+      "split": "dev",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_004_abs_good_diagonal.mp4: standing dumbbell side bends, every rep a genuine sideways trunk bend (dataset label 'good'). Fire windows = +-200 ms around each bend's deepest image lean >= 16 deg (well above the 12 deg squat threshold; windows where any model's skeleton is > 60 deg off vertical, e.g. picking the dumbbells up, are excluded, so the case tests the shoulder-line veto, not the threshold).",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/mendeley_side_bend\\sb_004_good_diagonal_full.json.gz",
+        "data/mendeley_side_bend\\sb_004_good_diagonal_lite.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 733,
+          "to_ms": 1133,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 3733,
+          "to_ms": 4133,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 6733,
+          "to_ms": 7133,
+          "expect": "fire",
+          "min_frac": 0.5
+        }
+      ],
+      "max_missed": 1,
+      "missed_note": "lite 3.7-4.1 s: lite reads the lean below 12 deg after smoothing; the original engine misses it too."
+    },
+    {
+      "id": "mendeley-side-bend-dev-004-good-front",
+      "kind": "rule",
+      "split": "dev",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_004_abs_good_front.mp4: standing dumbbell side bends, every rep a genuine sideways trunk bend (dataset label 'good'). Fire windows = +-200 ms around each bend's deepest image lean >= 16 deg (well above the 12 deg squat threshold; windows where any model's skeleton is > 60 deg off vertical, e.g. picking the dumbbells up, are excluded, so the case tests the shoulder-line veto, not the threshold).",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/mendeley_side_bend\\sb_004_good_front_full.json.gz",
+        "data/mendeley_side_bend\\sb_004_good_front_lite.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 1533,
+          "to_ms": 1933,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 4600,
+          "to_ms": 5000,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 7667,
+          "to_ms": 8067,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 11067,
+          "to_ms": 11467,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 14000,
+          "to_ms": 14400,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 17000,
+          "to_ms": 17400,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 20000,
+          "to_ms": 20400,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 23000,
+          "to_ms": 23400,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 25800,
+          "to_ms": 26200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 28467,
+          "to_ms": 28867,
+          "expect": "fire",
+          "min_frac": 0.5
+        }
+      ]
+    },
+    {
+      "id": "mendeley-side-bend-heldout-005-bad-front",
+      "kind": "rule",
+      "split": "heldout",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_005_abs_bad_front.mp4: standing dumbbell side bends, every rep a genuine sideways trunk bend (dataset label 'bad'). Fire windows = +-200 ms around each bend's deepest image lean >= 16 deg (well above the 12 deg squat threshold; windows where any model's skeleton is > 60 deg off vertical, e.g. picking the dumbbells up, are excluded, so the case tests the shoulder-line veto, not the threshold).",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/mendeley_side_bend\\sb_005_bad_front_full.json.gz",
+        "data/mendeley_side_bend\\sb_005_bad_front_lite.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 200,
+          "to_ms": 600,
+          "expect": "fire",
+          "min_frac": 0.5
+        }
+      ]
+    },
+    {
+      "id": "mendeley-side-bend-heldout-005-good-front",
+      "kind": "rule",
+      "split": "heldout",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_005_abs_good_front.mp4: standing dumbbell side bends, every rep a genuine sideways trunk bend (dataset label 'good'). Fire windows = +-200 ms around each bend's deepest image lean >= 16 deg (well above the 12 deg squat threshold; windows where any model's skeleton is > 60 deg off vertical, e.g. picking the dumbbells up, are excluded, so the case tests the shoulder-line veto, not the threshold).",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/mendeley_side_bend\\sb_005_good_front_full.json.gz",
+        "data/mendeley_side_bend\\sb_005_good_front_lite.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 4400,
+          "to_ms": 4800,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 8000,
+          "to_ms": 8400,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 11867,
+          "to_ms": 12267,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 15600,
+          "to_ms": 16000,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 19200,
+          "to_ms": 19600,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 22867,
+          "to_ms": 23267,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 26533,
+          "to_ms": 26933,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 28200,
+          "to_ms": 28600,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 30133,
+          "to_ms": 30533,
+          "expect": "fire",
+          "min_frac": 0.5
+        }
+      ]
+    },
+    {
+      "id": "mendeley-side-bend-heldout-006-bad-diagonal",
+      "kind": "rule",
+      "split": "heldout",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_006_abs_bad_diagonal.mp4: standing dumbbell side bends, every rep a genuine sideways trunk bend (dataset label 'bad'). Fire windows = +-200 ms around each bend's deepest image lean >= 16 deg (well above the 12 deg squat threshold; windows where any model's skeleton is > 60 deg off vertical, e.g. picking the dumbbells up, are excluded, so the case tests the shoulder-line veto, not the threshold).",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/mendeley_side_bend\\sb_006_bad_diagonal_full.json.gz",
+        "data/mendeley_side_bend\\sb_006_bad_diagonal_lite.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": -200,
+          "to_ms": 200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 5400,
+          "to_ms": 5800,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 7733,
+          "to_ms": 8133,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 10133,
+          "to_ms": 10533,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 12733,
+          "to_ms": 13133,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 15267,
+          "to_ms": 15667,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 18133,
+          "to_ms": 18533,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 20867,
+          "to_ms": 21267,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 23600,
+          "to_ms": 24000,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 26200,
+          "to_ms": 26600,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 29200,
+          "to_ms": 29600,
+          "expect": "fire",
+          "min_frac": 0.5
+        }
+      ]
+    },
+    {
+      "id": "mendeley-side-bend-heldout-006-bad-front",
+      "kind": "rule",
+      "split": "heldout",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_006_abs_bad_front.mp4: standing dumbbell side bends, every rep a genuine sideways trunk bend (dataset label 'bad'). Fire windows = +-200 ms around each bend's deepest image lean >= 16 deg (well above the 12 deg squat threshold; windows where any model's skeleton is > 60 deg off vertical, e.g. picking the dumbbells up, are excluded, so the case tests the shoulder-line veto, not the threshold).",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/mendeley_side_bend\\sb_006_bad_front_full.json.gz",
+        "data/mendeley_side_bend\\sb_006_bad_front_lite.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 200,
+          "to_ms": 600,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 1867,
+          "to_ms": 2267,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 3400,
+          "to_ms": 3800,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 4533,
+          "to_ms": 4933,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 5800,
+          "to_ms": 6200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 6867,
+          "to_ms": 7267,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 8000,
+          "to_ms": 8400,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 9133,
+          "to_ms": 9533,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 10400,
+          "to_ms": 10800,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 11733,
+          "to_ms": 12133,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 13000,
+          "to_ms": 13400,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 14333,
+          "to_ms": 14733,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 15667,
+          "to_ms": 16067,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 16933,
+          "to_ms": 17333,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 18400,
+          "to_ms": 18800,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 19800,
+          "to_ms": 20200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 22533,
+          "to_ms": 22933,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 27933,
+          "to_ms": 28333,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 29467,
+          "to_ms": 29867,
+          "expect": "fire",
+          "min_frac": 0.5
+        }
+      ]
+    },
+    {
+      "id": "mendeley-side-bend-heldout-006-good-front",
+      "kind": "rule",
+      "split": "heldout",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_006_abs_good_front.mp4: standing dumbbell side bends, every rep a genuine sideways trunk bend (dataset label 'good'). Fire windows = +-200 ms around each bend's deepest image lean >= 16 deg (well above the 12 deg squat threshold; windows where any model's skeleton is > 60 deg off vertical, e.g. picking the dumbbells up, are excluded, so the case tests the shoulder-line veto, not the threshold).",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/mendeley_side_bend\\sb_006_good_front_full.json.gz",
+        "data/mendeley_side_bend\\sb_006_good_front_lite.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 5800,
+          "to_ms": 6200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 9133,
+          "to_ms": 9533,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 10867,
+          "to_ms": 11267,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 12667,
+          "to_ms": 13067,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 14467,
+          "to_ms": 14867,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 16333,
+          "to_ms": 16733,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 18133,
+          "to_ms": 18533,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 19933,
+          "to_ms": 20333,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 21933,
+          "to_ms": 22333,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 23667,
+          "to_ms": 24067,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 25467,
+          "to_ms": 25867,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 27267,
+          "to_ms": 27667,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 29067,
+          "to_ms": 29467,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 30533,
+          "to_ms": 30933,
+          "expect": "fire",
+          "min_frac": 0.5
+        }
+      ]
+    },
+    {
+      "id": "mendeley-side-bend-heldout-007-bad-diagonal",
+      "kind": "rule",
+      "split": "heldout",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_007_abs_bad_diagonal.mp4: standing dumbbell side bends, every rep a genuine sideways trunk bend (dataset label 'bad'). Fire windows = +-200 ms around each bend's deepest image lean >= 16 deg (well above the 12 deg squat threshold; windows where any model's skeleton is > 60 deg off vertical, e.g. picking the dumbbells up, are excluded, so the case tests the shoulder-line veto, not the threshold).",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/mendeley_side_bend\\sb_007_bad_diagonal_full.json.gz",
+        "data/mendeley_side_bend\\sb_007_bad_diagonal_lite.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 600,
+          "to_ms": 1000,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 5400,
+          "to_ms": 5800,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 10133,
+          "to_ms": 10533,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 24867,
+          "to_ms": 25267,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 29600,
+          "to_ms": 30000,
+          "expect": "fire",
+          "min_frac": 0.5
+        }
+      ]
+    },
+    {
+      "id": "mendeley-side-bend-heldout-007-good-diagonal",
+      "kind": "rule",
+      "split": "heldout",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_007_abs_good_diagonal.mp4: standing dumbbell side bends, every rep a genuine sideways trunk bend (dataset label 'good'). Fire windows = +-200 ms around each bend's deepest image lean >= 16 deg (well above the 12 deg squat threshold; windows where any model's skeleton is > 60 deg off vertical, e.g. picking the dumbbells up, are excluded, so the case tests the shoulder-line veto, not the threshold).",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/mendeley_side_bend\\sb_007_good_diagonal_full.json.gz",
+        "data/mendeley_side_bend\\sb_007_good_diagonal_lite.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 1800,
+          "to_ms": 2200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 3800,
+          "to_ms": 4200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 5800,
+          "to_ms": 6200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 7933,
+          "to_ms": 8333,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 9933,
+          "to_ms": 10333,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 12067,
+          "to_ms": 12467,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 14200,
+          "to_ms": 14600,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 16400,
+          "to_ms": 16800,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 18467,
+          "to_ms": 18867,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 20667,
+          "to_ms": 21067,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 22733,
+          "to_ms": 23133,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 25000,
+          "to_ms": 25400,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 27133,
+          "to_ms": 27533,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 29400,
+          "to_ms": 29800,
+          "expect": "fire",
+          "min_frac": 0.5
+        }
+      ]
+    },
+    {
+      "id": "mendeley-side-bend-heldout-007-good-front",
+      "kind": "rule",
+      "split": "heldout",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_007_abs_good_front.mp4: standing dumbbell side bends, every rep a genuine sideways trunk bend (dataset label 'good'). Fire windows = +-200 ms around each bend's deepest image lean >= 16 deg (well above the 12 deg squat threshold; windows where any model's skeleton is > 60 deg off vertical, e.g. picking the dumbbells up, are excluded, so the case tests the shoulder-line veto, not the threshold).",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/mendeley_side_bend\\sb_007_good_front_full.json.gz",
+        "data/mendeley_side_bend\\sb_007_good_front_lite.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 867,
+          "to_ms": 1267,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 2800,
+          "to_ms": 3200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 4733,
+          "to_ms": 5133,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 6800,
+          "to_ms": 7200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 8800,
+          "to_ms": 9200,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 10867,
+          "to_ms": 11267,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 12867,
+          "to_ms": 13267,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 15133,
+          "to_ms": 15533,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 17267,
+          "to_ms": 17667,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 19400,
+          "to_ms": 19800,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 21533,
+          "to_ms": 21933,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 23733,
+          "to_ms": 24133,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 25933,
+          "to_ms": 26333,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 28133,
+          "to_ms": 28533,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 30200,
+          "to_ms": 30600,
+          "expect": "fire",
+          "min_frac": 0.5
+        }
+      ]
+    },
+    {
+      "id": "mendeley-side-bend-heldout-008-bad-front",
+      "kind": "rule",
+      "split": "heldout",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_008_abs_bad_front.mp4: standing dumbbell side bends, every rep a genuine sideways trunk bend (dataset label 'bad'). Fire windows = +-200 ms around each bend's deepest image lean >= 16 deg (well above the 12 deg squat threshold; windows where any model's skeleton is > 60 deg off vertical, e.g. picking the dumbbells up, are excluded, so the case tests the shoulder-line veto, not the threshold).",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/mendeley_side_bend\\sb_008_bad_front_full.json.gz",
+        "data/mendeley_side_bend\\sb_008_bad_front_lite.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 733,
+          "to_ms": 1133,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 2667,
+          "to_ms": 3067,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 4533,
+          "to_ms": 4933,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 6333,
+          "to_ms": 6733,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 8133,
+          "to_ms": 8533,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 9933,
+          "to_ms": 10333,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 11667,
+          "to_ms": 12067,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 13600,
+          "to_ms": 14000,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 15267,
+          "to_ms": 15667,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 17133,
+          "to_ms": 17533,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 18933,
+          "to_ms": 19333,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 20667,
+          "to_ms": 21067,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 22600,
+          "to_ms": 23000,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 24133,
+          "to_ms": 24533,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 25933,
+          "to_ms": 26333,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 27733,
+          "to_ms": 28133,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 29533,
+          "to_ms": 29933,
+          "expect": "fire",
+          "min_frac": 0.5
+        }
+      ]
+    },
+    {
+      "id": "mendeley-side-bend-heldout-008-good-diagonal",
+      "kind": "rule",
+      "split": "heldout",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_008_abs_good_diagonal.mp4: standing dumbbell side bends, every rep a genuine sideways trunk bend (dataset label 'good'). Fire windows = +-200 ms around each bend's deepest image lean >= 16 deg (well above the 12 deg squat threshold; windows where any model's skeleton is > 60 deg off vertical, e.g. picking the dumbbells up, are excluded, so the case tests the shoulder-line veto, not the threshold).",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/mendeley_side_bend\\sb_008_good_diagonal_full.json.gz",
+        "data/mendeley_side_bend\\sb_008_good_diagonal_lite.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 133,
+          "to_ms": 533,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 2067,
+          "to_ms": 2467,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 4267,
+          "to_ms": 4667,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 8200,
+          "to_ms": 8600,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 10067,
+          "to_ms": 10467,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 12200,
+          "to_ms": 12600,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 14200,
+          "to_ms": 14600,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 16333,
+          "to_ms": 16733,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 18400,
+          "to_ms": 18800,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 20533,
+          "to_ms": 20933,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 22600,
+          "to_ms": 23000,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 24667,
+          "to_ms": 25067,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 26733,
+          "to_ms": 27133,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 28867,
+          "to_ms": 29267,
+          "expect": "fire",
+          "min_frac": 0.5
+        }
+      ]
+    },
+    {
+      "id": "mendeley-side-bend-heldout-008-good-front",
+      "kind": "rule",
+      "split": "heldout",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_008_abs_good_front.mp4: standing dumbbell side bends, every rep a genuine sideways trunk bend (dataset label 'good'). Fire windows = +-200 ms around each bend's deepest image lean >= 16 deg (well above the 12 deg squat threshold; windows where any model's skeleton is > 60 deg off vertical, e.g. picking the dumbbells up, are excluded, so the case tests the shoulder-line veto, not the threshold).",
+      "exercise": "squat",
+      "fault": "trunk-side-lean",
+      "logs": [
+        "data/mendeley_side_bend\\sb_008_good_front_full.json.gz",
+        "data/mendeley_side_bend\\sb_008_good_front_lite.json.gz"
+      ],
+      "windows": [
+        {
+          "from_ms": 933,
+          "to_ms": 1333,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 3000,
+          "to_ms": 3400,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 5000,
+          "to_ms": 5400,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 7067,
+          "to_ms": 7467,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 8933,
+          "to_ms": 9333,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 10933,
+          "to_ms": 11333,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 13000,
+          "to_ms": 13400,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 15000,
+          "to_ms": 15400,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 17000,
+          "to_ms": 17400,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 19200,
+          "to_ms": 19600,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 21333,
+          "to_ms": 21733,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 23400,
+          "to_ms": 23800,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 25533,
+          "to_ms": 25933,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 27600,
+          "to_ms": 28000,
+          "expect": "fire",
+          "min_frac": 0.5
+        },
+        {
+          "from_ms": 29667,
+          "to_ms": 30067,
+          "expect": "fire",
+          "min_frac": 0.5
+        }
+      ]
+    },
+    {
+      "id": "lic-front-squat-reps",
+      "video": "Wikimedia Commons 'Muscle Strengthening at Home - Half squat.webm' (CDC, public domain), 16.3-36.4 s, front/slightly oblique camera: 2 completed half squats (bottoms ~21, ~27.5 s). A 3rd squat reaches its bottom at ~34.5 s but the video cuts to a feet close-up at 36.0 s before the person stands, so it is not a completed rep. No form fault (visual review).",
+      "exercise": "squat",
+      "logs": [
+        "data/licensed_cdc_half_squat/full.json.gz",
+        "data/licensed_cdc_half_squat/lite.json.gz",
+        "data/licensed_cdc_half_squat/heavy.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": 2,
+        "full": [
+          2,
+          2
+        ],
+        "max_fault_cues": 0
+      },
+      "max_peak_spread_deg": 25
+    },
+    {
+      "id": "mendeley-squat-dev-001-bad-diagonal",
+      "split": "dev",
+      "gate": "no-regression",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_001_squat_bad_diagonal.mp4 (dataset label 'bad'). Reference reps = automatic count from image hip height (hip-above-ankle height < 0.85 of standing, back > 0.93); checked frame by frame on subject 010 front. Form cues not reviewed.",
+      "exercise": "squat",
+      "logs": [
+        "data/mendeley_squat/sq_001_bad_diagonal_full.json.gz",
+        "data/mendeley_squat/sq_001_bad_diagonal_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          13,
+          15
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-squat-dev-001-bad-front",
+      "split": "dev",
+      "gate": "no-regression",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_001_squat_bad_front.mp4 (dataset label 'bad'). Reference reps = automatic count from image hip height (hip-above-ankle height < 0.85 of standing, back > 0.93); checked frame by frame on subject 010 front. Form cues not reviewed.",
+      "exercise": "squat",
+      "logs": [
+        "data/mendeley_squat/sq_001_bad_front_full.json.gz",
+        "data/mendeley_squat/sq_001_bad_front_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          13,
+          15
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-squat-dev-010-good-diagonal",
+      "split": "dev",
+      "gate": "no-regression",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_010_squat_good_diagonal.mp4 (dataset label 'good'). Reference reps = automatic count from image hip height (hip-above-ankle height < 0.85 of standing, back > 0.93); checked frame by frame on subject 010 front. Form cues not reviewed.",
+      "exercise": "squat",
+      "logs": [
+        "data/mendeley_squat/sq_010_good_diagonal_full.json.gz",
+        "data/mendeley_squat/sq_010_good_diagonal_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          15,
+          17
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-squat-dev-010-good-front",
+      "split": "dev",
+      "gate": "no-regression",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_010_squat_good_front.mp4 (dataset label 'good'). Reference reps = automatic count from image hip height (hip-above-ankle height < 0.85 of standing, back > 0.93); checked frame by frame on subject 010 front. Form cues not reviewed.",
+      "exercise": "squat",
+      "logs": [
+        "data/mendeley_squat/sq_010_good_front_full.json.gz",
+        "data/mendeley_squat/sq_010_good_front_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          15,
+          17
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-squat-dev-011-good-diagonal",
+      "split": "dev",
+      "gate": "no-regression",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_011_squat_good_diagonal.mp4 (dataset label 'good'). Reference reps = automatic count from image hip height (hip-above-ankle height < 0.85 of standing, back > 0.93); checked frame by frame on subject 010 front. Form cues not reviewed.",
+      "exercise": "squat",
+      "logs": [
+        "data/mendeley_squat/sq_011_good_diagonal_full.json.gz",
+        "data/mendeley_squat/sq_011_good_diagonal_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          12,
+          14
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-squat-dev-011-good-front",
+      "split": "dev",
+      "gate": "no-regression",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_011_squat_good_front.mp4 (dataset label 'good'). Reference reps = automatic count from image hip height (hip-above-ankle height < 0.85 of standing, back > 0.93); checked frame by frame on subject 010 front. Form cues not reviewed.",
+      "exercise": "squat",
+      "logs": [
+        "data/mendeley_squat/sq_011_good_front_full.json.gz",
+        "data/mendeley_squat/sq_011_good_front_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          11,
+          13
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-squat-heldout-013-good-diagonal",
+      "split": "heldout",
+      "gate": "no-regression",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_013_squat_good_diagonal.mp4 (dataset label 'good'). Reference reps = automatic count from image hip height (hip-above-ankle height < 0.85 of standing, back > 0.93); checked frame by frame on subject 010 front. Form cues not reviewed.",
+      "exercise": "squat",
+      "logs": [
+        "data/mendeley_squat/sq_013_good_diagonal_full.json.gz",
+        "data/mendeley_squat/sq_013_good_diagonal_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          11,
+          13
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-squat-heldout-013-good-front",
+      "split": "heldout",
+      "gate": "no-regression",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_013_squat_good_front.mp4 (dataset label 'good'). Reference reps = automatic count from image hip height (hip-above-ankle height < 0.85 of standing, back > 0.93); checked frame by frame on subject 010 front. Form cues not reviewed.",
+      "exercise": "squat",
+      "logs": [
+        "data/mendeley_squat/sq_013_good_front_full.json.gz",
+        "data/mendeley_squat/sq_013_good_front_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          10,
+          12
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-squat-heldout-014-good-diagonal",
+      "split": "heldout",
+      "gate": "no-regression",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_014_squat_good_diagonal.mp4 (dataset label 'good'). Reference reps = automatic count from image hip height (hip-above-ankle height < 0.85 of standing, back > 0.93); checked frame by frame on subject 010 front. Form cues not reviewed.",
+      "exercise": "squat",
+      "logs": [
+        "data/mendeley_squat/sq_014_good_diagonal_full.json.gz",
+        "data/mendeley_squat/sq_014_good_diagonal_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          13,
+          15
+        ],
+        "full": null,
+        "max_fault_cues": null
+      },
+      "below_baseline_ok": {
+        "sq_014_good_diagonal_lite.json.gz": 1
+      },
+      "below_baseline_note": "lite: diagonal camera puts the measured body turn at 53-65 deg, on the front-view limit (55); 1.7-6.1 s is wrong-view. The original keeps the rep started at 1.0 s open through 4.4 s of unmeasured time and counts it; the candidate (since b9f5de0, deliberate: a long gap cannot complete a rep) drops it."
+    },
+    {
+      "id": "mendeley-squat-heldout-014-good-front",
+      "split": "heldout",
+      "gate": "no-regression",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_014_squat_good_front.mp4 (dataset label 'good'). Reference reps = automatic count from image hip height (hip-above-ankle height < 0.85 of standing, back > 0.93); checked frame by frame on subject 010 front. Form cues not reviewed.",
+      "exercise": "squat",
+      "logs": [
+        "data/mendeley_squat/sq_014_good_front_full.json.gz",
+        "data/mendeley_squat/sq_014_good_front_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          14,
+          16
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-squat-heldout-016-bad-front",
+      "split": "heldout",
+      "gate": "no-regression",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_016_squat_bad_front.mp4 (dataset label 'bad'). Reference reps = automatic count from image hip height (hip-above-ankle height < 0.85 of standing, back > 0.93); checked frame by frame on subject 010 front. Form cues not reviewed.",
+      "exercise": "squat",
+      "logs": [
+        "data/mendeley_squat/sq_016_bad_front_full.json.gz",
+        "data/mendeley_squat/sq_016_bad_front_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          11,
+          13
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-squat-heldout-017-bad-diagonal",
+      "split": "heldout",
+      "gate": "no-regression",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_017_squat_bad_diagonal.mp4 (dataset label 'bad'). Reference reps = automatic count from image hip height (hip-above-ankle height < 0.85 of standing, back > 0.93); checked frame by frame on subject 010 front. Form cues not reviewed.",
+      "exercise": "squat",
+      "logs": [
+        "data/mendeley_squat/sq_017_bad_diagonal_full.json.gz",
+        "data/mendeley_squat/sq_017_bad_diagonal_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          11,
+          13
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-squat-heldout-018-good-diagonal",
+      "split": "heldout",
+      "gate": "no-regression",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_018_squat_good_diagonal.mp4 (dataset label 'good'). Reference reps = automatic count from image hip height (hip-above-ankle height < 0.85 of standing, back > 0.93); checked frame by frame on subject 010 front. Form cues not reviewed.",
+      "exercise": "squat",
+      "logs": [
+        "data/mendeley_squat/sq_018_good_diagonal_full.json.gz",
+        "data/mendeley_squat/sq_018_good_diagonal_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          12,
+          14
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-squat-heldout-018-good-front",
+      "split": "heldout",
+      "gate": "no-regression",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_018_squat_good_front.mp4 (dataset label 'good'). Reference reps = automatic count from image hip height (hip-above-ankle height < 0.85 of standing, back > 0.93); checked frame by frame on subject 010 front. Form cues not reviewed.",
+      "exercise": "squat",
+      "logs": [
+        "data/mendeley_squat/sq_018_good_front_full.json.gz",
+        "data/mendeley_squat/sq_018_good_front_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          14,
+          16
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-squat-heldout-019-bad-diagonal",
+      "split": "heldout",
+      "gate": "no-regression",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_019_squat_bad_diagonal.mp4 (dataset label 'bad'). Reference reps = automatic count from image hip height (hip-above-ankle height < 0.85 of standing, back > 0.93); checked frame by frame on subject 010 front. Form cues not reviewed.",
+      "exercise": "squat",
+      "logs": [
+        "data/mendeley_squat/sq_019_bad_diagonal_full.json.gz",
+        "data/mendeley_squat/sq_019_bad_diagonal_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          2,
+          4
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-squat-heldout-019-bad-front",
+      "split": "heldout",
+      "gate": "no-regression",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_019_squat_bad_front.mp4 (dataset label 'bad'). Reference reps = automatic count from image hip height (hip-above-ankle height < 0.85 of standing, back > 0.93); checked frame by frame on subject 010 front. Form cues not reviewed.",
+      "exercise": "squat",
+      "logs": [
+        "data/mendeley_squat/sq_019_bad_front_full.json.gz",
+        "data/mendeley_squat/sq_019_bad_front_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          9,
+          11
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-squat-heldout-019-good-diagonal",
+      "split": "heldout",
+      "gate": "no-regression",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_019_squat_good_diagonal.mp4 (dataset label 'good'). Reference reps = automatic count from image hip height (hip-above-ankle height < 0.85 of standing, back > 0.93); checked frame by frame on subject 010 front. Form cues not reviewed.",
+      "exercise": "squat",
+      "logs": [
+        "data/mendeley_squat/sq_019_good_diagonal_full.json.gz",
+        "data/mendeley_squat/sq_019_good_diagonal_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          9,
+          11
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-squat-heldout-019-good-front",
+      "split": "heldout",
+      "gate": "no-regression",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_019_squat_good_front.mp4 (dataset label 'good'). Reference reps = automatic count from image hip height (hip-above-ankle height < 0.85 of standing, back > 0.93); checked frame by frame on subject 010 front. Form cues not reviewed.",
+      "exercise": "squat",
+      "logs": [
+        "data/mendeley_squat/sq_019_good_front_full.json.gz",
+        "data/mendeley_squat/sq_019_good_front_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          7,
+          9
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-squat-heldout-020-bad-diagonal",
+      "split": "heldout",
+      "gate": "no-regression",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_020_squat_bad_diagonal.mp4 (dataset label 'bad'). Reference reps = automatic count from image hip height (hip-above-ankle height < 0.85 of standing, back > 0.93); checked frame by frame on subject 010 front. Form cues not reviewed.",
+      "exercise": "squat",
+      "logs": [
+        "data/mendeley_squat/sq_020_bad_diagonal_full.json.gz",
+        "data/mendeley_squat/sq_020_bad_diagonal_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          14,
+          16
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-squat-heldout-020-bad-front",
+      "split": "heldout",
+      "gate": "no-regression",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_020_squat_bad_front.mp4 (dataset label 'bad'). Reference reps = automatic count from image hip height (hip-above-ankle height < 0.85 of standing, back > 0.93); checked frame by frame on subject 010 front. Form cues not reviewed.",
+      "exercise": "squat",
+      "logs": [
+        "data/mendeley_squat/sq_020_bad_front_full.json.gz",
+        "data/mendeley_squat/sq_020_bad_front_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          12,
+          14
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-squat-heldout-021-bad-diagonal",
+      "split": "heldout",
+      "gate": "no-regression",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_021_squat_bad_diagonal.mp4 (dataset label 'bad'). Reference reps = automatic count from image hip height (hip-above-ankle height < 0.85 of standing, back > 0.93); checked frame by frame on subject 010 front. Form cues not reviewed.",
+      "exercise": "squat",
+      "logs": [
+        "data/mendeley_squat/sq_021_bad_diagonal_full.json.gz",
+        "data/mendeley_squat/sq_021_bad_diagonal_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          11,
+          13
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-squat-heldout-021-bad-front",
+      "split": "heldout",
+      "gate": "no-regression",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_021_squat_bad_front.mp4 (dataset label 'bad'). Reference reps = automatic count from image hip height (hip-above-ankle height < 0.85 of standing, back > 0.93); checked frame by frame on subject 010 front. Form cues not reviewed.",
+      "exercise": "squat",
+      "logs": [
+        "data/mendeley_squat/sq_021_bad_front_full.json.gz",
+        "data/mendeley_squat/sq_021_bad_front_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          13,
+          15
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-squat-heldout-022-bad-diagonal",
+      "split": "heldout",
+      "gate": "no-regression",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_022_squat_bad_diagonal.mp4 (dataset label 'bad'). Reference reps = automatic count from image hip height (hip-above-ankle height < 0.85 of standing, back > 0.93); checked frame by frame on subject 010 front. Form cues not reviewed.",
+      "exercise": "squat",
+      "logs": [
+        "data/mendeley_squat/sq_022_bad_diagonal_full.json.gz",
+        "data/mendeley_squat/sq_022_bad_diagonal_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          16,
+          18
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "lic-side-sit-to-stand",
+      "video": "Wikimedia Commons stand-to-sit assessment video (Junkes-Cunha et al., CC BY 2.0), VP9 transcode, side-view panel crop: 15 standing phases each followed by sitting down (the clip loops; rising is a cut, sitting is continuous). Truth from frame sheets + standing/seated timeline.",
+      "exercise": "sit-to-stand",
+      "logs": [
+        "data/licensed_stand_to_sit/full.json.gz",
+        "data/licensed_stand_to_sit/lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": 15,
+        "full": [
+          15,
+          15
+        ],
+        "max_fault_cues": null
+      },
+      "max_peak_spread_deg": 8
+    },
+    {
+      "id": "lic-oblique-seated-knee-extension",
+      "gate": "no-regression",
+      "placement": false,
+      "video": "Wikimedia Commons 'Leg extension exercise demonstration.webm' (Your Move, CC BY-SA 4.0): leg-extension machine, oblique camera, 4 reps to a near-straight knee, no hold. Placement off: the framing puts a shoulder outside the placement box (a framing finding, reported separately).",
+      "exercise": "seated-knee-extension",
+      "logs": [
+        "data/licensed_leg_extension_oblique/full.json.gz",
+        "data/licensed_leg_extension_oblique/lite.json.gz",
+        "data/licensed_leg_extension_oblique/heavy.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          4,
+          4
+        ],
+        "full": null,
+        "max_fault_cues": null
+      },
+      "below_baseline_ok": {
+        "heavy.json.gz": 2
+      },
+      "below_baseline_note": "heavy reads this oblique camera's body turn at a median 31 deg (< 35 side-view minimum), so the view gate pauses tracking at rest; the original keeps reps alive through wrong-view pauses. Camera guidance / depth-free view estimate is the open fix."
+    },
+    {
+      "id": "mendeley-side-squat-as-sit-to-stand-heldout-010-good",
+      "gate": "no-regression",
+      "split": "heldout",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_010_squat_good_side.mp4, replayed as sit-to-stand (rising from a squat is a proxy for standing up; cycles are faster than a chair stand). No reviewed truth: the gate only requires the candidate to count at least as many reps as the baseline and not to over-count.",
+      "exercise": "sit-to-stand",
+      "logs": [
+        "data/mendeley_squat/sq_010_good_side_full.json.gz",
+        "data/mendeley_squat/sq_010_good_side_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          0,
+          40
+        ],
+        "full": null,
+        "max_fault_cues": null
+      },
+      "below_baseline_ok": {
+        "sq_010_good_side_full.json.gz": 1
+      },
+      "below_baseline_note": "full: the rise at 7.2-8.1 s lasts ~930 ms in the original and just under the 900 ms minRepMs in the candidate; One Euro beta 2 (b9f5de0) lags less, so the active window at this fast 1.9 s squat tempo is slightly shorter. Not tuned on one proxy video."
+    },
+    {
+      "id": "mendeley-side-squat-as-sit-to-stand-heldout-012-good",
+      "gate": "no-regression",
+      "split": "heldout",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_012_squat_good_side.mp4, replayed as sit-to-stand (rising from a squat is a proxy for standing up; cycles are faster than a chair stand). No reviewed truth: the gate only requires the candidate to count at least as many reps as the baseline and not to over-count.",
+      "exercise": "sit-to-stand",
+      "logs": [
+        "data/mendeley_squat/sq_012_good_side_full.json.gz",
+        "data/mendeley_squat/sq_012_good_side_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          0,
+          40
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-side-squat-as-sit-to-stand-heldout-013-good",
+      "gate": "no-regression",
+      "split": "heldout",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_013_squat_good_side.mp4, replayed as sit-to-stand (rising from a squat is a proxy for standing up; cycles are faster than a chair stand). No reviewed truth: the gate only requires the candidate to count at least as many reps as the baseline and not to over-count.",
+      "exercise": "sit-to-stand",
+      "logs": [
+        "data/mendeley_squat/sq_013_good_side_full.json.gz",
+        "data/mendeley_squat/sq_013_good_side_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          0,
+          40
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-side-squat-as-sit-to-stand-heldout-014-good",
+      "gate": "no-regression",
+      "split": "heldout",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_014_squat_good_side.mp4, replayed as sit-to-stand (rising from a squat is a proxy for standing up; cycles are faster than a chair stand). No reviewed truth: the gate only requires the candidate to count at least as many reps as the baseline and not to over-count.",
+      "exercise": "sit-to-stand",
+      "logs": [
+        "data/mendeley_squat/sq_014_good_side_full.json.gz",
+        "data/mendeley_squat/sq_014_good_side_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          0,
+          40
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-side-squat-as-sit-to-stand-heldout-016-bad",
+      "gate": "no-regression",
+      "split": "heldout",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_016_squat_bad_side.mp4, replayed as sit-to-stand (rising from a squat is a proxy for standing up; cycles are faster than a chair stand). No reviewed truth: the gate only requires the candidate to count at least as many reps as the baseline and not to over-count.",
+      "exercise": "sit-to-stand",
+      "logs": [
+        "data/mendeley_squat/sq_016_bad_side_full.json.gz",
+        "data/mendeley_squat/sq_016_bad_side_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          0,
+          40
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-side-squat-as-sit-to-stand-heldout-017-good",
+      "gate": "no-regression",
+      "split": "heldout",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_017_squat_good_side.mp4, replayed as sit-to-stand (rising from a squat is a proxy for standing up; cycles are faster than a chair stand). No reviewed truth: the gate only requires the candidate to count at least as many reps as the baseline and not to over-count.",
+      "exercise": "sit-to-stand",
+      "logs": [
+        "data/mendeley_squat/sq_017_good_side_full.json.gz",
+        "data/mendeley_squat/sq_017_good_side_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          0,
+          40
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-side-squat-as-sit-to-stand-heldout-018-bad",
+      "gate": "no-regression",
+      "split": "heldout",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_018_squat_bad_side.mp4, replayed as sit-to-stand (rising from a squat is a proxy for standing up; cycles are faster than a chair stand). No reviewed truth: the gate only requires the candidate to count at least as many reps as the baseline and not to over-count.",
+      "exercise": "sit-to-stand",
+      "logs": [
+        "data/mendeley_squat/sq_018_bad_side_full.json.gz",
+        "data/mendeley_squat/sq_018_bad_side_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          0,
+          40
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-side-squat-as-sit-to-stand-heldout-018-good",
+      "gate": "no-regression",
+      "split": "heldout",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_018_squat_good_side.mp4, replayed as sit-to-stand (rising from a squat is a proxy for standing up; cycles are faster than a chair stand). No reviewed truth: the gate only requires the candidate to count at least as many reps as the baseline and not to over-count.",
+      "exercise": "sit-to-stand",
+      "logs": [
+        "data/mendeley_squat/sq_018_good_side_full.json.gz",
+        "data/mendeley_squat/sq_018_good_side_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          0,
+          40
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-side-squat-as-sit-to-stand-heldout-019-bad",
+      "gate": "no-regression",
+      "split": "heldout",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_019_squat_bad_side.mp4, replayed as sit-to-stand (rising from a squat is a proxy for standing up; cycles are faster than a chair stand). No reviewed truth: the gate only requires the candidate to count at least as many reps as the baseline and not to over-count.",
+      "exercise": "sit-to-stand",
+      "logs": [
+        "data/mendeley_squat/sq_019_bad_side_full.json.gz",
+        "data/mendeley_squat/sq_019_bad_side_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          0,
+          40
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
+    },
+    {
+      "id": "mendeley-side-squat-as-sit-to-stand-heldout-021-bad",
+      "gate": "no-regression",
+      "split": "heldout",
+      "video": "Mendeley kgbb3yn47p v2 (CC BY 4.0) subject_021_squat_bad_side.mp4, replayed as sit-to-stand (rising from a squat is a proxy for standing up; cycles are faster than a chair stand). No reviewed truth: the gate only requires the candidate to count at least as many reps as the baseline and not to over-count.",
+      "exercise": "sit-to-stand",
+      "logs": [
+        "data/mendeley_squat/sq_021_bad_side_full.json.gz",
+        "data/mendeley_squat/sq_021_bad_side_lite.json.gz"
+      ],
+      "slice_ms": null,
+      "truth": {
+        "reps": [
+          0,
+          40
+        ],
+        "full": null,
+        "max_fault_cues": null
+      }
     }
   ]
 }
