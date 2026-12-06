@@ -1,0 +1,19 @@
+{
+ "recording_id": "mendeley:subject_015_abs_bad_side",
+ "video": {
+  "source": "Mendeley Data kgbb3yn47p v2 (CC BY 4.0)",
+  "file": "subject_015_abs_bad_side.mp4",
+  "url": "https://data.mendeley.com/public-files/datasets/kgbb3yn47p/files/11e0c9af-ef3a-4977-98c9-8c9c2fdd50e5/file_downloaded",
+  "listed_size": 1874971,
+  "sha256": "e59c66bdf851a698358692516043ed0cb71136875431a6ba270ca80c7b58b05e",
+  "download_status_at_packaging": "complete"
+ },
+ "movement": "Standing side bend: from upright, the trunk bends sideways and comes back to upright. One rep = one bend and return. side = the person's OWN left or right, toward which the trunk bends.",
+ "dataset_label_note": "The file name carries the dataset's own good/bad label for the whole video. Do not copy it: judge every repetition yourself.",
+ "questions": [
+  "exercise_confirmed: which movement does the video show? (write the movement in your own words if it is not the one described)",
+  "For every repetition, in time order: start_s and end_s (seconds from the start of the video, to 0.1 s), side, completed (yes = the person returned to the start position; no = the rep was abandoned or the video cut off), end_position_reached (yes / no / unsure: did they reach the end position a coach would accept?), form_fault (yes / no / unsure: was there a visible technique fault in this rep?), and fault_notes (what you saw).",
+  "faults_outside_reps: none / some / unsure (visible faults while not repeating, e.g. at rest)."
+ ],
+ "priority": "secondary"
+}

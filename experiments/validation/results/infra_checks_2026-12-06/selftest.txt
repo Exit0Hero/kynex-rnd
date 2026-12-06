@@ -1,0 +1,26 @@
+$ node --test tools/selftest.test.ts
+✔ matching: exact hits, a miss and a spurious rep (4.2658ms)
+✔ matching is one-to-one: two engine reps inside one truth rep = 1 TP + 1 FP (0.2718ms)
+✔ tolerance: a midpoint 400 ms after the truth rep matches; 600 ms does not (0.2145ms)
+✔ sides must agree when both are given (0.3357ms)
+✔ an engine rep on an incomplete truth rep is neither TP nor FP (0.8163ms)
+✔ false cues and fault recall (0.508ms)
+✔ end-position agreement ignores 'unsure' (0.2459ms)
+✔ verdict: too few persons or reps is INSUFFICIENT_EVIDENCE, whatever the numbers (1.0235ms)
+✔ verdict: better F1 is SUPERIOR; equal is NON_INFERIOR; worse is INFERIOR (0.48ms)
+✔ verdict: one person much worse makes the candidate INFERIOR even if pooled F1 improves (0.5952ms)
+✔ verdict: more false cues than the baseline is INFERIOR (0.2203ms)
+✔ baselineBetter lists every metric where the baseline wins (0.2647ms)
+✔ criteria: the frozen file is accepted (0.9076ms)
+✔ criteria: an exception key is rejected at any depth (2.4894ms)
+✔ criteria: unknown or missing keys are rejected (0.8702ms)
+✔ freeze: an edited frozen file is detected (9.0755ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 312.0228
+EXIT 0

@@ -1,0 +1,21 @@
+{
+  "about": "Pinned engines for validation protocol v1. Engines are fetched fresh from GitHub by tools/fetch_engines.sh and verified by commit hash; evaluate.ts refuses a checkout whose HEAD differs or whose tree is dirty. Never edit an entry: add a new one.",
+  "engines": [
+    {
+      "name": "baseline",
+      "role": "reference-baseline",
+      "repo": "https://github.com/Illuminidli/kynex.git",
+      "commit": "351223142dd374979d1797a096601d0ff814f920",
+      "tag_on_fork": "validation/baseline-3512231",
+      "note": "Original Kynex, upstream main as of 2026-12-06. Frozen reference for every comparison."
+    },
+    {
+      "name": "candidate-44f78bf",
+      "role": "candidate",
+      "repo": "https://github.com/Exit0Hero/kynex.git",
+      "commit": "44f78bf6d134104fcab1f4fe5757d4640d04cbf2",
+      "tag_on_fork": "validation/candidate-44f78bf",
+      "note": "Fork branch fix/tracking-regression as audited on 2026-12-06 (experiments/regression/audit_2026-12-06). Preserved unmodified. It combines 12 commits; each change must also be evaluated on its own (tools/isolate.sh)."
+    }
+  ]
+}

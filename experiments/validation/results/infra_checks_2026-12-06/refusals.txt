@@ -1,0 +1,15 @@
+$ node tools/evaluate.ts --split test --engine baseline=D:/dev/kynex-audit/original --engine candidate-44f78bf=D:/dev/kynex-audit/candidate
+REFUSED: the test split is sealed; pass --unseal-test only for the single pre-registered test run of an engine
+EXIT 3
+
+$ node tools/evaluate.ts --split dev --engine baseline=D:/dev/kynex-audit/original --engine candidate-44f78bf=D:/dev/kynex-audit/c08
+REFUSED: candidate-44f78bf: checkout is at c08cb7c, engines.json pins 44f78bf
+EXIT 3
+
+$ node tools/evaluate.ts --split dev --engine baseline=D:/dev/kynex-audit/original --engine variant:c08cb7c=D:/dev/kynex-audit/variants/variant-6f80fdf
+REFUSED: variant:c08cb7c: HEAD is not exactly commit c08cb7c applied to the baseline (patch-id differs)
+EXIT 3
+
+$ (stray untracked file in candidate) node tools/evaluate.ts --split dev ...
+REFUSED: candidate-44f78bf: D:/dev/kynex-audit/candidate has uncommitted or untracked changes
+EXIT 3

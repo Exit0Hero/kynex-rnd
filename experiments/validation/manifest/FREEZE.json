@@ -1,0 +1,21 @@
+{
+ "protocol": "v1",
+ "frozen_at": "2026-12-06T04:05:31+00:00",
+ "note": "Frozen before any development under protocol v1. Validation and test persons had never been processed by any engine or pose model.",
+ "files": {
+  "PROTOCOL.md": "c35f5cab9fb90c9a529b404569c4a755d1a7dc8fc96cf32606f025c7aa97b32e",
+  "criteria/criteria.v1.json": "2f8d718273df4f8829ed5b86becf57d61d0e5cdafba16b3f3d57b49aa10bf99a",
+  "manifest/engines.json": "48365ad384ce5b7887e1c56fccebbd35d58a29e24bf214c2579496840be298d3",
+  "manifest/registry.json": "946f8cbb840f8bbe340ad50dafd3dea7fd280a3c8018ef2233c61c3ca557c16f",
+  "manifest/pipeline.json": "bd84de12da8636107a2b06bf318a9e3a9914f211e799aad34b71b3dff9d9df1b",
+  "manifest/sources/mendeley_kgbb3yn47p_v2_files.json": "3f211b0d04b986b0e2087dee81d836205a2a481b68938314a43fa56d8b2d0d36",
+  "tools/lib.ts": "a45c9eb510de537aaae4f6f29d4df0c8d44783e4563b9f88286b8adc849a24b2",
+  "tools/evaluate.ts": "3c48cec8b64d940e18d31dc472497e6e96df93499ec6b9fd7f866cc78dac3fc3",
+  "review/make_packages.py": "76c7ef92347ef44df76cbebd93fc4f651ec9872c1a02aaecc5f8e167fe1b8d7a",
+  "review/ingest.py": "c63f9f656d79bbd834575e1f4d86a6a42e382f6d7ffcdfb481f58f64e2b1ab5e",
+  "review/packages/validation/index.json": "d0cad028594fe0f605f8ba6593728c9d19250a5c08bcc87bd7088a0988fc72ed",
+  "review/packages/test/index.json": "d9ee3c74b6e94ccb3d44ab653ef716d250f2548e0e6d4edd36f63556104a03a1",
+  "pipeline/extract_frames.py": "2d4e01d5e9b6005e04cc9e6e330ecbde64b932419543a2ffd6ee51adcf12f57c",
+  "pipeline/run.html": "201d7a006f6f7fc48175742a2a66b30e507c3bdb4638a483de4bbe3f8732704c"
+ }
+}

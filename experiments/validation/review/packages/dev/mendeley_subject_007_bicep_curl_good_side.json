@@ -1,0 +1,19 @@
+{
+ "recording_id": "mendeley:subject_007_bicep_curl_good_side",
+ "video": {
+  "source": "Mendeley Data kgbb3yn47p v2 (CC BY 4.0)",
+  "file": "subject_007_bicep_curl_good_side.mp4",
+  "url": "https://data.mendeley.com/public-files/datasets/kgbb3yn47p/files/df9b4b86-2a60-4380-8dd6-d2421dfbd6ae/file_downloaded",
+  "listed_size": 4379584,
+  "sha256": "03a1755b02f417f82c72dee9619015d5e5a80a00be0697d6751d3a9e4f65652f",
+  "download_status_at_packaging": "complete"
+ },
+ "movement": "Arm curl: the elbow bends to raise the hand and then straightens to lower it. One rep = one lift and lower of one arm. side = the person's OWN left or right arm ('both' if both arms lift together).",
+ "dataset_label_note": "The file name carries the dataset's own good/bad label for the whole video. Do not copy it: judge every repetition yourself.",
+ "questions": [
+  "exercise_confirmed: which movement does the video show? (write the movement in your own words if it is not the one described)",
+  "For every repetition, in time order: start_s and end_s (seconds from the start of the video, to 0.1 s), side, completed (yes = the person returned to the start position; no = the rep was abandoned or the video cut off), end_position_reached (yes / no / unsure: did they reach the end position a coach would accept?), form_fault (yes / no / unsure: was there a visible technique fault in this rep?), and fault_notes (what you saw).",
+  "faults_outside_reps: none / some / unsure (visible faults while not repeating, e.g. at rest)."
+ ],
+ "priority": "secondary"
+}

@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "status": "frozen before any development under protocol v1; never edited — a change means a new file (criteria.v2.json) that applies only to evaluations run after its own freeze",
+  "baseline_engine": "baseline",
+  "truth_sources_for_accuracy": [
+    "independent-manual"
+  ],
+  "truth_sources_reported_separately": [
+    "independent-ai-blind",
+    "automatic",
+    "ai-manual-not-independent"
+  ],
+  "recordings_without_truth": "excluded from every accuracy metric; listed by name only",
+  "primary_pose_model": "full",
+  "secondary_pose_models": [
+    "lite"
+  ],
+  "matching": {
+    "tolerance_ms": 500,
+    "rule": "An engine rep (a 'rep' or 'partial' event) matches a truth rep when the midpoint of its [startMs, endMs] lies within [truth.start_ms - tolerance, truth.end_ms + tolerance] and the sides agree when both are given. Matching is one-to-one, in time order, nearest midpoint first. Only truth reps with completed=true are matchable targets; an engine rep that matches an incomplete truth rep counts as neither TP nor FP."
+  },
+  "metrics": {
+    "rep_f1": "2TP / (2TP + FP + FN), pooled over recordings",
+    "count_abs_error": "sum over recordings of |engine reps - truth completed reps|",
+    "false_cues": "engine fault events whose time lies inside a truth rep marked form_fault = 'no', plus fault events outside every truth rep in a recording marked faults_outside_reps = 'none'",
+    "fault_rep_recall": "share of truth reps marked form_fault = 'yes' with at least one engine fault event inside [start_ms, end_ms]",
+    "reported_only": [
+      "end_position agreement (engine full vs reviewer end_position_reached)",
+      "measurable share of frames",
+      "per-view results for non-verdict views"
+    ]
+  },
+  "evidence_minimums": {
+    "validation": {
+      "min_persons": 2,
+      "min_truth_reps": 20
+    },
+    "test": {
+      "min_persons": 3,
+      "min_truth_reps": 30
+    },
+    "fault_rep_recall_min_fault_reps": 10,
+    "false_cue_reduction_min_baseline_cues": 5
+  },
+  "verdict": {
+    "scope": "per exercise, per split, per pose model; only recordings with in_verdict = true (the camera view the exercise definition is written for) and independent-manual truth",
+    "INSUFFICIENT_EVIDENCE": "fewer persons or truth reps than evidence_minimums",
+    "NON_INFERIOR": "all of: rep_f1(cand) >= rep_f1(base) - 0.02; count_abs_error(cand) <= count_abs_error(base); false_cues(cand) <= false_cues(base); fault_rep_recall(cand) >= fault_rep_recall(base) - 0.05 when fault reps >= minimum; and no person whose rep_f1(cand) < rep_f1(base) - 0.10",
+    "SUPERIOR": "NON_INFERIOR and at least one of: rep_f1(cand) >= rep_f1(base) + 0.05; false_cues(cand) <= 0.75 * false_cues(base) with false_cues(base) >= minimum; fault_rep_recall(cand) >= fault_rep_recall(base) + 0.10 with fault reps >= minimum",
+    "INFERIOR": "anything else"
+  },
+  "retention_rule": "A change is retained only if, evaluated ON ITS OWN against the baseline: SUPERIOR on the validation split for at least one exercise, NON_INFERIOR or INSUFFICIENT_EVIDENCE on validation for every other exercise, and then NON_INFERIOR on the test split (one sealed test run per engine commit). Combinations of retained changes are re-evaluated the same way before they are combined.",
+  "reporting": "Every recording and metric where the baseline is better than the candidate is listed. Nothing is waived: there are no per-case exceptions. evaluate.ts rejects any key in this file that it does not know."
+}

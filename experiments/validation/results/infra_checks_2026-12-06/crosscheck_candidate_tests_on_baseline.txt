@@ -1,0 +1,91 @@
+$ node tools/crosscheck_tests.mjs <candidate 44f78bf> <baseline 3512231>
+tests from D:/dev/kynex-audit/candidate
+source from D:/dev/kynex-audit/original
+
+API-ABSENT anatomy.test.ts :: test\\anatomy.test.ts
+PASS       camera-dropouts.test.ts :: calibration completes although a required joint drops for single frames
+PASS       camera-dropouts.test.ts :: a short detection gap at the bottom of a squat does not erase the rep
+PASS       camera-dropouts.test.ts :: a few flickering frames at the bottom do not erase the rep
+BEHAVIOUR  camera-dropouts.test.ts :: a gap long enough to hide a whole rep still drops the rep under way
+PASS       coach.test.ts :: never speaks while the previous line is still playing
+PASS       coach.test.ts :: a count replaces a waiting tip, but a tip can't replace a waiting count
+PASS       coach.test.ts :: a newer count replaces an older waiting count
+PASS       coach.test.ts :: tips: at most one every 8 seconds, and the same tip at most every 20 seconds
+PASS       coach.test.ts :: a tip that waited too long is dropped
+PASS       coach.test.ts :: setup reminders repeat at most every 10 seconds
+PASS       coach.test.ts :: a start reading that had to be taken again asks the person to hold still
+PASS       coach.test.ts :: a rep that isn't complete doesn't count: the coach says why and asks for it again
+PASS       coach.test.ts :: a number is never announced twice (alternating sides)
+PASS       coach.test.ts :: nothing is spoken during a rep; one correction after a rep that had a problem
+PASS       coach.test.ts :: the same 'not complete' reason is said once, not after every rep
+PASS       coach.test.ts :: a rep number that could not be said in time is dropped
+PASS       coach.test.ts :: after clear() the next set is counted from 1 again
+BEHAVIOUR  filters.test.ts :: raw off-screen landmarks cannot be smoothed back into the measurement area
+BEHAVIOUR  filters.test.ts :: low-confidence image coordinates do not contaminate 2D or 3D smoothing after recovery
+BEHAVIOUR  filters.test.ts :: unusable world landmarks invalidate the corresponding image landmark
+PASS       filters.test.ts :: normal valid observations still use One Euro smoothing
+BEHAVIOUR  filters.test.ts :: the smoother keeps up with a real-speed arm movement (low lag) but still damps jitter
+BEHAVIOUR  filters.test.ts :: long detection gaps and nonmonotonic timestamps reset stale filter state
+PASS       framing.test.ts :: placement is positional: a low-visibility ankle inside the box does not block setup
+PASS       framing.test.ts :: an unseen wrist does not block setup; measurement still waits for it
+PASS       framing.test.ts :: non-finite coordinates cannot place a body point in the box
+BEHAVIOUR  front-view.test.ts :: front-view abduction: depth error on one elbow gives no cue and symmetric full reps
+PASS       front-view.test.ts :: front-view abduction: a really bent elbow is still corrected
+BEHAVIOUR  side-knee.test.ts :: calf-raise: depth error on a straight knee is not a bent knee (side view)
+PASS       side-knee.test.ts :: calf-raise: a really bent knee is still flagged (side view)
+BEHAVIOUR  side-knee.test.ts :: hip-extension: depth error on a straight knee is not a bent knee (side view)
+PASS       side-knee.test.ts :: hip-extension: a really bent knee is still flagged (side view)
+PASS       side-knee.test.ts :: front-view hip abduction keeps the 3D knee check (the knee bends toward the camera)
+BEHAVIOUR  side-knee.test.ts :: seated knee extension: depth error on a straight knee does not lower the reading
+PASS       side-knee.test.ts :: seated knee extension: a really bent knee still reads as bent
+API-ABSENT side-lean.test.ts :: test\\side-lean.test.ts
+BEHAVIOUR  side-view.test.ts :: unilateral side is chosen when the exercise starts, not from the first frame
+BEHAVIOUR  side-view.test.ts :: depth error on a straight arm gives no elbow cue and full reps (side view)
+PASS       side-view.test.ts :: a really bent elbow is still corrected (side view)
+BEHAVIOUR  squat-rest.test.ts :: squat: knees that read 150 deg when straight, continuous reps without a pause, are all counted
+BEHAVIOUR  squat-rest.test.ts :: squat: knees that read 150 deg when straight, with a pause at the top, are all counted
+BEHAVIOUR  squat-rest.test.ts :: squat: wobbling at the bottom does not split one rep into several
+PASS       squat-rest.test.ts :: squat: small bobbing near the top is not counted as reps
+BEHAVIOUR  squat-rest.test.ts :: squat: the depth target is unchanged; shallow continuous squats stay partial
+PASS       squat-rest.test.ts :: squat: a person whose knees read straight (175 deg) still uses the normal thresholds
+BEHAVIOUR  temporal-outliers.test.ts :: high-confidence simultaneous image and world spike is quarantined
+BEHAVIOUR  temporal-outliers.test.ts :: persistent consistent displacement can reacquire without stale smoothing
+PASS       temporal-outliers.test.ts :: ordinary exercise motion remains observable
+BEHAVIOUR  temporal-outliers.test.ts :: image-only teleport (world landmark unchanged) is quarantined, then reacquired
+PASS       temporal-outliers.test.ts :: fast but physically plausible image motion is never quarantined
+PASS       temporal-outliers.test.ts :: isolated world-space changes do not trigger dual-space spike guard
+PASS       temporal-outliers.test.ts :: reset removes temporal history
+PASS       temporal-outliers.test.ts :: the temporal guard is off by default: no observation is rejected for moving
+PASS       tracker.test.ts :: catalogue has 25 uniquely-identified exercises with complete content
+PASS       tracker.test.ts :: shoulder abduction counts full reps on the moving arm only
+PASS       tracker.test.ts :: a shallow rep is recorded as partial with a cue
+PASS       tracker.test.ts :: squat depth is measured from both knees and counted bilaterally
+PASS       tracker.test.ts :: noise below the start threshold does not count reps
+PASS       tracker.test.ts :: single-leg balance completes a 30 s hold and reports sway
+PASS       tracker.test.ts :: neck rotation captures a baseline then counts each side
+PASS       tracker.test.ts :: neck rotation: a start reading taken while the head is turned is thrown away
+PASS       tracker.test.ts :: a start reading taken while moving is thrown away
+PASS       tracker.test.ts :: neck rotation: shoulders that stay still are not flagged
+PASS       tracker.test.ts :: tracking pauses when required landmarks are not visible
+PASS       tracker.test.ts :: a side-on exercise done facing the camera pauses with a wrong-view status
+PASS       tracker.test.ts :: a facing exercise done side-on pauses, and resumes when the person turns back
+PASS       tracker.test.ts :: tracking pauses and names the joints when part of the body is off-screen
+PASS       tracker.test.ts :: box: reps done before the person is in the box don't count; counting starts once in place
+PASS       tracker.test.ts :: box: stepping out pauses counting and says so; coming back resumes
+PASS       tracker.test.ts :: without the placement option, behaviour is unchanged (always in place)
+PASS       tracker.test.ts :: balance: a foot touching down before the target gives hold-broken (the timer starts again)
+PASS       tracker.test.ts :: only complete reps count toward the snapshot's full totals
+PASS       tracker.test.ts :: a rep with a form fault is not counted, and says why
+PASS       tracker.test.ts :: a form rule is skipped when the body points it needs are off-screen (close-up shrug)
+PASS       tracker.test.ts :: every form rule lists the body points it needs
+PASS       tracker.test.ts :: persistence gate: a 300 ms wobble at the top doesn't fail the rep
+PASS       tracker.test.ts :: judged at the peak: a fault held at the top of the movement fails the rep
+PASS       tracker.test.ts :: judged at the peak: a short lean on the way down, after the top, doesn't fail the rep
+PASS       tracker.test.ts :: framing: upper-body exercises need head to hips; leg exercises need the whole body
+PASS       tracker.test.ts :: framing: with head-to-hips framing, feet out of the picture still count; full framing waits
+BEHAVIOUR  tracking-gap.test.ts :: a long camera gap cannot complete an in-progress squat
+BEHAVIOUR  tracking-gap.test.ts :: a long camera gap resets an incomplete balance hold
+BEHAVIOUR  tracking-gap.test.ts :: short visibility loss does not add unobserved hold time
+
+PASS 60  BEHAVIOUR-FAIL 22  API-ABSENT 2 (API-ABSENT failures are not behavioural evidence)
+Caveat: BEHAVIOUR means an assertion failed. If the test passes an option the source does not know (e.g. a constructor option it silently ignores), read the test before treating the failure as behavioural evidence.

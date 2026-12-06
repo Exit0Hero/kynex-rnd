@@ -1,0 +1,326 @@
+[
+ {
+  "recording_id": "mendeley:subject_023_abs_bad_diagonal",
+  "package": "mendeley_subject_023_abs_bad_diagonal.json",
+  "package_sha256": "b7685c4f422b079ae7d62ea142c5a15dbbd024f608c962cf0163fda103e88d1b",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_023_abs_bad_front",
+  "package": "mendeley_subject_023_abs_bad_front.json",
+  "package_sha256": "cb44b1249dfae1633abce50ed312c709c14003ace301ade67164659caa5ed67d",
+  "priority": "primary"
+ },
+ {
+  "recording_id": "mendeley:subject_023_abs_bad_side",
+  "package": "mendeley_subject_023_abs_bad_side.json",
+  "package_sha256": "b83c55b7e6dc97136efe6885b4bbc5930d21116b7acb00082a819158efe88e3f",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_023_abs_good_diagonal",
+  "package": "mendeley_subject_023_abs_good_diagonal.json",
+  "package_sha256": "72bdf8f60df5dfa501b0258bafccbfc6e345cfa638c6118352b33dc2340f345c",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_023_abs_good_front",
+  "package": "mendeley_subject_023_abs_good_front.json",
+  "package_sha256": "0e9519b2bdce9d68e69b2cf4bb77056b1ba47942af163cab212d90c447370ced",
+  "priority": "primary"
+ },
+ {
+  "recording_id": "mendeley:subject_023_abs_good_side",
+  "package": "mendeley_subject_023_abs_good_side.json",
+  "package_sha256": "6d98025154115d8aa0dc22d18eea284a13ce17f5b585e4e1326b5a9c18e02084",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_023_bicep_curl_bad_diagonal",
+  "package": "mendeley_subject_023_bicep_curl_bad_diagonal.json",
+  "package_sha256": "97948ffb73afec9c420932c02b080716e5a5db30d28cdaecdec086c1f1c1d30e",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_023_bicep_curl_bad_front",
+  "package": "mendeley_subject_023_bicep_curl_bad_front.json",
+  "package_sha256": "de68d33b4281e27fc8b04cf1f734c72be01f6d7d1b93d2bd8a6ca4f3568e1f63",
+  "priority": "primary"
+ },
+ {
+  "recording_id": "mendeley:subject_023_bicep_curl_bad_side",
+  "package": "mendeley_subject_023_bicep_curl_bad_side.json",
+  "package_sha256": "ba2222e9c6d155d7a1888f1713ca7758d55e13a38ae63daf465300910924d572",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_023_bicep_curl_good_diagonal",
+  "package": "mendeley_subject_023_bicep_curl_good_diagonal.json",
+  "package_sha256": "a6f9efb844563a105c3b8eee298cb2c8198c24f9006b98c1d536779a4b3b6c9e",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_023_bicep_curl_good_front",
+  "package": "mendeley_subject_023_bicep_curl_good_front.json",
+  "package_sha256": "04eb24d53c0a518b0232f4ca79455a4ab29696d8f866e1d93d3ca08754fa41f6",
+  "priority": "primary"
+ },
+ {
+  "recording_id": "mendeley:subject_023_bicep_curl_good_side",
+  "package": "mendeley_subject_023_bicep_curl_good_side.json",
+  "package_sha256": "ca273d7f6167fa5b5e77437793c8a0b937b41079f456850f391454c82c6ec36f",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_023_squat_bad_diagonal",
+  "package": "mendeley_subject_023_squat_bad_diagonal.json",
+  "package_sha256": "b22d6c226434e0b2b5dafd333f2e67493ea326cd3d50ebd3bebf44509d5c65dc",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_023_squat_bad_front",
+  "package": "mendeley_subject_023_squat_bad_front.json",
+  "package_sha256": "7893da757bfdf9c6e389bcae0acf912df22cf356250c262948aa75ceda286419",
+  "priority": "primary"
+ },
+ {
+  "recording_id": "mendeley:subject_023_squat_bad_side",
+  "package": "mendeley_subject_023_squat_bad_side.json",
+  "package_sha256": "2703b1c9cf229fd345eac83eb2ce1b70c1c2dfa9588340be1218722c01c95f6e",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_023_squat_good_diagonal",
+  "package": "mendeley_subject_023_squat_good_diagonal.json",
+  "package_sha256": "c7be1c34e1cb2bfd624eec863d2a6cf3dcde97df76c17f2231259b1cdb33ebd2",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_023_squat_good_front",
+  "package": "mendeley_subject_023_squat_good_front.json",
+  "package_sha256": "f821a9b3a4602de0a5e73e0edf7381eecd8b1c9f5c34eeaa9789375c18c36fc2",
+  "priority": "primary"
+ },
+ {
+  "recording_id": "mendeley:subject_023_squat_good_side",
+  "package": "mendeley_subject_023_squat_good_side.json",
+  "package_sha256": "1918d529492be5c15d1a200b295123cf754ff09ec8d956e92ddb73afcfdb8d2d",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_024_abs_bad_diagonal",
+  "package": "mendeley_subject_024_abs_bad_diagonal.json",
+  "package_sha256": "bc5ec0935e15383a64bffda0fefce76f3fe7e1702dc799d23a80c61db7d24eb2",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_024_abs_bad_front",
+  "package": "mendeley_subject_024_abs_bad_front.json",
+  "package_sha256": "d48478c55d3fc0c797fb29d317da7ed1bd526d373d4b204519f1521bc5459bab",
+  "priority": "primary"
+ },
+ {
+  "recording_id": "mendeley:subject_024_abs_bad_side",
+  "package": "mendeley_subject_024_abs_bad_side.json",
+  "package_sha256": "f66d28e72fbf59e81daff15d345fca444bbb76de86fd95e6820f55b885016f8a",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_024_abs_good_diagonal",
+  "package": "mendeley_subject_024_abs_good_diagonal.json",
+  "package_sha256": "9ddac92f1b4f2f216506e84d3d5fd1b36834832b10c3239595a28238032207c2",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_024_abs_good_front",
+  "package": "mendeley_subject_024_abs_good_front.json",
+  "package_sha256": "108c033e2ec7efabe71880eab2c0e9b8d84bd02db7942b1df465e15183b9a15a",
+  "priority": "primary"
+ },
+ {
+  "recording_id": "mendeley:subject_024_abs_good_side",
+  "package": "mendeley_subject_024_abs_good_side.json",
+  "package_sha256": "2f4bafac995caf86c05a58bb8589ccea8d0f65ecaf68326dd6a6e5f9f4b4bfe5",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_024_bicep_curl_bad_diagonal",
+  "package": "mendeley_subject_024_bicep_curl_bad_diagonal.json",
+  "package_sha256": "705a6c4f6b0705af39e507a0510a5fd5dda6ba941a8d3bbdde7d3d789ffd95a1",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_024_bicep_curl_bad_front",
+  "package": "mendeley_subject_024_bicep_curl_bad_front.json",
+  "package_sha256": "9fae236036384238b409d8c1a4c86db950bbab25f429f0dbe618f898e2079f77",
+  "priority": "primary"
+ },
+ {
+  "recording_id": "mendeley:subject_024_bicep_curl_bad_side",
+  "package": "mendeley_subject_024_bicep_curl_bad_side.json",
+  "package_sha256": "2812d70109608947f68cf674a6514a3e53ac642792741d38c40aa8739d51ea49",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_024_bicep_curl_good_diagonal",
+  "package": "mendeley_subject_024_bicep_curl_good_diagonal.json",
+  "package_sha256": "acc33902de164ed96130e78cbab294c4a76e1f8f326677670e81aebed6f54fad",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_024_bicep_curl_good_front",
+  "package": "mendeley_subject_024_bicep_curl_good_front.json",
+  "package_sha256": "8c2b4d76ecb173dc5ceb75787fd4899b4b3c7c966f58611e980052a14ddd4563",
+  "priority": "primary"
+ },
+ {
+  "recording_id": "mendeley:subject_024_bicep_curl_good_side",
+  "package": "mendeley_subject_024_bicep_curl_good_side.json",
+  "package_sha256": "cd155ed66dea26ec80cac7ecd6c0f88bf092e851178c4ac6549ea1f2d1b3e932",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_024_squat_bad_diagonal",
+  "package": "mendeley_subject_024_squat_bad_diagonal.json",
+  "package_sha256": "9beaf296dcfccbdd34c56e3b48e3cd35cdc2daa5f0abc34863951d3de5802e50",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_024_squat_bad_front",
+  "package": "mendeley_subject_024_squat_bad_front.json",
+  "package_sha256": "5c84ebf81f9f8dd9c58f13c9905e2c883822079c1be82fd965cab31e25ac7402",
+  "priority": "primary"
+ },
+ {
+  "recording_id": "mendeley:subject_024_squat_bad_side",
+  "package": "mendeley_subject_024_squat_bad_side.json",
+  "package_sha256": "44f9a759702d5ff2cba75666cecf8cd31275541ab61be36e0a2978a12badf2b1",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_024_squat_good_diagonal",
+  "package": "mendeley_subject_024_squat_good_diagonal.json",
+  "package_sha256": "d6470d3a4b93055d38ef2cd618776abd28cd8db661679a533f8231ce0ec12d38",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_024_squat_good_front",
+  "package": "mendeley_subject_024_squat_good_front.json",
+  "package_sha256": "8769f7ea633a957aaefc7f2f56fe4b8ef91142216bb0de07fbec134dc35dbeb2",
+  "priority": "primary"
+ },
+ {
+  "recording_id": "mendeley:subject_024_squat_good_side",
+  "package": "mendeley_subject_024_squat_good_side.json",
+  "package_sha256": "acdac316333a2fae507554f6d22b14479d67a1867090d7b7f6efacc438d4c7b5",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_026_abs_bad_diagonal",
+  "package": "mendeley_subject_026_abs_bad_diagonal.json",
+  "package_sha256": "530d646b600d7925d3d5b1c9fd31a14d65d5e405f45d0642494ae90a432e60f7",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_026_abs_bad_front",
+  "package": "mendeley_subject_026_abs_bad_front.json",
+  "package_sha256": "67203f7ade49e8287b0f4390f757efe7ae84bf43db6b94c90f40bc82fae002cd",
+  "priority": "primary"
+ },
+ {
+  "recording_id": "mendeley:subject_026_abs_bad_side",
+  "package": "mendeley_subject_026_abs_bad_side.json",
+  "package_sha256": "05e69f1004a392c134c9b7eeaf86cf491190a5cf4474725e2b0c3ae73149598b",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_026_abs_good_diagonal",
+  "package": "mendeley_subject_026_abs_good_diagonal.json",
+  "package_sha256": "8502f0f808031dc4b17be073d54b8e9ae0deb2f8babd928d59a53f83faca5ca1",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_026_abs_good_front",
+  "package": "mendeley_subject_026_abs_good_front.json",
+  "package_sha256": "ea77e277628dd955ef704ca35c06a8407dc47118752025549ebb400ffc63c1ef",
+  "priority": "primary"
+ },
+ {
+  "recording_id": "mendeley:subject_026_abs_good_side",
+  "package": "mendeley_subject_026_abs_good_side.json",
+  "package_sha256": "363a2ec53b31ae9db36de6b1c0e102cf11d067902508a1ca0482ee602a1f3dc4",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_026_bicep_curl_bad_diagonal",
+  "package": "mendeley_subject_026_bicep_curl_bad_diagonal.json",
+  "package_sha256": "3a8d95563366404f3af9bf2d4bcc6b622f54b94179c29b77bf7dfd6fd0ac91ed",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_026_bicep_curl_bad_front",
+  "package": "mendeley_subject_026_bicep_curl_bad_front.json",
+  "package_sha256": "b5ba9449b670502b9de96505ae682328ade9edf38f5360aff20e2c9c4d3abf13",
+  "priority": "primary"
+ },
+ {
+  "recording_id": "mendeley:subject_026_bicep_curl_bad_side",
+  "package": "mendeley_subject_026_bicep_curl_bad_side.json",
+  "package_sha256": "f92f3399a535a36860b88a921ae20365ce5e8e4d344d30f6832ccae8c5f8aba8",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_026_bicep_curl_good_diagonal",
+  "package": "mendeley_subject_026_bicep_curl_good_diagonal.json",
+  "package_sha256": "914241af04c9ea478908c0145e5268112d4516f9b8909ec5eccae12014c80e63",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_026_bicep_curl_good_front",
+  "package": "mendeley_subject_026_bicep_curl_good_front.json",
+  "package_sha256": "69c30e2da9ebf29bfbb3a14e6de164ee20fe82c417d4e7dff1d82b38c9f7d420",
+  "priority": "primary"
+ },
+ {
+  "recording_id": "mendeley:subject_026_bicep_curl_good_side",
+  "package": "mendeley_subject_026_bicep_curl_good_side.json",
+  "package_sha256": "72430e525e9ab508be09a446bc38ae589757bbf900d76c5e183ad241dfe67ca9",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_026_squat_bad_diagonal",
+  "package": "mendeley_subject_026_squat_bad_diagonal.json",
+  "package_sha256": "9c6bcd1fb13b2f847f84f6f2e5077c6a322761c3729174cff0d3ba2880e5f9cc",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_026_squat_bad_front",
+  "package": "mendeley_subject_026_squat_bad_front.json",
+  "package_sha256": "c143a5ec3ad11d40a0ab7b8913bfc4cb64e98d1442879878020265fbc5b9c675",
+  "priority": "primary"
+ },
+ {
+  "recording_id": "mendeley:subject_026_squat_bad_side",
+  "package": "mendeley_subject_026_squat_bad_side.json",
+  "package_sha256": "2ff97d5ae851a42886057b0629877541eb7e7b3c08d7416d8b80d4d7cbd7e1ff",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_026_squat_good_diagonal",
+  "package": "mendeley_subject_026_squat_good_diagonal.json",
+  "package_sha256": "af50503162fc1abdb519f5e03ca5d6b47fa7236c299fd0ded4504f7c8dffd544",
+  "priority": "secondary"
+ },
+ {
+  "recording_id": "mendeley:subject_026_squat_good_front",
+  "package": "mendeley_subject_026_squat_good_front.json",
+  "package_sha256": "9c3c5fec4d092489af4d26f6fb3d899354dfc7633bf4ef36fe7db03b6f074585",
+  "priority": "primary"
+ },
+ {
+  "recording_id": "mendeley:subject_026_squat_good_side",
+  "package": "mendeley_subject_026_squat_good_side.json",
+  "package_sha256": "693f626b64938572bb91609c9c240d50b522811fc8a4ddb1ef2a64821da8841a",
+  "priority": "secondary"
+ }
+]

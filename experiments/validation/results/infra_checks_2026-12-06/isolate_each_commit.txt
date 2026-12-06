@@ -1,0 +1,13 @@
+$ bash tools/isolate.sh <baseline 3512231> <variants> <11 fork commits>
+commit    result     note
+72b3d3a   APPLIED    fix(motion): keep unreliable observations out of landmark filters
+1ebd162   APPLIED    test(motion): cover off-screen landmarks and filter recovery
+58a7674   CONFLICT   needs an earlier commit; conflicting: lib/motion/src/filters.ts lib/motion/test/temporal-outliers.test.ts 
+06c9fbd   CONFLICT   needs an earlier commit; conflicting: lib/motion/src/filters.ts lib/motion/src/index.ts 
+9cef973   CONFLICT   needs an earlier commit; conflicting: artifacts/web/src/lib/pose.ts lib/motion/src/filters.ts lib/motion/src/index.ts lib/motion/src/tracker.ts lib/motion/test/anatomy.test.ts lib/motion/test/framing.test.ts lib/motion/test/temporal-outliers.test.ts 
+b9f5de0   CONFLICT   needs an earlier commit; conflicting: lib/motion/src/filters.ts lib/motion/test/filters.test.ts 
+165acd7   APPLIED    fix(camera): front-view shoulder abduction measured in the image (coronal) plane
+21d44db   APPLIED    fix(camera): side-view standing knee checks in the image plane (calf raise, hip extension)
+6f80fdf   APPLIED    fix(form): don't read oblique-camera forward flexion as a sideways lean
+c08cb7c   APPLIED    fix(reps): squat counts reps when a straight knee reads short of 168 deg
+44f78bf   CONFLICT   needs an earlier commit; conflicting: lib/motion/test/side-knee.test.ts 
