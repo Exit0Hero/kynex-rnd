@@ -11,6 +11,7 @@ import json, sys
 for e in json.load(open(sys.argv[1]))["engines"]: print(e["name"], e["repo"], e["commit"], sep="\t")
 EOF
 while IFS=$'\t' read -r name repo commit; do
+  commit="${commit%$'\r'}"  # Windows Python writes CRLF
   d="$dest/$name"
   if [ -e "$d" ]; then echo "REFUSED: $d exists (use an empty target dir)"; exit 3; fi
   git clone -q "$repo" "$d"
