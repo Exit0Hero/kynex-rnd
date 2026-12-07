@@ -1,0 +1,25 @@
+{
+ "recording_id": "mendeley:subject_019_squat_bad_diagonal",
+ "video": {
+  "source": "Mendeley Data kgbb3yn47p v2 (CC BY 4.0)",
+  "file": "subject_019_squat_bad_diagonal.mp4",
+  "url": "https://data.mendeley.com/public-files/datasets/kgbb3yn47p/files/ee5105ad-416e-4f5b-8c1d-eea3853ca4f1/file_downloaded",
+  "listed_size": 791224,
+  "sha256": "a79cf9b080291dd6684b061a5bb795a6f0bf9b66e5869393698165ac0dc594a0",
+  "download_status_at_packaging": "complete"
+ },
+ "purpose": "Focused question for an independent human reviewer (not the developing AI). Development data (subject 019 is in the development split). Answer from the video only.",
+ "window_s": [
+  5.0,
+  8.2
+ ],
+ "movement": "Squat: from standing, the person bends hips and knees to lower the body, then stands back up.",
+ "questions": [
+  "Between 5.0 and 8.2 s, do the person's feet move to a new place on the floor (a step or a shuffle)? yes / no / unsure. If yes: when (start_s, end_s), which direction relative to the camera (toward, away, to the person's left, to the person's right), and roughly how far (in foot lengths).",
+  "Between 5.0 and 8.2 s, does the person perform a squat? yes / no / unsure. If yes: start_s, end_s, and whether they returned to standing before 8.2 s.",
+  "Does the camera itself move during 5.0-8.2 s? yes / no / unsure.",
+  "Anything else in this window that would make the movement hard to judge (cut, occlusion, video ends)."
+ ],
+ "priority": "primary",
+ "prepared": "2026-12-07"
+}

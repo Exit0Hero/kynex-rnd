@@ -1,0 +1,20 @@
+{
+ "recording_id": "mendeley:subject_010_squat_good_diagonal",
+ "video": {
+  "source": "Mendeley Data kgbb3yn47p v2 (CC BY 4.0)",
+  "file": "subject_010_squat_good_diagonal.mp4",
+  "url": "https://data.mendeley.com/public-files/datasets/kgbb3yn47p/files/992d3814-7033-4b79-94d9-6464b62cbf3c/file_downloaded",
+  "listed_size": 1934867,
+  "sha256": "7905c84f7a9cbbea27d1fa4b282c3b1dc0f23eb9d2c5533e02c63fe12d07f5d2",
+  "download_status_at_packaging": "complete"
+ },
+ "purpose": "Focused question for an independent human reviewer (not the developing AI). Development data. Answer from the video only.",
+ "movement": "Squat, filmed with the camera at an angle (between front-on and side-on).",
+ "questions": [
+  "For every squat, in time order: start_s, end_s, and does the person's trunk tilt sideways (toward their left or right shoulder) during the squat? no / slightly / clearly / unsure. Judge the person's own body, not how it looks on screen if the camera angle makes it hard: then answer unsure.",
+  "Is the camera angle constant through the video? yes / no.",
+  "Roughly how far is the person turned away from facing the camera (degrees, or: 0 = facing, 90 = side-on)?"
+ ],
+ "priority": "primary",
+ "prepared": "2026-12-07"
+}
