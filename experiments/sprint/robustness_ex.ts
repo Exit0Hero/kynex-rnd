@@ -14,6 +14,14 @@ const N = 4, START = 1500, HOLD = 2000, CYC = 3000 + HOLD;
 const lift = (t: number) => { if (t < START) return 0; const k = Math.floor((t - START) / CYC); if (k >= N) return 0; const u = (t - START) % CYC; return u < 1000 ? ramp(u / 1000) : u < 1000 + HOLD ? 1 : ramp((2000 + HOLD - u) / 1000); };
 const peakOf = (k: number) => START + k * CYC + 1000 + HOLD / 2;
 const END = START + N * CYC + 1000;
+/** Side-on sit-to-stand: u = 0 seated (thigh level, shin vertical), 1 standing; ankles fixed, hips rise over the feet. */
+function sitStand(t: number, u: number) {
+  const ankle: [number, number] = [0.45, 0];
+  const hip: [number, number] = [0.42 * u, -0.45 - 0.43 * u];
+  const knee = SS.kneeFor(hip, ankle, true);
+  const both = <T,>(x: T) => ({ left: x, right: x });
+  return SS.sideFrame(t, { shoulder: [hip[0] + 0.18 * Math.sin(Math.PI * u), hip[1] - 0.5], hip: both(hip), knee: both(knee), ankle: both(ankle) });
+}
 type Ex = { id: string; opts: any; make: (t: number) => any };
 const EX: Ex[] = [
   { id: "squat", opts: {}, make: (t) => S.makeFrame(t, { kneeFlex: 95 * lift(t) }) },
@@ -21,6 +29,10 @@ const EX: Ex[] = [
   { id: "seated-knee-extension", opts: { side: "left" }, make: (t) => SS.seated(t, 90 + 80 * lift(t), 90) },
   { id: "glute-bridge", opts: {}, make: (t) => SS.bridge(t, 0.18 * lift(t), 0.14 * lift(t)) },
   { id: "forward-lunge", opts: {}, make: (t) => SS.lunge(t, "right", 0.6 * lift(t)) },
+  { id: "shoulder-flexion", opts: { side: "left" }, make: (t) => S.makeFrame(t, { turn: 80, abdL: 10 + 150 * lift(t) }) },
+  { id: "sit-to-stand", opts: {}, make: (t) => sitStand(t, lift(t)) },
+  // Alternating: rep k bends to the person's left (even k) or right (odd k).
+  { id: "side-bend", opts: {}, make: (t) => S.makeFrame(t, { trunkSide: (Math.floor(Math.max(0, t - START) / CYC) % 2 ? -1 : 1) * 40 * lift(t) }) },
 ];
 const clone = (f: any) => ({ ...f, image: f.image.map((p: any) => ({ ...p })), world: f.world.map((p: any) => ({ ...p })) });
 const frames = (ex: Ex, fps: number, jitterTs = 0) => { const o: any[] = []; for (let t = 0; t <= END; t += 1000 / fps) { const tt = jitterTs ? t + (rnd() - 0.5) * jitterTs * (1000 / fps) : t; o.push({ ...ex.make(t), t: Math.round(tt * 10) / 10 }); } return o.sort((a, b) => a.t - b.t); };
