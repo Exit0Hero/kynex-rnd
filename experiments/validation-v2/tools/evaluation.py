@@ -267,4 +267,3 @@ def _previous_hash_at_tail(path: Path) -> str:
         return ZERO_HASH
     final = path.read_bytes().splitlines()[-1]
     return json.loads(final.decode("utf-8"))["event_hash"]
-
