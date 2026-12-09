@@ -1,0 +1,43 @@
+baseline: 097fa9ad6beba6e893e77deabf55f66b3525e0bc
+candidate worktree: D:\dev\kynex-anatomy-qa
+candidate HEAD: fdc69c2675a32190634f36bc8ed88bb9a96bb479
+baseline is an ancestor of candidate HEAD
+candidate working-tree changes (git status --porcelain):
+candidate diff vs baseline (stat):
+   CAMERA_ROADMAP.md                                  |  13 +++
+   artifacts/api-server/src/web.ts                    |   2 +-
+   artifacts/web/src/components/ExerciseRun.tsx       |  13 ++-
+   artifacts/web/src/lib/anatomy-overlay.ts           |  21 ++++
+   artifacts/web/src/lib/camera-diag.ts               |   4 +-
+   artifacts/web/src/lib/camera-health.test.ts        |  34 ++++++
+   artifacts/web/src/lib/camera-health.ts             |  32 ++++++
+   artifacts/web/src/lib/pose.ts                      |  88 +++++++++++----
+   artifacts/web/src/lib/regional-body-live.ts        |  50 +++++++++
+   artifacts/web/src/lib/regional-body.worker.ts      |  19 ++++
+   artifacts/web/src/lib/regional-core.test.ts        |  18 ++++
+   artifacts/web/src/lib/regional-core.ts             |  94 ++++++++++++++++
+   artifacts/web/src/lib/regional-face.worker.ts      |  19 ++++
+   artifacts/web/src/lib/regional-fusion.test.ts      |  23 ++++
+   artifacts/web/src/lib/regional-fusion.ts           |  83 +++++++++++++++
+   artifacts/web/src/lib/regional-live.ts             |  82 ++++++++++++++
+   artifacts/web/src/lib/regional-movement.test.ts    |  28 +++++
+   artifacts/web/src/lib/regional-movement.ts         |  81 ++++++++++++++
+   artifacts/web/src/lib/regional-refinement.test.ts  |  19 ++++
+   artifacts/web/src/lib/regional-refinement.ts       |  62 +++++++++++
+   lib/motion-experimental/src/anatomy-diagnostics.ts |  27 +++++
+   lib/motion-experimental/src/anatomy.ts             | 118 +++++++++++++++++++++
+   lib/motion-experimental/src/exercises/lower.ts     |   2 +-
+   lib/motion-experimental/src/filters.ts             |   2 +-
+   lib/motion-experimental/src/index.ts               |   3 +
+   lib/motion-experimental/src/pose-adapters.ts       |  18 ++++
+   lib/motion-experimental/src/regional.ts            |  78 ++++++++++++++
+   lib/motion-experimental/src/tracker.ts             |  28 +++--
+   lib/motion-experimental/src/types.ts               |   9 ++
+   lib/motion-experimental/src/validation-score.ts    |  90 ++++++++++++++++
+   .../test/anatomy-diagnostics.test.ts               |  30 ++++++
+   lib/motion-experimental/test/anatomy.test.ts       |  66 ++++++++++++
+   .../test/display-presence.test.ts                  |  27 +++++
+   lib/motion-experimental/test/pose-adapters.test.ts |  33 ++++++
+   lib/motion-experimental/test/regional.test.ts      |  20 ++++
+   .../test/validation-score.test.ts                  |  37 +++++++
+   36 files changed, 1338 insertions(+), 35 deletions(-)

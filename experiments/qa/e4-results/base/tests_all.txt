@@ -1,0 +1,283 @@
+✔ never speaks while the previous line is still playing (4.0055ms)
+✔ a count replaces a waiting tip, but a tip can't replace a waiting count (0.7515ms)
+✔ a newer count replaces an older waiting count (0.4971ms)
+✔ tips: at most one every 8 seconds, and the same tip at most every 20 seconds (0.5347ms)
+✔ a tip that waited too long is dropped (0.2464ms)
+✔ setup reminders repeat at most every 10 seconds (0.7143ms)
+✔ a start reading that had to be taken again asks the person to hold still (0.2438ms)
+✔ a rep that isn't complete doesn't count: the coach says why and asks for it again (0.2522ms)
+✔ a number is never announced twice (alternating sides) (0.3384ms)
+✔ nothing is spoken during a rep; one correction after a rep that had a problem (0.5086ms)
+✔ the same 'not complete' reason is said once, not after every rep (0.7521ms)
+✔ a rep number that could not be said in time is dropped (0.2438ms)
+✔ after clear() the next set is counted from 1 again (1.1173ms)
+✔ D-FB-1: losing placement clears a waiting technique line and says the specific framing line instead (0.9535ms)
+✔ D-FB-1: while out of place, form corrections and "Not complete" are held; plain counts and milestones are not (0.4133ms)
+✔ D-FB-1: a changed framing line is not held back by the 10 s setup gap; the same line is (0.785ms)
+✔ D-FB-1: technique stays held until every cause is cleared (placement back, tracking still lost) (0.2563ms)
+✔ D-DIAG-1: every line is traced as generated, queued, suppressed (with reason) or taken (58.1563ms)
+✔ D-DIAG-1: a line offered on every frame is traced once, not once per frame (1.0074ms)
+✔ display skeleton follows a movement faster than the evaluation smoother (8.6251ms)
+✔ display smoothing leaves the input frame and world landmarks untouched (4.8402ms)
+✔ EX1: knee extension, glute bridge and lunge reps all carry the analysis (DF2, PH1, TR1, CF1) (30 fps) (622.6095ms)
+✔ EX2 (LR3): glute bridge reps record each side's hip-angle extreme (30 fps) (128.3789ms)
+✔ EX1: knee extension, glute bridge and lunge reps all carry the analysis (DF2, PH1, TR1, CF1) (15 fps) (235.8072ms)
+✔ EX2 (LR3): glute bridge reps record each side's hip-angle extreme (15 fps) (102.6023ms)
+✔ EX2 (LR1): seated knee extension, the other leg moving alone: reported as wrong side, not counted (190.6752ms)
+✔ EX2 (LR2): lunges led by the right, right, then left leg: the second is flagged as the same side again; counting unchanged (206.1193ms)
+✔ R-LL: a form fault held 600 ms is judged the same at 10 fps (intermittent delivery) as at 30 fps (247.904ms)
+✔ R-LL: "I can't see your ..." comes after the same time at 15 fps as at 30 fps (131.7412ms)
+✔ L1: squat reps are the same at 30, 20 and 15 fps; rep times within one frame of 15 fps (691.8766ms)
+✔ L2: frame spacing jittered by +-30% at 15 fps gives the same squat outcome (140.0598ms)
+✔ L3: single 300 ms gaps in delivery neither create nor lose squat reps (123.4449ms)
+✔ L3: a balance hold loses at most the gap time beyond 200 ms per gap (107.3636ms)
+✔ L4: landmarks lost for under 350 ms cause no pause, no "I can't see" line and no lost rep, at 15 and 30 fps (390.2446ms)
+✔ G1: squat counts with the head cut off at the top (P2-F1 geometry); the old box never placed (226.3276ms)
+✔ G1: counting landmarks per exercise; the head is never one; form-only landmarks are kept apart (1.5926ms)
+✔ G5: each framing state is classified, with the edge it is out at (12.6127ms)
+✔ G5/G9: resuming is never stricter than staying (no lock-out just over the edge) (521.346ms)
+✔ G2: side-on legs scored absent pause counting within 1 s; restored, it resumes within 1.5 s (284.6557ms)
+✔ G6: a dropout shorter than 0.6 s does not pause; a longer absence does and recovers (230.0647ms)
+✔ G8: pause and resume times match within 0.2 s at 15 and 30 fps (274.8205ms)
+✔ G7: guidance names the part and the way to move, in English and Hindi (8.164ms)
+✔ G7: while waiting, guidance is repeated only when what is out changes, after it lasts a second (18.43ms)
+✔ G2: presence reaches framing through the PoseSmoother (side-on crop is seen on smoothed frames) (330.3492ms)
+✔ D-FB-2: set-up wording names the counting landmarks, not the whole body, for upright exercises (3.1024ms)
+✔ DF2/PH1/TR1: every rep carries movement, depth, form, counted, phases and a 21-point trajectory (30 fps) (301.7675ms)
+✔ PH2/HD1: phase times within one frame of the analytic values (30 fps) (281.5861ms)
+✔ PH3: live phase goes rest, out, peak, return for every rep (30 fps) (196.7039ms)
+✔ TR2: excursion from the person's own rest is within 5 deg of the generated 90 deg (30 fps) (146.5619ms)
+✔ CF1: reps seen through unreliable ankle landmarks are flagged low confidence, and still counted (30 fps) (449.0013ms)
+✔ LR3: squat reps record each knee's extreme (30 fps) (94.541ms)
+✔ SR3: camera rolled +-10 deg and the person at 0.6x and 1.4x size: no rep lost (30 fps) (476.7078ms)
+✔ SR4: ankle landmarks jumping 0.3 body heights for 200 ms, or absent for 300 ms, at the bottom: no rep lost (30 fps) (248.279ms)
+✔ DF2/PH1/TR1: every rep carries movement, depth, form, counted, phases and a 21-point trajectory (15 fps) (19.6764ms)
+✔ PH2/HD1: phase times within one frame of the analytic values (15 fps) (15.4767ms)
+✔ PH3: live phase goes rest, out, peak, return for every rep (15 fps) (15.8298ms)
+✔ TR2: excursion from the person's own rest is within 5 deg of the generated 90 deg (15 fps) (18.5868ms)
+✔ CF1: reps seen through unreliable ankle landmarks are flagged low confidence, and still counted (15 fps) (58.4073ms)
+✔ LR3: squat reps record each knee's extreme (15 fps) (21.9268ms)
+✔ SR3: camera rolled +-10 deg and the person at 0.6x and 1.4x size: no rep lost (15 fps) (147.9711ms)
+✔ SR4: ankle landmarks jumping 0.3 body heights for 200 ms, or absent for 300 ms, at the bottom: no rep lost (15 fps) (78.1382ms)
+✔ CF2: a trunk lean seen only through landmarks scored absent gives no fault cue; the same lean seen gives cues (72.4942ms)
+✔ LR1: one-arm set, the other arm raised alone: reported as wrong side, not counted; both arms, the other higher: flagged (88.1831ms)
+✔ LR2: alternating arms R, R, L: the second rep is flagged as the same side again; counting unchanged (31.3442ms)
+✔ DFM4: a real side lean seen from the front is a fault; a forward lean seen from 35 deg is not judged (30 fps) (67.1959ms)
+✔ DFM4: a real side lean seen from the front is a fault; a forward lean seen from 35 deg is not judged (15 fps) (31.5971ms)
+✔ LT3: both arms raised equally in a one-arm set: ambiguous, no side named, no mismatch (30 fps) (240.4873ms)
+✔ BM1-BM4: duration, phase speeds, eccentric/concentric and hold on squats (30 fps) (380.1751ms)
+✔ BM5: symmetry: equal knees within uncertainty; one knee bending half as far: above; glute bridge (side view): not assessed (30 fps) (384.98ms)
+✔ BM6: consistency: identical reps CV < 2%; depths alternating 60/90 deg: CV within 1 point of the analytic value (30 fps) (345.2927ms)
+✔ PV1-PV3: a 700 ms tracking gap inside a rep: range, speed and timing not assessed and carry no value; still counted; turn reported (30 fps) (151.6836ms)
+✔ LT3: both arms raised equally in a one-arm set: ambiguous, no side named, no mismatch (15 fps) (43.1276ms)
+✔ BM1-BM4: duration, phase speeds, eccentric/concentric and hold on squats (15 fps) (32.6452ms)
+✔ BM5: symmetry: equal knees within uncertainty; one knee bending half as far: above; glute bridge (side view): not assessed (15 fps) (88.121ms)
+✔ BM6: consistency: identical reps CV < 2%; depths alternating 60/90 deg: CV within 1 point of the analytic value (15 fps) (61.5014ms)
+✔ PV1-PV3: a 700 ms tracking gap inside a rep: range, speed and timing not assessed and carry no value; still counted; turn reported (15 fps) (47.6036ms)
+✔ CP1: every existing form rule of the exercise reports fault / ok / not assessed, consistent with the rep's faults (74.5244ms)
+✔ CAT1: neck-rotation: reps recorded and every rep carries the analysis (metric-level simulation) (53.5877ms)
+✔ CAT1: neck-side-bend: reps recorded and every rep carries the analysis (metric-level simulation) (36.9362ms)
+✔ CAT1: chin-tuck: reps recorded and every rep carries the analysis (metric-level simulation) (64.2924ms)
+✔ CAT1: shoulder-flexion: reps recorded and every rep carries the analysis (metric-level simulation) (40.8893ms)
+✔ CAT1: shoulder-abduction: reps recorded and every rep carries the analysis (metric-level simulation) (50.5813ms)
+✔ CAT1: elbow-flexion: reps recorded and every rep carries the analysis (metric-level simulation) (35.5314ms)
+✔ CAT1: shoulder-shrug: reps recorded and every rep carries the analysis (metric-level simulation) (35.51ms)
+✔ CAT1: forward-bend: reps recorded and every rep carries the analysis (metric-level simulation) (37.2517ms)
+✔ CAT1: side-bend: reps recorded and every rep carries the analysis (metric-level simulation) (56.5757ms)
+✔ CAT1: trunk-rotation: reps recorded and every rep carries the analysis (metric-level simulation) (34.1598ms)
+✔ CAT1: back-extension: reps recorded and every rep carries the analysis (metric-level simulation) (32.9403ms)
+✔ CAT1: bird-dog: reps recorded and every rep carries the analysis (metric-level simulation) (46.0481ms)
+✔ CAT1: glute-bridge: reps recorded and every rep carries the analysis (metric-level simulation) (48.9071ms)
+✔ CAT1: straight-leg-raise: reps recorded and every rep carries the analysis (metric-level simulation) (16.6455ms)
+✔ CAT1: sit-to-stand: reps recorded and every rep carries the analysis (metric-level simulation) (29.572ms)
+✔ CAT1: squat: reps recorded and every rep carries the analysis (metric-level simulation) (38.0163ms)
+✔ CAT1: hip-abduction: reps recorded and every rep carries the analysis (metric-level simulation) (39.6872ms)
+✔ CAT1: marching: reps recorded and every rep carries the analysis (metric-level simulation) (42.3775ms)
+✔ CAT1: hip-extension: reps recorded and every rep carries the analysis (metric-level simulation) (33.355ms)
+✔ CAT1: forward-lunge: reps recorded and every rep carries the analysis (metric-level simulation) (37.0381ms)
+✔ CAT1: calf-raise: reps recorded and every rep carries the analysis (metric-level simulation) (34.6302ms)
+✔ CAT1: seated-knee-extension: reps recorded and every rep carries the analysis (metric-level simulation) (25.8413ms)
+✔ CAT1: hamstring-curl: reps recorded and every rep carries the analysis (metric-level simulation) (19.5719ms)
+✔ AV4: continuous squats with no pause: cycle and session-reference excursions within 5 deg of 90 (30 fps) (263.334ms)
+✔ AV5: a 700 ms gap between the cycle start and the rep: cycle not assessed (gap), no interpolation (30 fps) (33.3472ms)
+✔ UN2 (detector behind the session reference): continuous movement is never a stationary window; drift windows' scatter stays <= 1.3 (30 fps) (528.0553ms)
+✔ AV4: continuous squats with no pause: cycle and session-reference excursions within 5 deg of 90 (15 fps) (137.862ms)
+✔ AV5: a 700 ms gap between the cycle start and the rep: cycle not assessed (gap), no interpolation (15 fps) (21.6674ms)
+✔ UN2 (detector behind the session reference): continuous movement is never a stationary window; drift windows' scatter stays <= 1.3 (15 fps) (147.4666ms)
+✔ RL2: squat at turn 0 / 45 / 80 deg: front / diagonal / side; depth / partly-depth / image-plane (3.0165ms)
+✔ RL2: side bend (image-plane metric, frontal plane): supported facing the camera, not side-on (0.6169ms)
+✔ RL2: no view measured, or an undeclared exercise: unknown, never claimed (0.2086ms)
+✔ RL1: every analysed squat rep carries the record, and it is saved (238.3112ms)
+✔ A4: a rep interrupted by a 1000 ms+ gap is not completed (30 fps) (218.0657ms)
+✔ A4: a 700 ms gap inside a rep still counts (E2E1 case) (30 fps) (183.6979ms)
+✔ A4: re-entry glitch as on the phone (deep readings in flickers between gaps, then standing) is not a rep; the next real squat counts (30 fps) (142.0956ms)
+✔ A4: after a gap, a movement that starts before the rest zone is seen is not counted (30 fps) (90.3068ms)
+✔ A4: a rep interrupted by a 1000 ms+ gap is not completed (15 fps) (32.8178ms)
+✔ A4: a 700 ms gap inside a rep still counts (E2E1 case) (15 fps) (43.7472ms)
+✔ A4: re-entry glitch as on the phone (deep readings in flickers between gaps, then standing) is not a rep; the next real squat counts (15 fps) (39.5466ms)
+✔ A4: after a gap, a movement that starts before the rest zone is seen is not counted (15 fps) (17.3953ms)
+✔ E4-T1: partially visible squats (ankles at visibility 0.25 while bent) are counted and flagged low confidence (30 fps) (303.6448ms)
+✔ E4-T2: one ankle out of sight for 300 ms at the bottom does not lose the rep (30 fps) (217.3455ms)
+✔ E4-T3: intermittent loss (legs out of sight twice for 400 ms in one rep, seen in between) still counts (30 fps) (195.2955ms)
+✖ E4-T4: a deep "squat" seen only through legs the model cannot see (after a short dropout) is not counted, guidance is given, and a real squat after it counts (30 fps) (163.956ms)
+✖ E4-T5: legs out of sight for 1.5 s at the bottom of a squat: that rep is not counted (insufficient evidence), the others are (30 fps) (265.3527ms)
+✔ E4-T1: partially visible squats (ankles at visibility 0.25 while bent) are counted and flagged low confidence (15 fps) (81.484ms)
+✔ E4-T2: one ankle out of sight for 300 ms at the bottom does not lose the rep (15 fps) (25.3674ms)
+✔ E4-T3: intermittent loss (legs out of sight twice for 400 ms in one rep, seen in between) still counts (15 fps) (78.9239ms)
+✖ E4-T4: a deep "squat" seen only through legs the model cannot see (after a short dropout) is not counted, guidance is given, and a real squat after it counts (15 fps) (38.3026ms)
+✖ E4-T5: legs out of sight for 1.5 s at the bottom of a squat: that rep is not counted (insufficient evidence), the others are (15 fps) (36.1988ms)
+✔ squat: knees that read 150 deg when straight, continuous reps without a pause, are all counted (161.9328ms)
+✔ squat: knees that read 150 deg when straight, with a pause at the top, are all counted (65.9475ms)
+✔ squat: wobbling at the bottom does not split one rep into several (58.2932ms)
+✔ squat: small bobbing near the top is not counted as reps (41.3093ms)
+✔ squat: the depth target is unchanged; shallow continuous squats stay partial (24.6626ms)
+✔ squat: a person whose knees read straight (175 deg) still uses the normal thresholds (47.9068ms)
+✔ MR1: two steps away from the phone and two back, knees bending to partial depth, give no rep or partial (30 fps) (365.7777ms)
+✔ MR1: a sideways step with a knee bend to full depth gives no rep (30 fps) (70.4906ms)
+✔ MR2: squats with the feet planted still count, also with the camera picture drifting slightly (30 fps) (119.4991ms)
+✔ MR1: two steps away from the phone and two back, knees bending to partial depth, give no rep or partial (15 fps) (68.4441ms)
+✔ MR1: a sideways step with a knee bend to full depth gives no rep (15 fps) (21.3286ms)
+✔ MR2: squats with the feet planted still count, also with the camera picture drifting slightly (15 fps) (36.0566ms)
+✔ SR1 decision: the stepping rule is off by default (a step with a knee bend is recorded as before) (38.5295ms)
+✔ catalogue has 25 uniquely-identified exercises with complete content (4.0902ms)
+✔ shoulder abduction counts full reps on the moving arm only (76.2078ms)
+✔ a shallow rep is recorded as partial with a cue (30.5314ms)
+✔ squat depth is measured from both knees and counted bilaterally (38.0514ms)
+✔ noise below the start threshold does not count reps (21.1981ms)
+✔ single-leg balance completes a 30 s hold and reports sway (105.0444ms)
+✔ neck rotation captures a baseline then counts each side (36.2702ms)
+✔ neck rotation: a start reading taken while the head is turned is thrown away (36.1051ms)
+✔ a start reading taken while moving is thrown away (21.3973ms)
+✔ neck rotation: shoulders that stay still are not flagged (14.113ms)
+✔ tracking pauses when required landmarks are not visible (5.4481ms)
+✔ a side-on exercise done facing the camera pauses with a wrong-view status (6.6179ms)
+✔ a facing exercise done side-on pauses, and resumes when the person turns back (37.8907ms)
+✔ tracking pauses and names the joints when part of the body is off-screen (4.2574ms)
+✔ box: reps done before the person is in the box don't count; counting starts once in place (52.646ms)
+✔ box: stepping out pauses counting and says so; coming back resumes (60.5481ms)
+✔ without the placement option, behaviour is unchanged (always in place) (31.5276ms)
+✔ balance: a foot touching down before the target gives hold-broken (the timer starts again) (35.604ms)
+✔ only complete reps count toward the snapshot's full totals (27.0206ms)
+✔ a rep with a form fault is not counted, and says why (32.3444ms)
+✔ a form rule is skipped when the body points it needs are off-screen (close-up shrug) (26.9468ms)
+✔ FA1: a form check whose body points are off-screen is recorded as not assessed, not as passed (41.3587ms)
+✔ every form rule lists the body points it needs (0.6ms)
+✔ persistence gate: a 300 ms wobble at the top doesn't fail the rep (36.4165ms)
+✔ judged at the peak: a fault held at the top of the movement fails the rep (28.9265ms)
+✔ judged at the peak: a short lean on the way down, after the top, doesn't fail the rep (21.0337ms)
+✔ framing: upper-body exercises need head to hips; leg exercises need the whole body (1.5024ms)
+✔ framing: with head-to-hips framing, feet out of the picture still count; full framing waits (32.4844ms)
+ℹ tests 169
+ℹ suites 0
+ℹ pass 165
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4127.175
+
+✖ failing tests:
+
+test at test\sprint-e4.test.ts:49:3
+✖ E4-T4: a deep "squat" seen only through legs the model cannot see (after a short dropout) is not counted, guidance is given, and a real squat after it counts (30 fps) (163.956ms)
+  AssertionError [ERR_ASSERTION]: [[3200.000000000003,7233.333333333312,true],[9599.999999999996,11566.666666666699,true]]
+  + actual - expected
+  
+    [
+  +   2,
+  -   1,
+      0
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/lenovo/OneDrive/Desktop/hinge%20investigation/experiments/qa/e4-results/base-src/lib/motion-experimental/test/sprint-e4.test.ts:57:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 2, 0 ],
+    expected: [ 1, 0 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\sprint-e4.test.ts:61:3
+✖ E4-T5: legs out of sight for 1.5 s at the bottom of a squat: that rep is not counted (insufficient evidence), the others are (30 fps) (265.3527ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      2,
+  +   1
+  -   0
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/lenovo/OneDrive/Desktop/hinge%20investigation/experiments/qa/e4-results/base-src/lib/motion-experimental/test/sprint-e4.test.ts:63:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 2, 1 ],
+    expected: [ 2, 0 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\sprint-e4.test.ts:49:3
+✖ E4-T4: a deep "squat" seen only through legs the model cannot see (after a short dropout) is not counted, guidance is given, and a real squat after it counts (15 fps) (38.3026ms)
+  AssertionError [ERR_ASSERTION]: [[3266.6666666666647,7200.00000000001,true],[9600.000000000002,11599.999999999984,true]]
+  + actual - expected
+  
+    [
+  +   2,
+  -   1,
+      0
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/lenovo/OneDrive/Desktop/hinge%20investigation/experiments/qa/e4-results/base-src/lib/motion-experimental/test/sprint-e4.test.ts:57:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 2, 0 ],
+    expected: [ 1, 0 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\sprint-e4.test.ts:61:3
+✖ E4-T5: legs out of sight for 1.5 s at the bottom of a squat: that rep is not counted (insufficient evidence), the others are (15 fps) (36.1988ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      2,
+  +   1
+  -   0
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/lenovo/OneDrive/Desktop/hinge%20investigation/experiments/qa/e4-results/base-src/lib/motion-experimental/test/sprint-e4.test.ts:63:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 2, 1 ],
+    expected: [ 2, 0 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

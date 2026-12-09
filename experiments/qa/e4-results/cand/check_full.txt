@@ -1,0 +1,1020 @@
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> kynex@ check D:\dev\kynex-anatomy-qa
+> pnpm typecheck && pnpm test && pnpm build
+
+
+> kynex@ typecheck D:\dev\kynex-anatomy-qa
+> pnpm -r typecheck
+
+Scope: 8 of 9 workspace projects
+lib/motion typecheck$ tsc --noEmit
+lib/api-client-react typecheck$ tsc --noEmit
+lib/db typecheck$ tsc --noEmit
+lib/api-zod typecheck$ tsc --noEmit
+lib/api-zod typecheck: Done
+lib/motion-experimental typecheck$ tsc --noEmit
+lib/motion typecheck: Done
+lib/api-client-react typecheck: Done
+lib/db typecheck: Done
+lib/motion-experimental typecheck: Done
+artifacts/web typecheck$ tsc --noEmit
+artifacts/api-server typecheck$ tsc --noEmit
+artifacts/api-server typecheck: Done
+artifacts/web typecheck: Done
+
+> kynex@ test D:\dev\kynex-anatomy-qa
+> pnpm -r test
+
+Scope: 8 of 9 workspace projects
+lib/motion test$ node --test "test/**/*.test.ts"
+lib/motion-experimental test$ node --test "test/**/*.test.ts"
+lib/motion-experimental test: ✔ contain mapping mirrors x, preserves y and shows derived points separately (9.1497ms)
+lib/motion-experimental test: ✔ portrait video gets horizontal letterboxing (0.7344ms)
+lib/motion-experimental test: ✔ low, missing and native model scores are not treated as high-confidence visibility (6.1838ms)
+lib/motion test: ✔ never speaks while the previous line is still playing (2.0497ms)
+lib/motion test: ✔ a count replaces a waiting tip, but a tip can't replace a waiting count (0.3362ms)
+lib/motion test: ✔ a newer count replaces an older waiting count (0.2129ms)
+lib/motion test: ✔ tips: at most one every 8 seconds, and the same tip at most every 20 seconds (0.2656ms)
+lib/motion test: ✔ a tip that waited too long is dropped (0.2905ms)
+lib/motion test: ✔ setup reminders repeat at most every 10 seconds (0.8964ms)
+lib/motion test: ✔ a start reading that had to be taken again asks the person to hold still (0.3088ms)
+lib/motion test: ✔ a rep that isn't complete doesn't count: the coach says why and asks for it again (0.3568ms)
+lib/motion test: ✔ a number is never announced twice (alternating sides) (0.4432ms)
+lib/motion test: ✔ nothing is spoken during a rep; one correction after a rep that had a problem (0.5414ms)
+lib/motion test: ✔ the same 'not complete' reason is said once, not after every rep (0.339ms)
+lib/motion test: ✔ a rep number that could not be said in time is dropped (0.2092ms)
+lib/motion test: ✔ after clear() the next set is counted from 1 again (0.2337ms)
+lib/motion-experimental test: ✔ 33 model points and 20 clearly derived references; input untouched (9.311ms)
+lib/motion-experimental test: ✔ midpoint coordinates and weakest source scores propagate (1.8352ms)
+lib/motion-experimental test: ✔ missing scores remain unknown rather than becoming perfect confidence (1.0209ms)
+lib/motion-experimental test: ✔ cropped or nonfinite inputs cannot fabricate derived geometry (1.6645ms)
+lib/motion-experimental test: ✔ 2D-only adapter never fabricates world depth or unsupported landmarks (0.5472ms)
+lib/motion-experimental test: ✔ invalid scores are not promoted; output is independent of source objects (0.8802ms)
+lib/motion-experimental test: ✔ never speaks while the previous line is still playing (3.3576ms)
+lib/motion-experimental test: ✔ a count replaces a waiting tip, but a tip can't replace a waiting count (0.4679ms)
+lib/motion-experimental test: ✔ a newer count replaces an older waiting count (0.2856ms)
+lib/motion-experimental test: ✔ tips: at most one every 8 seconds, and the same tip at most every 20 seconds (0.3324ms)
+lib/motion-experimental test: ✔ a tip that waited too long is dropped (0.2544ms)
+lib/motion-experimental test: ✔ setup reminders repeat at most every 10 seconds (0.8047ms)
+lib/motion-experimental test: ✔ a start reading that had to be taken again asks the person to hold still (0.312ms)
+lib/motion-experimental test: ✔ a rep that isn't complete doesn't count: the coach says why and asks for it again (2.2519ms)
+lib/motion-experimental test: ✔ a number is never announced twice (alternating sides) (1.0353ms)
+lib/motion-experimental test: ✔ nothing is spoken during a rep; one correction after a rep that had a problem (0.6525ms)
+lib/motion-experimental test: ✔ the same 'not complete' reason is said once, not after every rep (0.3686ms)
+lib/motion-experimental test: ✔ a rep number that could not be said in time is dropped (1.4349ms)
+lib/motion-experimental test: ✔ after clear() the next set is counted from 1 again (0.7819ms)
+lib/motion-experimental test: ✔ D-FB-1: losing placement clears a waiting technique line and says the specific framing line instead (0.8923ms)
+lib/motion-experimental test: ✔ D-FB-1: while out of place, form corrections and "Not complete" are held; plain counts and milestones are not (0.5275ms)
+lib/motion-experimental test: ✔ D-FB-1: a changed framing line is not held back by the 10 s setup gap; the same line is (0.4677ms)
+lib/motion-experimental test: ✔ D-FB-1: technique stays held until every cause is cleared (placement back, tracking still lost) (0.2698ms)
+lib/motion-experimental test: ✔ D-DIAG-1: every line is traced as generated, queued, suppressed (with reason) or taken (1.1517ms)
+lib/motion-experimental test: ✔ D-DIAG-1: a line offered on every frame is traced once, not once per frame (0.3463ms)
+lib/motion-experimental test: ✔ display smoothing preserves the current presence score including zero (2.7639ms)
+lib/motion-experimental test: ✔ missing presence stays absent; input and world geometry remain untouched (0.7939ms)
+lib/motion-experimental test: ✔ display skeleton follows a movement faster than the evaluation smoother (76.5873ms)
+lib/motion-experimental test: ✔ display smoothing leaves the input frame and world landmarks untouched (0.9106ms)
+lib/motion-experimental test: ✔ EX1: knee extension, glute bridge and lunge reps all carry the analysis (DF2, PH1, TR1, CF1) (30 fps) (657.7967ms)
+lib/motion-experimental test: ✔ EX2 (LR3): glute bridge reps record each side's hip-angle extreme (30 fps) (236.9804ms)
+lib/motion-experimental test: ✔ EX1: knee extension, glute bridge and lunge reps all carry the analysis (DF2, PH1, TR1, CF1) (15 fps) (259.8131ms)
+lib/motion-experimental test: ✔ EX2 (LR3): glute bridge reps record each side's hip-angle extreme (15 fps) (57.7625ms)
+lib/motion-experimental test: ✔ EX2 (LR1): seated knee extension, the other leg moving alone: reported as wrong side, not counted (215.6949ms)
+lib/motion-experimental test: ✔ EX2 (LR2): lunges led by the right, right, then left leg: the second is flagged as the same side again; counting unchanged (91.3071ms)
+lib/motion test: ✔ catalogue has 25 uniquely-identified exercises with complete content (46.5124ms)
+lib/motion test: ✔ shoulder abduction counts full reps on the moving arm only (74.8503ms)
+lib/motion-experimental test: ✔ R-LL: a form fault held 600 ms is judged the same at 10 fps (intermittent delivery) as at 30 fps (301.4199ms)
+lib/motion test: ✔ a shallow rep is recorded as partial with a cue (59.3392ms)
+lib/motion test: ✔ squat depth is measured from both knees and counted bilaterally (23.0804ms)
+lib/motion-experimental test: ✔ R-LL: "I can't see your ..." comes after the same time at 15 fps as at 30 fps (62.9482ms)
+lib/motion-experimental test: ✔ L1: squat reps are the same at 30, 20 and 15 fps; rep times within one frame of 15 fps (189.8795ms)
+lib/motion-experimental test: ✔ L2: frame spacing jittered by +-30% at 15 fps gives the same squat outcome (111.9083ms)
+lib/motion-experimental test: ✔ L3: single 300 ms gaps in delivery neither create nor lose squat reps (132.7075ms)
+lib/motion-experimental test: ✔ L3: a balance hold loses at most the gap time beyond 200 ms per gap (98.9665ms)
+lib/motion-experimental test: ✔ L4: landmarks lost for under 350 ms cause no pause, no "I can't see" line and no lost rep, at 15 and 30 fps (349.3119ms)
+lib/motion test: ✔ noise below the start threshold does not count reps (16.4462ms)
+lib/motion test: ✔ single-leg balance completes a 30 s hold and reports sway (312.3977ms)
+lib/motion test: ✔ neck rotation captures a baseline then counts each side (126.5211ms)
+lib/motion test: ✔ neck rotation: a start reading taken while the head is turned is thrown away (41.4997ms)
+lib/motion test: ✔ a start reading taken while moving is thrown away (58.6789ms)
+lib/motion test: ✔ neck rotation: shoulders that stay still are not flagged (79.6483ms)
+lib/motion test: ✔ tracking pauses when required landmarks are not visible (39.5301ms)
+lib/motion test: ✔ a side-on exercise done facing the camera pauses with a wrong-view status (22.9847ms)
+lib/motion test: ✔ a facing exercise done side-on pauses, and resumes when the person turns back (133.8287ms)
+lib/motion test: ✔ tracking pauses and names the joints when part of the body is off-screen (11.0157ms)
+lib/motion test: ✔ box: reps done before the person is in the box don't count; counting starts once in place (126.7507ms)
+lib/motion test: ✔ box: stepping out pauses counting and says so; coming back resumes (138.5613ms)
+lib/motion test: ✔ without the placement option, behaviour is unchanged (always in place) (16.3426ms)
+lib/motion test: ✔ balance: a foot touching down before the target gives hold-broken (the timer starts again) (74.6888ms)
+lib/motion test: ✔ only complete reps count toward the snapshot's full totals (99.1752ms)
+lib/motion test: ✔ a rep with a form fault is not counted, and says why (24.7109ms)
+lib/motion test: ✔ a form rule is skipped when the body points it needs are off-screen (close-up shrug) (55.6213ms)
+lib/motion test: ✔ every form rule lists the body points it needs (0.8373ms)
+lib/motion test: ✔ persistence gate: a 300 ms wobble at the top doesn't fail the rep (184.7433ms)
+lib/motion test: ✔ judged at the peak: a fault held at the top of the movement fails the rep (57.9403ms)
+lib/motion test: ✔ judged at the peak: a short lean on the way down, after the top, doesn't fail the rep (73.2605ms)
+lib/motion test: ✔ framing: upper-body exercises need head to hips; leg exercises need the whole body (2.2156ms)
+lib/motion test: ✔ framing: with head-to-hips framing, feet out of the picture still count; full framing waits (22.7878ms)
+lib/motion-experimental test: ✔ G1: squat counts with the head cut off at the top (P2-F1 geometry); the old box never placed (263.9065ms)
+lib/motion-experimental test: ✔ G1: counting landmarks per exercise; the head is never one; form-only landmarks are kept apart (1.1035ms)
+lib/motion-experimental test: ✔ G5: each framing state is classified, with the edge it is out at (58.2684ms)
+lib/motion-experimental test: ✔ G5/G9: resuming is never stricter than staying (no lock-out just over the edge) (236.9828ms)
+lib/motion-experimental test: ✔ G2: side-on legs scored absent pause counting within 1 s; restored, it resumes within 1.5 s (228.7074ms)
+lib/motion-experimental test: ✔ G6: a dropout shorter than 0.6 s does not pause; a longer absence does and recovers (189.7902ms)
+lib/motion-experimental test: ✔ G8: pause and resume times match within 0.2 s at 15 and 30 fps (195.5463ms)
+lib/motion-experimental test: ✔ G7: guidance names the part and the way to move, in English and Hindi (31.5555ms)
+lib/motion-experimental test: ✔ G7: while waiting, guidance is repeated only when what is out changes, after it lasts a second (23.471ms)
+lib/motion-experimental test: ✔ G2: presence reaches framing through the PoseSmoother (side-on crop is seen on smoothed frames) (409.2283ms)
+lib/motion-experimental test: ✔ D-FB-2: set-up wording names the counting landmarks, not the whole body, for upright exercises (2.8796ms)
+lib/motion test: ℹ tests 40
+lib/motion test: ℹ suites 0
+lib/motion test: ℹ pass 40
+lib/motion test: ℹ fail 0
+lib/motion test: ℹ cancelled 0
+lib/motion test: ℹ skipped 0
+lib/motion test: ℹ todo 0
+lib/motion test: ℹ duration_ms 3065.9785
+lib/motion test: Done
+lib/motion-experimental test: ✔ DF2/PH1/TR1: every rep carries movement, depth, form, counted, phases and a 21-point trajectory (30 fps) (458.403ms)
+lib/motion-experimental test: ✔ PH2/HD1: phase times within one frame of the analytic values (30 fps) (177.2364ms)
+lib/motion-experimental test: ✔ PH3: live phase goes rest, out, peak, return for every rep (30 fps) (138.0671ms)
+lib/motion-experimental test: ✔ TR2: excursion from the person's own rest is within 5 deg of the generated 90 deg (30 fps) (61.4401ms)
+lib/motion-experimental test: ✔ CF1: reps seen through unreliable ankle landmarks are flagged low confidence, and still counted (30 fps) (513.9635ms)
+lib/motion-experimental test: ✔ LR3: squat reps record each knee's extreme (30 fps) (143.3909ms)
+lib/motion-experimental test: ✔ SR3: camera rolled +-10 deg and the person at 0.6x and 1.4x size: no rep lost (30 fps) (827.3441ms)
+lib/motion-experimental test: ✔ SR4: ankle landmarks jumping 0.3 body heights for 200 ms, or absent for 300 ms, at the bottom: no rep lost (30 fps) (450.5435ms)
+lib/motion-experimental test: ✔ DF2/PH1/TR1: every rep carries movement, depth, form, counted, phases and a 21-point trajectory (15 fps) (17.4816ms)
+lib/motion-experimental test: ✔ PH2/HD1: phase times within one frame of the analytic values (15 fps) (28.779ms)
+lib/motion-experimental test: ✔ PH3: live phase goes rest, out, peak, return for every rep (15 fps) (30.35ms)
+lib/motion-experimental test: ✔ TR2: excursion from the person's own rest is within 5 deg of the generated 90 deg (15 fps) (25.2997ms)
+lib/motion-experimental test: ✔ CF1: reps seen through unreliable ankle landmarks are flagged low confidence, and still counted (15 fps) (58.2865ms)
+lib/motion-experimental test: ✔ LR3: squat reps record each knee's extreme (15 fps) (28.7841ms)
+lib/motion-experimental test: ✔ SR3: camera rolled +-10 deg and the person at 0.6x and 1.4x size: no rep lost (15 fps) (224.6276ms)
+lib/motion-experimental test: ✔ SR4: ankle landmarks jumping 0.3 body heights for 200 ms, or absent for 300 ms, at the bottom: no rep lost (15 fps) (99.3961ms)
+lib/motion-experimental test: ✔ CF2: a trunk lean seen only through landmarks scored absent gives no fault cue; the same lean seen gives cues (60.112ms)
+lib/motion-experimental test: ✔ LR1: one-arm set, the other arm raised alone: reported as wrong side, not counted; both arms, the other higher: flagged (108.0229ms)
+lib/motion-experimental test: ✔ LR2: alternating arms R, R, L: the second rep is flagged as the same side again; counting unchanged (52.1542ms)
+lib/motion-experimental test: ✔ DFM4: a real side lean seen from the front is a fault; a forward lean seen from 35 deg is not judged (30 fps) (113.8133ms)
+lib/motion-experimental test: ✔ DFM4: a real side lean seen from the front is a fault; a forward lean seen from 35 deg is not judged (15 fps) (52.9033ms)
+lib/motion-experimental test: ✔ LT3: both arms raised equally in a one-arm set: ambiguous, no side named, no mismatch (30 fps) (150.816ms)
+lib/motion-experimental test: ✔ BM1-BM4: duration, phase speeds, eccentric/concentric and hold on squats (30 fps) (400.8705ms)
+lib/motion-experimental test: ✔ BM5: symmetry: equal knees within uncertainty; one knee bending half as far: above; glute bridge (side view): not assessed (30 fps) (695.0438ms)
+lib/motion-experimental test: ✔ BM6: consistency: identical reps CV < 2%; depths alternating 60/90 deg: CV within 1 point of the analytic value (30 fps) (263.6778ms)
+lib/motion-experimental test: ✔ PV1-PV3: a 700 ms tracking gap inside a rep: range, speed and timing not assessed and carry no value; still counted; turn reported (30 fps) (129.6562ms)
+lib/motion-experimental test: ✔ LT3: both arms raised equally in a one-arm set: ambiguous, no side named, no mismatch (15 fps) (35.6579ms)
+lib/motion-experimental test: ✔ BM1-BM4: duration, phase speeds, eccentric/concentric and hold on squats (15 fps) (73.6069ms)
+lib/motion-experimental test: ✔ BM5: symmetry: equal knees within uncertainty; one knee bending half as far: above; glute bridge (side view): not assessed (15 fps) (61.5479ms)
+lib/motion-experimental test: ✔ BM6: consistency: identical reps CV < 2%; depths alternating 60/90 deg: CV within 1 point of the analytic value (15 fps) (82.3276ms)
+lib/motion-experimental test: ✔ PV1-PV3: a 700 ms tracking gap inside a rep: range, speed and timing not assessed and carry no value; still counted; turn reported (15 fps) (145.4361ms)
+lib/motion-experimental test: ✔ CP1: every existing form rule of the exercise reports fault / ok / not assessed, consistent with the rep's faults (121.5395ms)
+lib/motion-experimental test: ✔ CAT1: neck-rotation: reps recorded and every rep carries the analysis (metric-level simulation) (51.4492ms)
+lib/motion-experimental test: ✔ CAT1: neck-side-bend: reps recorded and every rep carries the analysis (metric-level simulation) (119.805ms)
+lib/motion-experimental test: ✔ CAT1: chin-tuck: reps recorded and every rep carries the analysis (metric-level simulation) (197.0862ms)
+lib/motion-experimental test: ✔ CAT1: shoulder-flexion: reps recorded and every rep carries the analysis (metric-level simulation) (164.0774ms)
+lib/motion-experimental test: ✔ CAT1: shoulder-abduction: reps recorded and every rep carries the analysis (metric-level simulation) (87.3514ms)
+lib/motion-experimental test: ✔ CAT1: elbow-flexion: reps recorded and every rep carries the analysis (metric-level simulation) (91.1146ms)
+lib/motion-experimental test: ✔ CAT1: shoulder-shrug: reps recorded and every rep carries the analysis (metric-level simulation) (33.8451ms)
+lib/motion-experimental test: ✔ CAT1: forward-bend: reps recorded and every rep carries the analysis (metric-level simulation) (78.0567ms)
+lib/motion-experimental test: ✔ CAT1: side-bend: reps recorded and every rep carries the analysis (metric-level simulation) (46.6673ms)
+lib/motion-experimental test: ✔ CAT1: trunk-rotation: reps recorded and every rep carries the analysis (metric-level simulation) (50.1873ms)
+lib/motion-experimental test: ✔ CAT1: back-extension: reps recorded and every rep carries the analysis (metric-level simulation) (39.2084ms)
+lib/motion-experimental test: ✔ CAT1: bird-dog: reps recorded and every rep carries the analysis (metric-level simulation) (61.9729ms)
+lib/motion-experimental test: ✔ CAT1: glute-bridge: reps recorded and every rep carries the analysis (metric-level simulation) (37.9123ms)
+lib/motion-experimental test: ✔ CAT1: straight-leg-raise: reps recorded and every rep carries the analysis (metric-level simulation) (42.8656ms)
+lib/motion-experimental test: ✔ CAT1: sit-to-stand: reps recorded and every rep carries the analysis (metric-level simulation) (21.3449ms)
+lib/motion-experimental test: ✔ CAT1: squat: reps recorded and every rep carries the analysis (metric-level simulation) (35.664ms)
+lib/motion-experimental test: ✔ CAT1: hip-abduction: reps recorded and every rep carries the analysis (metric-level simulation) (69.7109ms)
+lib/motion-experimental test: ✔ CAT1: marching: reps recorded and every rep carries the analysis (metric-level simulation) (38.3449ms)
+lib/motion-experimental test: ✔ CAT1: hip-extension: reps recorded and every rep carries the analysis (metric-level simulation) (39.2208ms)
+lib/motion-experimental test: ✔ CAT1: forward-lunge: reps recorded and every rep carries the analysis (metric-level simulation) (41.3222ms)
+lib/motion-experimental test: ✔ CAT1: calf-raise: reps recorded and every rep carries the analysis (metric-level simulation) (44.5577ms)
+lib/motion-experimental test: ✔ CAT1: seated-knee-extension: reps recorded and every rep carries the analysis (metric-level simulation) (38.8171ms)
+lib/motion-experimental test: ✔ CAT1: hamstring-curl: reps recorded and every rep carries the analysis (metric-level simulation) (18.7234ms)
+lib/motion-experimental test: ✔ AV4: continuous squats with no pause: cycle and session-reference excursions within 5 deg of 90 (30 fps) (227.6021ms)
+lib/motion-experimental test: ✔ AV5: a 700 ms gap between the cycle start and the rep: cycle not assessed (gap), no interpolation (30 fps) (125.9708ms)
+lib/motion-experimental test: ✔ UN2 (detector behind the session reference): continuous movement is never a stationary window; drift windows' scatter stays <= 1.3 (30 fps) (465.9049ms)
+lib/motion-experimental test: ✔ AV4: continuous squats with no pause: cycle and session-reference excursions within 5 deg of 90 (15 fps) (26.7528ms)
+lib/motion-experimental test: ✔ AV5: a 700 ms gap between the cycle start and the rep: cycle not assessed (gap), no interpolation (15 fps) (16.8564ms)
+lib/motion-experimental test: ✔ UN2 (detector behind the session reference): continuous movement is never a stationary window; drift windows' scatter stays <= 1.3 (15 fps) (329.2732ms)
+lib/motion-experimental test: ✔ COCO body adapter keeps 17 native points, no invented z, no extra finger/foot points (3.0281ms)
+lib/motion-experimental test: ✔ score is not relabelled as visibility; derived confidence cannot exceed weakest parent (4.1552ms)
+lib/motion-experimental test: ✔ invalid geometry and topology fail safely (2.2085ms)
+lib/motion-experimental test: ✔ rigid head and shoulder rotation does not register as neck rotation (6.3301ms)
+lib/motion-experimental test: ✔ isolated neck rotation and compensated rotation are separated (0.678ms)
+lib/motion-experimental test: ✔ neutral calibration subtracts subject offset and wraps rotation (0.8191ms)
+lib/motion-experimental test: ✔ low or unknown confidence invalidates measurement and degenerate axis rejected (1.6734ms)
+lib/motion-experimental test: ✔ image tilt is view gated and aspect corrected (0.6711ms)
+lib/motion-experimental test: ✔ head crop uses pixel square when not clipped and maps center back (0.6931ms)
+lib/motion-experimental test: ✔ crop suppresses missing anchors, invalid aspect and clips at border (0.3474ms)
+lib/motion-experimental test: ✔ region mapping rejects invalid geometry or off-crop prediction (0.225ms)
+lib/motion-experimental test: ✔ RL2: squat at turn 0 / 45 / 80 deg: front / diagonal / side; depth / partly-depth / image-plane (3.7814ms)
+lib/motion-experimental test: ✔ RL2: side bend (image-plane metric, frontal plane): supported facing the camera, not side-on (0.6209ms)
+lib/motion-experimental test: ✔ RL2: no view measured, or an undeclared exercise: unknown, never claimed (0.2934ms)
+lib/motion-experimental test: ✔ RL1: every analysed squat rep carries the record, and it is saved (558.0907ms)
+lib/motion-experimental test: ✔ A4: a rep interrupted by a 1000 ms+ gap is not completed (30 fps) (238.1718ms)
+lib/motion-experimental test: ✔ A4: a 700 ms gap inside a rep still counts (E2E1 case) (30 fps) (173.8911ms)
+lib/motion-experimental test: ✔ A4: re-entry glitch as on the phone (deep readings in flickers between gaps, then standing) is not a rep; the next real squat counts (30 fps) (119.297ms)
+lib/motion-experimental test: ✔ A4: after a gap, a movement that starts before the rest zone is seen is not counted (30 fps) (96.1144ms)
+lib/motion-experimental test: ✔ A4: a rep interrupted by a 1000 ms+ gap is not completed (15 fps) (46.2104ms)
+lib/motion-experimental test: ✔ A4: a 700 ms gap inside a rep still counts (E2E1 case) (15 fps) (85.6749ms)
+lib/motion-experimental test: ✔ A4: re-entry glitch as on the phone (deep readings in flickers between gaps, then standing) is not a rep; the next real squat counts (15 fps) (44.0006ms)
+lib/motion-experimental test: ✔ A4: after a gap, a movement that starts before the rest zone is seen is not counted (15 fps) (28.4614ms)
+lib/motion-experimental test: ✔ E4-T1: partially visible squats (ankles at visibility 0.25 while bent) are counted and flagged low confidence (30 fps) (440.8367ms)
+lib/motion-experimental test: ✔ E4-T2: one ankle out of sight for 300 ms at the bottom does not lose the rep (30 fps) (161.0488ms)
+lib/motion-experimental test: ✔ E4-T3: intermittent loss (legs out of sight twice for 400 ms in one rep, seen in between) still counts (30 fps) (186.5116ms)
+lib/motion-experimental test: ✔ E4-T4: a deep "squat" seen only through legs the model cannot see (after a short dropout) is not counted, guidance is given, and a real squat after it counts (30 fps) (101.1734ms)
+lib/motion-experimental test: ✔ E4-T5: legs out of sight for 1.5 s at the bottom of a squat: that rep is not counted (insufficient evidence), the others are (30 fps) (67.1605ms)
+lib/motion-experimental test: ✔ E4-T1: partially visible squats (ankles at visibility 0.25 while bent) are counted and flagged low confidence (15 fps) (35.6846ms)
+lib/motion-experimental test: ✔ E4-T2: one ankle out of sight for 300 ms at the bottom does not lose the rep (15 fps) (40.021ms)
+lib/motion-experimental test: ✔ E4-T3: intermittent loss (legs out of sight twice for 400 ms in one rep, seen in between) still counts (15 fps) (32.1741ms)
+lib/motion-experimental test: ✔ E4-T4: a deep "squat" seen only through legs the model cannot see (after a short dropout) is not counted, guidance is given, and a real squat after it counts (15 fps) (76.312ms)
+lib/motion-experimental test: ✔ E4-T5: legs out of sight for 1.5 s at the bottom of a squat: that rep is not counted (insufficient evidence), the others are (15 fps) (38.9855ms)
+lib/motion-experimental test: ✔ squat: knees that read 150 deg when straight, continuous reps without a pause, are all counted (170.6712ms)
+lib/motion-experimental test: ✔ squat: knees that read 150 deg when straight, with a pause at the top, are all counted (108.1997ms)
+lib/motion-experimental test: ✔ squat: wobbling at the bottom does not split one rep into several (65.5823ms)
+lib/motion-experimental test: ✔ squat: small bobbing near the top is not counted as reps (17.212ms)
+lib/motion-experimental test: ✔ squat: the depth target is unchanged; shallow continuous squats stay partial (48.0012ms)
+lib/motion-experimental test: ✔ squat: a person whose knees read straight (175 deg) still uses the normal thresholds (20.707ms)
+lib/motion-experimental test: ✔ MR1: two steps away from the phone and two back, knees bending to partial depth, give no rep or partial (30 fps) (478.9375ms)
+lib/motion-experimental test: ✔ MR1: a sideways step with a knee bend to full depth gives no rep (30 fps) (90.0741ms)
+lib/motion-experimental test: ✔ MR2: squats with the feet planted still count, also with the camera picture drifting slightly (30 fps) (112.5837ms)
+lib/motion-experimental test: ✔ MR1: two steps away from the phone and two back, knees bending to partial depth, give no rep or partial (15 fps) (65.3748ms)
+lib/motion-experimental test: ✔ MR1: a sideways step with a knee bend to full depth gives no rep (15 fps) (23.3966ms)
+lib/motion-experimental test: ✔ MR2: squats with the feet planted still count, also with the camera picture drifting slightly (15 fps) (46.9311ms)
+lib/motion-experimental test: ✔ SR1 decision: the stepping rule is off by default (a step with a knee bend is recorded as before) (37.3479ms)
+lib/motion-experimental test: ✔ catalogue has 25 uniquely-identified exercises with complete content (3.253ms)
+lib/motion-experimental test: ✔ shoulder abduction counts full reps on the moving arm only (81.2592ms)
+lib/motion-experimental test: ✔ a shallow rep is recorded as partial with a cue (30.8986ms)
+lib/motion-experimental test: ✔ squat depth is measured from both knees and counted bilaterally (39.6ms)
+lib/motion-experimental test: ✔ noise below the start threshold does not count reps (33.7617ms)
+lib/motion-experimental test: ✔ single-leg balance completes a 30 s hold and reports sway (109.2288ms)
+lib/motion-experimental test: ✔ neck rotation captures a baseline then counts each side (47.8154ms)
+lib/motion-experimental test: ✔ neck rotation: a start reading taken while the head is turned is thrown away (44.7358ms)
+lib/motion-experimental test: ✔ a start reading taken while moving is thrown away (16.6102ms)
+lib/motion-experimental test: ✔ neck rotation: shoulders that stay still are not flagged (42.0562ms)
+lib/motion-experimental test: ✔ tracking pauses when required landmarks are not visible (6.9647ms)
+lib/motion-experimental test: ✔ a side-on exercise done facing the camera pauses with a wrong-view status (11.4314ms)
+lib/motion-experimental test: ✔ a facing exercise done side-on pauses, and resumes when the person turns back (44.5909ms)
+lib/motion-experimental test: ✔ tracking pauses and names the joints when part of the body is off-screen (7.7217ms)
+lib/motion-experimental test: ✔ box: reps done before the person is in the box don't count; counting starts once in place (54.8319ms)
+lib/motion-experimental test: ✔ box: stepping out pauses counting and says so; coming back resumes (70.225ms)
+lib/motion-experimental test: ✔ without the placement option, behaviour is unchanged (always in place) (20.7923ms)
+lib/motion-experimental test: ✔ balance: a foot touching down before the target gives hold-broken (the timer starts again) (67.818ms)
+lib/motion-experimental test: ✔ only complete reps count toward the snapshot's full totals (34.0502ms)
+lib/motion-experimental test: ✔ a rep with a form fault is not counted, and says why (30.6321ms)
+lib/motion-experimental test: ✔ a form rule is skipped when the body points it needs are off-screen (close-up shrug) (28.5063ms)
+lib/motion-experimental test: ✔ FA1: a form check whose body points are off-screen is recorded as not assessed, not as passed (50.1811ms)
+lib/motion-experimental test: ✔ every form rule lists the body points it needs (0.3999ms)
+lib/motion-experimental test: ✔ persistence gate: a 300 ms wobble at the top doesn't fail the rep (34.2209ms)
+lib/motion-experimental test: ✔ judged at the peak: a fault held at the top of the movement fails the rep (43.5034ms)
+lib/motion-experimental test: ✔ judged at the peak: a short lean on the way down, after the top, doesn't fail the rep (20.5463ms)
+lib/motion-experimental test: ✔ framing: upper-body exercises need head to hips; leg exercises need the whole body (0.5108ms)
+lib/motion-experimental test: ✔ framing: with head-to-hips framing, feet out of the picture still count; full framing waits (38.0806ms)
+lib/motion-experimental test: ✔ pose error is aspect-corrected and normalized using independent reference; missing joints lower PCK (2.5803ms)
+lib/motion-experimental test: ✔ missing exact frame is not replaced by a nearby or unlabelled frame (0.7145ms)
+lib/motion-experimental test: ✔ duplicate IDs and mismatched geometry are rejected (3.3497ms)
+lib/motion-experimental test: ✔ rep events match one-to-one; duplicates, wrong side, wrong completion count as errors (1.8835ms)
+lib/motion-experimental test: ✔ zero denominator is unknown and out-of-window rep is not matched (0.4094ms)
+lib/motion-experimental test: ℹ tests 196
+lib/motion-experimental test: ℹ suites 0
+lib/motion-experimental test: ℹ pass 196
+lib/motion-experimental test: ℹ fail 0
+lib/motion-experimental test: ℹ cancelled 0
+lib/motion-experimental test: ℹ skipped 0
+lib/motion-experimental test: ℹ todo 0
+lib/motion-experimental test: ℹ duration_ms 4754.3006
+lib/motion-experimental test: Done
+artifacts/api-server test$ tsx --test "test/**/*.test.ts"
+artifacts/web test$ node --test "src/**/*.test.ts"
+artifacts/web test: ✔ normal 15/20/30 fps gaps retain filter history (1.6804ms)
+artifacts/web test: ✔ reacquisition, invalid time and changed geometry reset display only (0.3937ms)
+artifacts/web test: ✔ cropped, uncertain and nonfinite points do not draw (0.4151ms)
+artifacts/web test: ✔ camera continues if frames arrive even without a detected body (0.3564ms)
+artifacts/web test: ✔ background time does not cause false camera stalls (0.2179ms)
+artifacts/web test: ✔ head crop pixel aspect and mapping (3.326ms)
+artifacts/web test: ✔ cropped or low confidence head is rejected (1.5175ms)
+artifacts/web test: ✔ invalid remap rejected (0.5334ms)
+artifacts/web test: ✔ common yaw cancels and shoulder compensation separated (4.2376ms)
+artifacts/web test: ✔ missing shoulder confidence withholds relative neck measure (0.6289ms)
+artifacts/web test: ✔ projected knee is 180 straight and missing ankle null (0.3412ms)
+artifacts/web test: ✔ stale and moved face samples rejected (1.1824ms)
+artifacts/web test: ✔ temporal gate resets on loss, gap and reversal (0.4535ms)
+artifacts/web test: ✔ coaching withheld while tracking unstable (0.8468ms)
+artifacts/web test: ✔ face eye line relative to shoulder is image-plane only and withheld for oblique head (0.7083ms)
+artifacts/web test: ✔ valid global skeleton stays available when specialist has no result (8.5532ms)
+artifacts/web test: ✔ bounded crop correction blends into same full body skeleton without modifying input (2.2752ms)
+artifacts/web test: ✔ incident bone lengths remain consistent including short foot links (1.1291ms)
+artifacts/web test: ✔ cropped and low confidence joints are not filled from specialist (0.9206ms)
+artifacts/web test: ✔ stale result falls back immediately rather than retaining prior correction (0.8612ms)
+artifacts/web test: ✔ tracking loss and timestamp reversal do not carry correction across discontinuity (1.3379ms)
+artifacts/web test: ✔ correction filtering attenuates alternating crop noise while global motion stays current (1.5116ms)
+artifacts/web test: ✔ large current movement cancels stale local correction even while other joints stay (1.1724ms)
+artifacts/web test: ✔ fused angle valid only with a complete current joint triplet (0.5031ms)
+artifacts/web test: ✔ invalid timestamp or aspect clears state (1.5162ms)
+artifacts/web test: ✔ common head and torso yaw is not neck motion (6.9689ms)
+artifacts/web test: ✔ trunk and pelvis rotate together without relative trunk rotation (0.6525ms)
+artifacts/web test: ✔ stable reference requires elapsed time rather than just frame count (4.4041ms)
+artifacts/web test: ✔ arbitrary reference offset is removed (3.6959ms)
+artifacts/web test: ✔ moving pose does not establish reference (1.4606ms)
+artifacts/web test: ✔ gap clears old reference and excursion (1.2877ms)
+artifacts/web test: ✔ nonmonotonic time and geometry change invalidate reference (6.8852ms)
+artifacts/web test: ✔ occlusion clears reference and suppresses estimates (1.3507ms)
+artifacts/web test: ✔ rotation across wrap remains a small relative change (4.0552ms)
+artifacts/web test: ✔ movement away and return produce directional speed and excursion (3.8636ms)
+artifacts/web test: ✔ compensation cue requires persistent deviation and clears with hysteresis (2.1579ms)
+artifacts/web test: ✔ oblique neck tilt and trunk lean are not assessed (0.3121ms)
+artifacts/web test: ✔ unsupported exercises are not silently assigned another movement profile (0.1769ms)
+artifacts/web test: ✔ neck tilt relative to shoulder tilt cancels common frontal tilt (0.4237ms)
+artifacts/web test: ✔ trunk lean relative to initial pose uses shoulder-to-pelvis axis (0.4433ms)
+artifacts/web test: ✔ reference completes at roughly same elapsed time at 15 and 30 Hz (2.3477ms)
+artifacts/web test: ✔ actual exercise identifiers route to region; neck stays face-only (2.0684ms)
+artifacts/web test: ✔ context crop includes all trusted target points and torso (1.302ms)
+artifacts/web test: ✔ missing anchors prevent regional inference (2.5342ms)
+artifacts/web test: ✔ same-frame remapping agrees exactly (1.7218ms)
+artifacts/web test: ✔ wrong torso association rejects entire estimate (0.5787ms)
+artifacts/web test: ✔ bad individual limb point withheld; no angle without required joint (0.5451ms)
+artifacts/web test: ✔ age, nonmonotonic time, aspect and torso movement rejected (0.6676ms)
+artifacts/web test: ✔ fast local motion rejects only changed joint, stable remainder preserved (0.5598ms)
+artifacts/web test: ✔ invalidated pending source cannot become an estimate (0.4482ms)
+artifacts/web test: ✔ D: experimental, 8 reps 1500 ms apart (en): every count spoken once, in order, on time, never overlapping (16.7765ms)
+artifacts/web test: ✔ D: experimental, 8 reps 1500 ms apart (hi): every count spoken once, in order, on time, never overlapping (14.8315ms)
+artifacts/web test: ✔ D: experimental, 8 reps 2000 ms apart (en): every count spoken once, in order, on time, never overlapping (1.0724ms)
+artifacts/web test: ✔ D: experimental, 8 reps 2000 ms apart (hi): every count spoken once, in order, on time, never overlapping (0.3304ms)
+artifacts/web test: ✔ D: experimental, 8 reps 2500 ms apart (en): every count spoken once, in order, on time, never overlapping (0.358ms)
+artifacts/web test: ✔ D: experimental, 8 reps 2500 ms apart (hi): every count spoken once, in order, on time, never overlapping (0.2512ms)
+artifacts/web test: ✔ D: experimental, 8 reps 3000 ms apart (en): every count spoken once, in order, on time, never overlapping (0.2225ms)
+artifacts/web test: ✔ D: experimental, 8 reps 3000 ms apart (hi): every count spoken once, in order, on time, never overlapping (0.2415ms)
+artifacts/web test: ✔ D: experimental, 8 reps 4000 ms apart (en): every count spoken once, in order, on time, never overlapping (0.3834ms)
+artifacts/web test: ✔ D: experimental, 8 reps 4000 ms apart (hi): every count spoken once, in order, on time, never overlapping (0.4214ms)
+artifacts/web test: ✔ D: experimental, a tip playing when a rep ends: the count waits for it and is spoken, or dropped if over 2.5 s late; never over it (0.7323ms)
+artifacts/web test: ✔ D: experimental, tips keep the 6 s gap after a count (0.2732ms)
+artifacts/web test: ✔ D3: Original keeps the gap for counts (unchanged): reps 2.5 s apart lose every other number (0.9252ms)
+artifacts/web test: ✔ gate: voice off and speaking win over priority; priority skips only the gap (0.2244ms)
+artifacts/web test: ℹ tests 64
+artifacts/web test: ℹ suites 0
+artifacts/web test: ℹ pass 64
+artifacts/web test: ℹ fail 0
+artifacts/web test: ℹ cancelled 0
+artifacts/web test: ℹ skipped 0
+artifacts/web test: ℹ todo 0
+artifacts/web test: ℹ duration_ms 1075.8274
+artifacts/web test: Done
+artifacts/api-server test: <--- Last few GCs --->
+artifacts/api-server test: [16488:000002684EF1C000]    11685 ms: Scavenge 74.3 (109.6) -> 59.6 (114.3) MB, pooled: 8.5 MB, 51.23 / 1.17 ms (average mu = 0.985, current mu = 0.989) allocation failure; 
+artifacts/api-server test: [16488:000002684EF1C000]    12015 ms: Incremental Mark-Compact 62.7 (114.8) -> 33.5 (101.8) MB, pooled: 13.5 MB, 40.51 / 0.98 ms (+ 42.1 ms in 111 steps since start of marking, biggest step 6.7 ms, walltime since start of marking 93 ms) (average mu = 0.98
+artifacts/api-server test: FATAL ERROR: Commit wasm code space Allocation failed - process out of memory
+artifacts/api-server test: Reason: region size: 4096
+artifacts/api-server test: ----- Native stack trace -----
+artifacts/api-server test:  1: 00007FF60F5690B6 node::SetAbortHandler+54
+artifacts/api-server test:  2: 00007FF60F5694D2 node::OnFatalError+978
+artifacts/api-server test:  3: 00007FF60FC29197 v8::Object::GetCreationContext+567
+artifacts/api-server test:  4: 00007FF60FC2912A v8::Object::GetCreationContext+458
+artifacts/api-server test:  5: 00007FF60F6E219F v8::CpuProfile::GetTopDownRoot+8815
+artifacts/api-server test:  6: 00007FF60F6E151F v8::CpuProfile::GetTopDownRoot+5615
+artifacts/api-server test:  7: 00007FF60F6E64E6 v8::CpuProfile::GetTopDownRoot+26038
+artifacts/api-server test:  8: 00007FF60F6E62B9 v8::CpuProfile::GetTopDownRoot+25481
+artifacts/api-server test:  9: 00007FF60F704D43 v8::CpuProfile::GetTopDownRoot+151059
+artifacts/api-server test: 10: 00007FF60F792510 v8::internal::compiler::CompilationDependencies::~CompilationDependencies+527296
+artifacts/api-server test: 11: 00007FF60F115AD0 ASN1_OBJECT_it+784320
+artifacts/api-server test: 12: 00007FF60F10C756 ASN1_OBJECT_it+746566
+artifacts/api-server test: 13: 0000018EAF148E6F 
+artifacts/api-server test: ✖ test\analysis-flow.test.ts (22665.6735ms)
+artifacts/api-server test: #
+artifacts/api-server test: # Fatal process out of memory: Zone
+artifacts/api-server test: #
+artifacts/api-server test: #
+artifacts/api-server test: # Fatal process out of memory: Zone
+artifacts/api-server test: #
+artifacts/api-server test: ----- Native stack trace -----
+artifacts/api-server test: ----- Native stack trace -----
+artifacts/api-server test: #
+artifacts/api-server test: # Fatal process out of memory: Zone
+artifacts/api-server test: #
+artifacts/api-server test: ----- Native stack trace -----
+artifacts/api-server test: <--- Last few GCs --->
+artifacts/api-server test: [23984:000002646936B000]    10880 ms: Scavenge 54.8 (91.4) -> 39.6 (99.3) MB, pooled: 14.5 MB, 89.90 / 0.00 ms (average mu = 0.978, current mu = 0.977) allocation failure; 
+artifacts/api-server test: [23984:000002646936B000]    11933 ms: Incremental Mark-Compact 68.4 (109.6) -> 29.2 (100.1) MB, pooled: 13.5 MB, 53.17 / 8.16 ms (+ 55.3 ms in 120 steps since start of marking, biggest step 9.6 ms, walltime since start of marking 126 ms) (average mu = 0.9
+artifacts/api-server test: FATAL ERROR: Zone Allocation failed - process out of memory
+artifacts/api-server test: ----- Native stack trace -----
+artifacts/api-server test:  1: 00007FF60F500A2D 
+artifacts/api-server test:  2: 00007FF60F2CFD26 
+artifacts/api-server test:  1: 00007FF60F5690B6 
+artifacts/api-server test:  3: 00007FF60FC2916B 
+artifacts/api-server test:  4: 00007FF60EF148C1 
+artifacts/api-server test:  5: 00007FF60E2B8182 
+artifacts/api-server test:  6: 00007FF60E41049F 
+artifacts/api-server test:  2: 00007FF60F5694D2 
+artifacts/api-server test:  1: 00007FF60F500A2D 
+artifacts/api-server test:  3: 00007FF60FC29197 
+artifacts/api-server test:  2: 00007FF60F2CFD26 
+artifacts/api-server test:  4: 00007FF60FC2912A 
+artifacts/api-server test:  3: 00007FF60FC2916B 
+artifacts/api-server test:  4: 00007FF60EF148C1 
+artifacts/api-server test:  5: 00007FF60EF148C1 
+artifacts/api-server test:  5: 00007FF60E49BE76 
+artifacts/api-server test:  6: 00007FF60EB0A2CA 
+artifacts/api-server test:  6: 00007FF60EEFD970 
+artifacts/api-server test:  7: 00007FF60EB0A286 
+artifacts/api-server test:  7: 00007FF610490B02 
+artifacts/api-server test:  8: 00007FF6104C26AB 
+artifacts/api-server test:  8: 00007FF60EB09CB3 
+artifacts/api-server test:  9: 00007FF6104B37AD 
+artifacts/api-server test:  9: 00007FF60E9D4A94 
+artifacts/api-server test: 10: 00007FF6104B0E6F 
+artifacts/api-server test: 10: 00007FF60E9D415E 
+artifacts/api-server test: 11: 00007FF6104AFDC0 
+artifacts/api-server test:  7: 00007FF60EE1C3B4 
+artifacts/api-server test: 12: 00007FF6104AFB2F 
+artifacts/api-server test:  8: 00007FF60EE1AA33 
+artifacts/api-server test: 11: 00007FF60E21E29E 
+artifacts/api-server test:  9: 00007FF60E40E765 
+artifacts/api-server test: 10: 00007FF60E40DB4C 
+artifacts/api-server test: 12: 00007FF60E21D39A 
+artifacts/api-server test: 11: 00007FF60E40D8B7 
+artifacts/api-server test: 13: 00007FF6103916A6 
+artifacts/api-server test: 12: 00007FF60E40B64C 
+artifacts/api-server test: 14: 00007FF6101979EB 
+artifacts/api-server test: 15: 00007FF60F711CC7 
+artifacts/api-server test: 13: 00007FF61039186C 
+artifacts/api-server test: 13: 00007FF60E9AF6CB 
+artifacts/api-server test: 14: 00007FF6101979EB 
+artifacts/api-server test: 14: 00007FF60E9ADB27 
+artifacts/api-server test: 15: 00007FF60F711CC7 
+artifacts/api-server test: 16: 00007FF60F70D7F3 
+artifacts/api-server test: 16: 00007FF60F70D7F3 
+artifacts/api-server test: 17: 00007FF60F70D266 
+artifacts/api-server test: 17: 00007FF60F70D266 
+artifacts/api-server test: 18: 00007FF60E2CF72A 
+artifacts/api-server test: 18: 00007FF60E2CF72A 
+artifacts/api-server test: 19: 00007FF60E7A0FB9 
+artifacts/api-server test: 15: 00007FF60E2161A7 
+artifacts/api-server test: 20: 00007FF60E7C2D3D 
+artifacts/api-server test: 16: 00007FF60E9A12E4 
+artifacts/api-server test: 21: 00007FF60F28D843 
+artifacts/api-server test: 19: 00007FF60E7A0FB9 
+artifacts/api-server test: 22: 00007FF8BA20DDA7 
+artifacts/api-server test: 20: 00007FF60E7C2D3D 
+artifacts/api-server test: 23: 00007FF8BB2D9C5C 
+artifacts/api-server test: 21: 00007FF60F28D843 
+artifacts/api-server test: 22: 00007FF8BA20DDA7 
+artifacts/api-server test: 23: 00007FF8BB2D9C5C 
+artifacts/api-server test: 17: 00007FF60E211056 
+artifacts/api-server test: 18: 00007FF60E47A0AB 
+artifacts/api-server test: 19: 00007FF60E47988A 
+artifacts/api-server test: 20: 00007FF60E2CF72A 
+artifacts/api-server test: 21: 00007FF60E7A0FB9 
+artifacts/api-server test: 22: 00007FF60E7C2D3D 
+artifacts/api-server test: 23: 00007FF60F28D843 
+artifacts/api-server test: 24: 00007FF8BA20DDA7 
+artifacts/api-server test: 25: 00007FF8BB2D9C5C 
+artifacts/api-server test: ✖ test\auth.test.ts (22471.598ms)
+artifacts/api-server test: <--- Last few GCs --->
+artifacts/api-server test: [3860:0000012233FB8000]    11030 ms: Scavenge 53.8 (92.1) -> 38.5 (98.2) MB, pooled: 13.8 MB, 56.53 / 0.00 ms (average mu = 0.987, current mu = 0.986) allocation failure; 
+artifacts/api-server test: [3860:0000012233FB8000]    12076 ms: Incremental Mark-Compact 66.1 (109.1) -> 30.1 (99.3) MB, pooled: 13.2 MB, 59.16 / 1.47 ms (+ 21.1 ms in 57 steps since start of marking, biggest step 7.1 ms, walltime since start of marking 242 ms) (average mu = 0.982,
+artifacts/api-server test: <--- Last few GCs --->
+artifacts/api-server test: [3860:0000012233FB8000]    11030 ms: Scavenge 53.8 (92.1) -> 38.5 (98.2) MB, pooled: 13.8 MB, 56.53 / 0.00 ms (average mu = 0.987, current mu = 0.986) allocation failure; 
+artifacts/api-server test: [3860:0000012233FB8000]    12076 ms: Incremental Mark-Compact 66.1 (109.1) -> 30.1 (99.3) MB, pooled: 13.2 MB, 59.16 / 1.47 ms (+ 21.1 ms in 57 steps since start of marking, biggest step 7.1 ms, walltime since start of marking 242 ms) (average mu = 0.982,
+artifacts/api-server test: <--- Last few GCs --->
+artifacts/api-server test: [3860:0000012233FB8000]    11030 ms: Scavenge 53.8 (92.1) -> 38.5 (98.2) MB, pooled: 13.8 MB, 56.53 / 0.00 ms (average mu = 0.987, current mu = 0.986) allocation failure; 
+artifacts/api-server test: [3860:0000012233FB8000]    12076 ms: Incremental Mark-Compact 66.1 (109.1) -> 30.1 (99.3) MB, pooled: 13.2 MB, 59.16 / 1.47 ms (+ 21.1 ms in 57 steps since start of marking, biggest step 7.1 ms, walltime since start of marking 242 ms) (average mu = 0.982,
+artifacts/api-server test: FATAL ERROR: Zone Allocation failed - process out of memory
+artifacts/api-server test: FATAL ERROR: Zone Allocation failed - process out of memory
+artifacts/api-server test: FATAL ERROR: Zone Allocation failed - process out of memory
+artifacts/api-server test: ----- Native stack trace -----
+artifacts/api-server test: ----- Native stack trace -----
+artifacts/api-server test: ----- Native stack trace -----
+artifacts/api-server test:  1: 00007FF60F5690B6 
+artifacts/api-server test:  1: 00007FF60F5690B6 
+artifacts/api-server test:  2: 00007FF60F5694D2 
+artifacts/api-server test:  2: 00007FF60F5694D2 
+artifacts/api-server test:  3: 00007FF60FC29197 
+artifacts/api-server test:  3: 00007FF60FC29197 
+artifacts/api-server test:  4: 00007FF60FC2912A 
+artifacts/api-server test:  4: 00007FF60FC2912A 
+artifacts/api-server test:  5: 00007FF60EF148C1 
+artifacts/api-server test:  6: 00007FF60E2B8182 
+artifacts/api-server test:  7: 00007FF60E41049F 
+artifacts/api-server test:  8: 00007FF60EE1C313 
+artifacts/api-server test:  9: 00007FF60EE1AA33 
+artifacts/api-server test: 10: 00007FF60E40E765 
+artifacts/api-server test:  5: 00007FF60EF148C1 
+artifacts/api-server test: 11: 00007FF60E40DB4C 
+artifacts/api-server test:  6: 00007FF60E31D53A 
+artifacts/api-server test: 12: 00007FF60E40D8B7 
+artifacts/api-server test:  7: 00007FF60E31D34D 
+artifacts/api-server test: 13: 00007FF60E40B64C 
+artifacts/api-server test:  8: 00007FF60ECD5FBD 
+artifacts/api-server test: 14: 00007FF60E40984F 
+artifacts/api-server test:  9: 00007FF60EA3C047 
+artifacts/api-server test: 15: 00007FF60E47A0AB 
+artifacts/api-server test: 10: 00007FF60ECE73DF 
+artifacts/api-server test: 16: 00007FF60E62255A 
+artifacts/api-server test: 11: 00007FF60ECDBD89 
+artifacts/api-server test: 17: 00007FF60E622181 
+artifacts/api-server test: 12: 00007FF60E40934E 
+artifacts/api-server test: 18: 00007FF60E2CF72A 
+artifacts/api-server test: 13: 00007FF60E47A0AB 
+artifacts/api-server test: 19: 00007FF60E7A0FB9 
+artifacts/api-server test: 14: 00007FF60E62255A 
+artifacts/api-server test: 20: 00007FF60E7C2D3D 
+artifacts/api-server test: 15: 00007FF60E622181 
+artifacts/api-server test: 16: 00007FF60E2CF72A 
+artifacts/api-server test: 21: 00007FF60F28D843 
+artifacts/api-server test: 17: 00007FF60E7A0FB9 
+artifacts/api-server test: 18: 00007FF60E7C2D3D 
+artifacts/api-server test: 22: 00007FF8BA20DDA7 
+artifacts/api-server test: 19: 00007FF60F28D843 
+artifacts/api-server test: 23: 00007FF8BB2D9C5C 
+artifacts/api-server test: 20: 00007FF8BA20DDA7 
+artifacts/api-server test: 21: 00007FF8BB2D9C5C 
+artifacts/api-server test: ✖ test\clinic.test.ts (22391.4937ms)
+artifacts/api-server test: #
+artifacts/api-server test: # Fatal process out of memory: Zone
+artifacts/api-server test: #
+artifacts/api-server test: ----- Native stack trace -----
+artifacts/api-server test: <--- Last few GCs --->
+artifacts/api-server test: [5320:0000026A70068000]    11431 ms: Scavenge 55.7 (93.7) -> 40.2 (99.5) MB, pooled: 13.0 MB, 72.59 / 0.00 ms (average mu = 0.988, current mu = 0.992) allocation failure; 
+artifacts/api-server test: [5320:0000026A70068000]    12379 ms: Incremental Mark-Compact 65.4 (108.8) -> 31.4 (101.2) MB, pooled: 12.5 MB, 70.90 / 1.13 ms (+ 31.5 ms in 84 steps since start of marking, biggest step 8.0 ms, walltime since start of marking 107 ms) (average mu = 0.981
+artifacts/api-server test: FATAL ERROR: Zone Allocation failed - process out of memory
+artifacts/api-server test: ----- Native stack trace -----
+artifacts/api-server test:  1: 00007FF60F5690B6 
+artifacts/api-server test:  2: 00007FF60F5694D2 
+artifacts/api-server test:  3: 00007FF60FC29197 
+artifacts/api-server test:  4: 00007FF60FC2912A 
+artifacts/api-server test:  5: 00007FF60EF148C1 
+artifacts/api-server test:  6: 00007FF60E2F9BE0 
+artifacts/api-server test:  7: 00007FF60E2F930C 
+artifacts/api-server test:  8: 00007FF60ECB5315 
+artifacts/api-server test:  9: 00007FF60ECB5EF2 
+artifacts/api-server test: 10: 00007FF60ECB5938 
+artifacts/api-server test: 11: 00007FF60E2FA5C0 
+artifacts/api-server test: 12: 00007FF60ECBD755 
+artifacts/api-server test: 13: 00007FF60ECBBB7C 
+artifacts/api-server test: 14: 00007FF60ECB5CE3 
+artifacts/api-server test: 15: 00007FF60ECACAF7 
+artifacts/api-server test: 16: 00007FF60ECA4F3C 
+artifacts/api-server test: 17: 00007FF60ECA1C05 
+artifacts/api-server test: 18: 00007FF60EC9CA1D 
+artifacts/api-server test: 19: 00007FF60E2F3C5B 
+artifacts/api-server test: 20: 00007FF60E2F22DC 
+artifacts/api-server test: 21: 00007FF60E2EEAA9 
+artifacts/api-server test: 22: 00007FF60E2EDDEE 
+artifacts/api-server test: 23: 00007FF60EC9707E 
+artifacts/api-server test: 24: 00007FF60EC96A02 
+artifacts/api-server test: 25: 0000026A1FE7F43A 
+artifacts/api-server test: ✖ test\health.test.ts (22389.0681ms)
+artifacts/api-server test: <--- Last few GCs --->
+artifacts/api-server test: [22296:0000024931F09000]    12180 ms: Scavenge 71.7 (105.5) -> 55.9 (114.1) MB, pooled: 0.0 MB, 51.77 / 1.22 ms (average mu = 0.981, current mu = 0.984) allocation failure; 
+artifacts/api-server test: <--- Last few GCs --->
+artifacts/api-server test: [22296:0000024931F09000]    12180 ms: Scavenge 71.7 (105.5) -> 55.9 (114.1) MB, pooled: 0.0 MB, 51.77 / 1.22 ms (average mu = 0.981, current mu = 0.984) allocation failure; 
+artifacts/api-server test: <--- Last few GCs --->
+artifacts/api-server test: [22296:0000024931F09000]    12180 ms: Scavenge 71.7 (105.5) -> 55.9 (114.1) MB, pooled: 0.0 MB, 51.77 / 1.22 ms (average mu = 0.981, current mu = 0.984) allocation failure; 
+artifacts/api-server test: FATAL ERROR: Zone Allocation failed - process out of memory
+artifacts/api-server test: FATAL ERROR: Zone Allocation failed - process out of memory
+artifacts/api-server test: FATAL ERROR: Zone Allocation failed - process out of memory
+artifacts/api-server test: ----- Native stack trace -----
+artifacts/api-server test: ----- Native stack trace -----
+artifacts/api-server test: ----- Native stack trace -----
+artifacts/api-server test:  1: 00007FF60F5690B6 
+artifacts/api-server test:  2: 00007FF60F5694D2 
+artifacts/api-server test:  1: 00007FF60F5690B6 
+artifacts/api-server test:  3: 00007FF60FC29197 
+artifacts/api-server test:  2: 00007FF60F5694D2 
+artifacts/api-server test:  4: 00007FF60FC2912A 
+artifacts/api-server test:  5: 00007FF60EF148C1 
+artifacts/api-server test:  6: 00007FF60E2BF420 
+artifacts/api-server test:  7: 00007FF60EEEFE9E 
+artifacts/api-server test:  8: 00007FF60E40B0E8 
+artifacts/api-server test:  3: 00007FF60FC29197 
+artifacts/api-server test:  4: 00007FF60FC2912A 
+artifacts/api-server test:  5: 00007FF60EF148C1 
+artifacts/api-server test:  6: 00007FF60EA3D007 
+artifacts/api-server test:  7: 00007FF60EA3CFE2 
+artifacts/api-server test:  9: 00007FF60E40AE4F 
+artifacts/api-server test:  8: 00007FF60EA3CFE2 
+artifacts/api-server test:  9: 00007FF60EA3CFE2 
+artifacts/api-server test: 10: 00007FF60E409569 
+artifacts/api-server test: 10: 00007FF60EA3CFD0 
+artifacts/api-server test: 11: 00007FF60E47A0AB 
+artifacts/api-server test: 11: 00007FF60EB09ECB 
+artifacts/api-server test: 12: 00007FF60E62255A 
+artifacts/api-server test: 13: 00007FF60E622181 
+artifacts/api-server test: 14: 00007FF60E2CF72A 
+artifacts/api-server test: 12: 00007FF60E9D4A94 
+artifacts/api-server test: 15: 00007FF60E7A0FB9 
+artifacts/api-server test: 13: 00007FF60E223908 
+artifacts/api-server test: 16: 00007FF60E7C2D3D 
+artifacts/api-server test: 14: 00007FF60E222594 
+artifacts/api-server test: 17: 00007FF60F28D843 
+artifacts/api-server test: 15: 00007FF60E9AF131 
+artifacts/api-server test: 18: 00007FF8BA20DDA7 
+artifacts/api-server test: 16: 00007FF60E9FBBDB 
+artifacts/api-server test: 19: 00007FF8BB2D9C5C 
+artifacts/api-server test: 17: 00007FF60E9ADC70 
+artifacts/api-server test: 18: 00007FF60E2161A7 
+artifacts/api-server test: 19: 00007FF60E9A12E4 
+artifacts/api-server test: 20: 00007FF60E211056 
+artifacts/api-server test: 21: 00007FF60E47A0AB 
+artifacts/api-server test: 22: 00007FF60E47988A 
+artifacts/api-server test: 23: 00007FF60E2CF72A 
+artifacts/api-server test: 24: 00007FF60E7A0FB9 
+artifacts/api-server test: 25: 00007FF60E7C2D3D 
+artifacts/api-server test: 26: 00007FF60F28D843 
+artifacts/api-server test: 27: 00007FF8BA20DDA7 
+artifacts/api-server test: 28: 00007FF8BB2D9C5C 
+artifacts/api-server test: ✖ test\journey.test.ts (22381.4198ms)
+artifacts/api-server test: ✖ test\library.test.ts (23055.5631ms)
+artifacts/api-server test: ✔ a free port starts normally (350.213ms)
+artifacts/api-server test: ✔ a busy port is reported clearly instead of looking like a start (85.9583ms)
+artifacts/api-server test: ✔ a second holder is refused while the first process lives; a dead holder's lock is replaced; release removes it (1424.4957ms)
+artifacts/api-server test: Start-up step failed: database update (migrations). DrizzleQueryError: Failed query: CREATE SCHEMA IF NOT EXISTS "drizzle"
+artifacts/api-server test: params: 
+artifacts/api-server test:     at PglitePreparedQuery.queryWithCache (D:\dev\kynex-anatomy-qa\node_modules\.pnpm\drizzle-orm@0.45.4_@electri_3057280eee64717b69fdd74798ffb3f3\node_modules\src\pg-core\session.ts:73:11)
+artifacts/api-server test:     at async PgDialect.migrate (D:\dev\kynex-anatomy-qa\node_modules\.pnpm\drizzle-orm@0.45.4_@electri_3057280eee64717b69fdd74798ffb3f3\node_modules\src\pg-core\dialect.ts:85:3)
+artifacts/api-server test:     at async Module.migrate (D:\dev\kynex-anatomy-qa\node_modules\.pnpm\drizzle-orm@0.45.4_@electri_3057280eee64717b69fdd74798ffb3f3\node_modules\src\pglite\migrator.ts:10:2)
+artifacts/api-server test:     at async <anonymous> (D:\dev\kynex-anatomy-qa\artifacts\api-server\src\setup.ts:28:5)
+artifacts/api-server test:     at async step (D:\dev\kynex-anatomy-qa\artifacts\api-server\src\setup.ts:19:7)
+artifacts/api-server test:     at async prepareDatabase (D:\dev\kynex-anatomy-qa\artifacts\api-server\src\setup.ts:26:3)
+artifacts/api-server test:     at async TestContext.<anonymous> (D:\dev\kynex-anatomy-qa\artifacts\api-server\test\onboarding.test.ts:24:3)
+artifacts/api-server test:     at async TestHook.run (node:internal/test_runner/test:1409:7) {
+artifacts/api-server test:   query: 'CREATE SCHEMA IF NOT EXISTS "drizzle"',
+artifacts/api-server test:   params: [],
+artifacts/api-server test:   cause: RuntimeError: Aborted(). Build with -sASSERTIONS for more info.
+artifacts/api-server test:       at abort (D:\dev\kynex-anatomy-qa\node_modules\.pnpm\@electric-sql+pglite@0.3.16\node_modules\@electric-sql\pglite\dist\index.js:1:79379)
+artifacts/api-server test:       at __abort_js (D:\dev\kynex-anatomy-qa\node_modules\.pnpm\@electric-sql+pglite@0.3.16\node_modules\@electric-sql\pglite\dist\index.js:2:63229)
+artifacts/api-server test:       at wasm://wasm/021d3ac6:wasm-function[11084]:0x5b015a
+artifacts/api-server test:       at wasm://wasm/021d3ac6:wasm-function[9513]:0x50b61b
+artifacts/api-server test:       at wasm://wasm/021d3ac6:wasm-function[9509]:0x508b2d
+artifacts/api-server test:       at wasm://wasm/021d3ac6:wasm-function[5196]:0x38d5b2
+artifacts/api-server test:       at wasm://wasm/021d3ac6:wasm-function[5207]:0x3933e4
+artifacts/api-server test:       at wasm://wasm/021d3ac6:wasm-function[182]:0x6b24a
+artifacts/api-server test:       at Object.Module._pgl_initdb (D:\dev\kynex-anatomy-qa\node_modules\.pnpm\@electric-sql+pglite@0.3.16\node_modules\@electric-sql\pglite\dist\index.js:3:25451)
+artifacts/api-server test:       at L.Ve (D:\dev\kynex-anatomy-qa\node_modules\.pnpm\@electric-sql+pglite@0.3.16\node_modules\@electric-sql\pglite\dist\index.js:3:225866)
+artifacts/api-server test: }
+artifacts/api-server test: Start-up step failed: exercise library. DrizzleQueryError: Failed query: insert into "exercises" ("id", "slug", "region", "position", "view", "kind", "laterality", "content", "calibration", "video_status", "created_at", "updated_at") values (default, $1, $2, $3, $4, $5, $6, $7, $8, default, default, default), (default, $9, $10, $11, $12, $13, $14, $15, $16, default, default, default), (default, $17, $18, $19, $20, $21, $22, $23, $24, default, default, default), (default, $25, $26, $27, $28, $29, $30, $31, $32, default, default, default), (default, $33, $34, $35, $36, $37, $38, $39, $40, default, default, default), (default, $41, $42, $43, $44, $45, $46, $47, $48, default, default, default), (default, $49, $50, $51, $52, $53, $54, $55, $56, default, default, default), (default, $57, $58, $59, $60, $61, $62, $63, $64, default, default, default), (default, $65, $66, $67, $68, $69, $70, $71, $72, default, default, default), (default, $73, $74, $75, $76, $77, $78, $79, $80, default, default, default), (default, $81, $82, $83, $84, $85, $86, $87, $88, default, default, default), (default, $89, $90, $91, $92, $93, $94, $95, $96, default, default, default), (default, $97, $98, $99, $100, $101, $102, $103, $104, default, default, default), (default, $105, $106, $107, $108, $109, $110, $111, $112, default, default, default), (default, $113, $114, $115, $116, $117, $118, $119, $120, default, default, default), (default, $121, $122, $123, $124, $125, $126, $127, $128, default, default, default), (default, $129, $130, $131, $132, $133, $134, $135, $136, default, default, default), (default, $137, $138, $139, $140, $141, $142, $143, $144, default, default, default), (default, $145, $146, $147, $148, $149, $150, $151, $152, default, default, default), (default, $153, $154, $155, $156, $157, $158, $159, $160, default, default, default), (default, $161, $162, $163, $164, $165, $166, $167, $168, default, default, default), (default, $169, $170, $171, $172, $173, $174, $175, $176, default, default, default), (default, $177, $178, $179, $180, $181, $182, $183, $184, default, default, default), (default, $185, $186, $187, $188, $189, $190, $191, $192, default, default, default), (default, $193, $194, $195, $196, $197, $198, $199, $200, default, default, default) on conflict ("slug") do update set "region" = excluded.region, "position" = excluded.position, "view" = excluded.view, "kind" = excluded.kind, "laterality" = excluded.laterality, "content" = excluded.content, "calibration" = excluded.calibration, "updated_at" = case when "exercises"."content" is distinct from excluded.content
+artifacts/api-server test:           or "exercises"."calibration" is distinct from excluded.calibration then now() else "exercises"."updated_at" end
+artifacts/api-server test: params: neck-rotation,neck,seated,front,reps,alternating,{"name":{"en":"Neck rotation","hi":"गर्दन घुमाना"},"summary":{"en":"Turn your head slowly to look over each shoulder.","hi":"धीरे-धीरे सिर घुमाकर दोनों कंधों के ऊपर देखिए।"},"setup":{"en":"Sit upright facing the camera, shoulders relaxed.","hi":"कैमरे की ओर मुँह करके सीधे बैठिए, कंधे ढीले रखिए।"},"steps":[{"en":"Look straight ahead and hold still for a moment.","hi":"सीधे सामने देखिए और एक पल स्थिर रहिए।"},{"en":"Slowly turn your head to the left as far as is comfortable.","hi":"धीरे-धीरे सिर बाईं ओर जितना आराम से हो उतना घुमाइए।"},{"en":"Return to centre, then turn to the right.","hi":"बीच में लौटिए, फिर दाईं ओर घुमाइए।"}],"precautions":[{"en":"Stop if you feel dizziness, tingling or arm pain.","hi":"चक्कर, झनझनाहट या बाँह में दर्द हो तो रुक जाइए।"}],"tags":["neck-pain","posture","mobility"],"dose":{"sets":2,"reps":8,"restSeconds":30}},draft,neck-side-bend,neck,seated,front,reps,alternating,{"name":{"en":"Neck side bend","hi":"गर्दन बगल में झुकाना"},"summary":{"en":"Tilt your ear toward each shoulder.","hi":"कान को बारी-बारी से कंधे की ओर झुकाइए।"},"setup":{"en":"Sit upright facing the camera.","hi":"कैमरे की ओर मुँह करके सीधे बैठिए।"},"steps":[{"en":"Look straight ahead.","hi":"सीधे सामने देखिए।"},{"en":"Tilt your left ear toward your left shoulder without lifting the shoulder.","hi":"बायाँ कान बाएँ कंधे की ओर झुकाइए, कंधा ऊपर मत उठाइए।"},{"en":"Return to centre and repeat on the right.","hi":"बीच में लौटकर दाईं ओर दोहराइए।"}],"precautions":[{"en":"Move gently; stop if pain spreads into the arm.","hi":"धीरे चलिए; दर्द बाँह में फैले तो रुकिए।"}],"tags":["neck-pain","posture","mobility"],"dose":{"sets":2,"reps":8,"restSeconds":30}},draft,chin-tuck,neck,seated,side,reps,bilateral,{"name":{"en":"Chin tuck","hi":"ठुड्डी अंदर करना"},"summary":{"en":"Glide your head straight back to make a double chin.","hi":"सिर को सीधा पीछे खिसकाकर डबल-चिन बनाइए।"},"setup":{"en":"Sit upright side-on to the camera.","hi":"कैमरे की ओर बगल से सीधे बैठिए।"},"steps":[{"en":"Keep your eyes level.","hi":"आँखें सीधी रखिए।"},{"en":"Slide your chin straight back, hold for 2 seconds.","hi":"ठुड्डी को सीधा पीछे खिसकाइए, 2 सेकंड रुकिए।"},{"en":"Relax forward and repeat.","hi":"आराम से आगे आइए और दोहराइए।"}],"precautions":[{"en":"This should feel like a stretch, not pain.","hi":"खिंचाव महसूस होना चाहिए, दर्द नहीं।"}],"tags":["neck-pain","posture","text-neck"],"dose":{"sets":2,"reps":10,"restSeconds":30}},draft,shoulder-flexion,shoulder,standing,side,reps,unilateral,{"name":{"en":"Shoulder flexion (front raise)","hi":"कंधा आगे उठाना"},"summary":{"en":"Raise your straight arm forward and up overhead.","hi":"सीधी बाँह को आगे से ऊपर सिर तक उठाइए।"},"setup":{"en":"Stand side-on to the camera with the working arm nearest the camera.","hi":"कैमरे की ओर बगल से खड़े होइए, काम करने वाली बाँह कैमरे के पास रहे।"},"steps":[{"en":"Arm by your side, thumb pointing forward.","hi":"बाँह बगल में, अँगूठा आगे की ओर।"},{"en":"Raise the arm forward and up as high as is comfortable.","hi":"बाँह को आगे से जितना आराम से हो ऊपर उठाइए।"},{"en":"Lower slowly.","hi":"धीरे-धीरे नीचे लाइए।"}],"precautions":[{"en":"Stop before any sharp pain in the shoulder.","hi":"कंधे में तेज़ दर्द से पहले रुक जाइए।"}],"tags":["shoulder","mobility","posture"],"dose":{"sets":2,"reps":10,"restSeconds":45}},draft,shoulder-abduction,shoulder,standing,front,reps,alternating,{"name":{"en":"Shoulder abduction (side raise)","hi":"कंधा बगल से उठाना"},"summary":{"en":"Raise your straight arms out to the side.","hi":"सीधी बाँहों को बगल से ऊपर उठाइए।"},"setup":{"en":"Stand facing the camera, arms by your sides.","hi":"कैमरे की ओर मुँह करके खड़े होइए, बाँहें बगल में।"},"steps":[{"en":"Raise one or both arms out to the side, palms forward.","hi":"एक या दोनों बाँहें बगल से उठाइए, हथेलियाँ आगे।"},{"en":"Go as high as is comfortable.","hi":"जितना आराम से हो उतना ऊपर ले जाइए।"},{"en":"Lower slowly.","hi":"धीरे-धीरे नीचे लाइए।"}],"precautions":[{"en":"Avoid shrugging; stop if there is a painful catch.","hi":"कंधे उचकाइए मत; अटकने वाला दर्द हो तो रुकिए।"}],"tags":["shoulder","mobility"],"dose":{"sets":2,"reps":10,"restSeconds":45}},draft,elbow-flexion,elbow,standing,front,reps,alternating,{"name":{"en":"Elbow curl","hi":"कोहनी मोड़ना"},"summary":{"en":"Bend your elbow to bring the hand to the shoulder.","hi":"कोहनी मोड़कर हाथ को कंधे तक लाइए।"},"setup":{"en":"Stand facing the camera, elbows by your sides. A light water bottle is fine.","hi":"कैमरे की ओर मुँह करके खड़े होइए, कोहनियाँ बगल में। हल्की पानी की बोतल ले सकते हैं।"},"steps":[{"en":"Keep your upper arm still.","hi":"ऊपरी बाँह स्थिर रखिए।"},{"en":"Bend the elbow fully, then lower slowly.","hi":"कोहनी पूरी मोड़िए, फिर धीरे से सीधी कीजिए।"}],"precautions":[{"en":"Use a weight only if your clinician approved it.","hi":"वज़न तभी लीजिए जब डॉक्टर ने अनुमति दी हो।"}],"tags":["strength","upper-limb"],"dose":{"sets":2,"reps":12,"restSeconds":45}},draft,shoulder-shrug,shoulder,standing,front,reps,bilateral,{"name":{"en":"Shoulder shrug","hi":"कंधे उचकाना"},"summary":{"en":"Lift both shoulders toward your ears, hold, and relax.","hi":"दोनों कंधे कानों की ओर उठाइए, रुकिए, फिर ढीले छोड़िए।"},"setup":{"en":"Stand or sit facing the camera, arms relaxed.","hi":"कैमरे की ओर मुँह करके खड़े या बैठिए, बाँहें ढीली।"},"steps":[{"en":"Lift both shoulders straight up.","hi":"दोनों कंधे सीधे ऊपर उठाइए।"},{"en":"Hold for a second, then let them drop slowly.","hi":"एक सेकंड रुकिए, फिर धीरे से नीचे छोड़िए।"}],"precautions":[{"en":"Keep your neck relaxed.","hi":"गर्दन ढीली रखिए।"}],"tags":["neck-pain","posture","tension"],"dose":{"sets":2,"reps":12,"restSeconds":30}},draft,forward-bend,spine,standing,side,reps,bilateral,{"name":{"en":"Standing forward bend (toe reach)","hi":"खड़े होकर आगे झुकना"},"summary":{"en":"Bend forward from the hips and reach toward your toes. Kynex measures how close your fingertips get to the floor.","hi":"कूल्हों से आगे झुककर पैरों की उँगलियों की ओर पहुँचिए। Kynex मापता है कि उँगलियाँ ज़मीन के कितने पास पहुँचीं।"},"setup":{"en":"Stand side-on to the camera, feet hip-width apart. Your whole body must be visible.","hi":"कैमरे की ओर बगल से खड़े होइए, पैर कूल्हे जितनी दूरी पर। पूरा शरीर दिखना चाहिए।"},"steps":[{"en":"Stand tall with arms by your sides.","hi":"सीधे खड़े होइए, बाँहें बगल में।"},{"en":"Slowly bend forward and let your hands reach toward your toes.","hi":"धीरे-धीरे आगे झुकिए और हाथों को पैरों की ओर ले जाइए।"},{"en":"Pause at your comfortable limit, then roll back up slowly.","hi":"आराम की सीमा पर रुकिए, फिर धीरे से ऊपर आइए।"}],"precautions":[{"en":"Stop if pain travels down your leg or you feel numbness.","hi":"दर्द पैर में नीचे जाए या सुन्नपन लगे तो रुक जाइए।"},{"en":"Do not bounce.","hi":"झटके मत दीजिए।"}],"tags":["back-pain","sciatica","hamstring","mobility","assessment"],"dose":{"sets":2,"reps":6,"restSeconds":45}},draft,side-bend,spine,standing,front,reps,alternating,{"name":{"en":"Standing side bend","hi":"खड़े होकर बगल में झुकना"},"summary":{"en":"Slide your hand down the side of your leg to bend sideways.","hi":"हाथ को पैर के किनारे नीचे सरकाते हुए बगल में झुकिए।"},"setup":{"en":"Stand facing the camera, feet hip-width apart.","hi":"कैमरे की ओर मुँह करके खड़े होइए, पैर कूल्हे जितनी दूरी पर।"},"steps":[{"en":"Stand tall and still for a moment.","hi":"सीधे खड़े होकर एक पल स्थिर रहिए।"},{"en":"Bend to the left, sliding your hand down your thigh.","hi":"बाईं ओर झुकिए, हाथ जाँघ पर नीचे सरकाइए।"},{"en":"Return to upright and bend to the right.","hi":"सीधे लौटिए और दाईं ओर झुकिए।"}],"precautions":[{"en":"Bend straight to the side, not forward.","hi":"सीधा बगल में झुकिए, आगे नहीं।"}],"tags":["back-pain","mobility","scoliosis"],"dose":{"sets":2,"reps":8,"restSeconds":30}},draft,trunk-rotation,spine,standing,front,reps,alternating,{"name":{"en":"Standing trunk rotation","hi":"खड़े होकर धड़ घुमाना"},"summary":{"en":"Cross your arms on your chest and turn your upper body side to side.","hi":"बाँहें छाती पर क्रॉस करके ऊपरी शरीर को दोनों ओर घुमाइए।"},"setup":{"en":"Stand facing the camera, arms crossed over your chest.","hi":"कैमरे की ओर मुँह करके खड़े होइए, बाँहें छाती पर क्रॉस।"},"steps":[{"en":"Keep your hips facing the camera.","hi":"कूल्हे कैमरे की ओर रखिए।"},{"en":"Turn your shoulders to one side, then the other.","hi":"कंधों को एक ओर घुमाइए, फिर दूसरी ओर।"}],"precautions":[{"en":"Move slowly and within a pain-free range.","hi":"धीरे और बिना दर्द की सीमा में चलिए।"}],"tags":["back-pain","mobility","thoracic"],"dose":{"sets":2,"reps":8,"restSeconds":30}},draft,back-extension,spine,standing,side,reps,bilateral,{"name":{"en":"Standing back extension","hi":"खड़े होकर पीछे झुकना"},"summary":{"en":"Hands on your lower back, gently lean backwards.","hi":"हाथ कमर पर रखकर धीरे से पीछे झुकिए।"},"setup":{"en":"Stand side-on to the camera, hands on your lower back.","hi":"कैमरे की ओर बगल से खड़े होइए, हाथ कमर पर।"},"steps":[{"en":"Stand tall and still for a moment.","hi":"सीधे खड़े होकर एक पल स्थिर रहिए।"},{"en":"Lean back from the waist, supporting with your hands.","hi":"हाथों के सहारे कमर से पीछे झुकिए।"},{"en":"Return to upright.","hi":"सीधे लौटिए।"}],"precautions":[{"en":"Stop if leg pain increases or spreads.","hi":"पैर का दर्द बढ़े या फैले तो रुकिए।"}],"tags":["back-pain","disc","posture","mckenzie"],"dose":{"sets":2,"reps":10,"restSeconds":30}},draft,bird-dog,core,quadruped,side,reps,alternating,{"name":{"en":"Bird dog","hi":"बर्ड डॉग"},"summary":{"en":"On hands and knees, reach one arm forward and the opposite leg back.","hi":"हाथों और घुटनों के बल, एक बाँह आगे और विपरीत पैर पीछे फैलाइए।"},"setup":{"en":"Get on hands and knees side-on to the camera, back flat.","hi":"कैमरे की ओर बगल से हाथों-घुटनों के बल आइए, पीठ सीधी।"},"steps":[{"en":"Brace your stomach gently.","hi":"पेट को हल्का कसिए।"},{"en":"Reach your right arm forward and left leg back. Hold 2 seconds.","hi":"दाईं बाँह आगे और बायाँ पैर पीछे फैलाइए। 2 सेकंड रुकिए।"},{"en":"Return and switch sides.","hi":"वापस आइए और बदलिए।"}],"precautions":[{"en":"Keep your back flat; don't let your hips rotate.","hi":"पीठ सीधी रखिए; कूल्हे घूमने न दें।"}],"tags":["back-pain","core","stability"],"dose":{"sets":2,"reps":6,"restSeconds":45}},draft,glute-bridge,hip,supine,side,reps,bilateral,{"name":{"en":"Glute bridge","hi":"ग्लूट ब्रिज"},"summary":{"en":"Lying on your back with knees bent, lift your hips.","hi":"पीठ के बल लेटकर घुटने मोड़िए और कूल्हे ऊपर उठाइए।"},"setup":{"en":"Lie on your back side-on to the camera, knees bent, feet flat.","hi":"कैमरे की ओर बगल से पीठ के बल लेटिए, घुटने मुड़े, पैर ज़मीन पर।"},"steps":[{"en":"Squeeze your buttocks and lift your hips until body is in a line from shoulders to knees.","hi":"नितंब कसकर कूल्हे उठाइए जब तक कंधों से घुटनों तक सीधी रेखा न बने।"},{"en":"Hold for 2 seconds, then lower slowly.","hi":"2 सेकंड रुकिए, फिर धीरे से नीचे आइए।"}],"precautions":[{"en":"Don't over-arch your lower back.","hi":"कमर को ज़्यादा मत मोड़िए।"}],"tags":["back-pain","glutes","strength"],"dose":{"sets":2,"reps":10,"restSeconds":45}},draft,straight-leg-raise,hip,supine,side,reps,unilateral,{"name":{"en":"Straight leg raise","hi":"सीधा पैर उठाना"},"summary":{"en":"Lying on your back, lift one straight leg.","hi":"पीठ के बल लेटकर एक सीधा पैर उठाइए।"},"setup":{"en":"Lie on your back side-on to the camera, working leg nearest the camera. Bend the other knee.","hi":"कैमरे की ओर बगल से पीठ के बल लेटिए, काम करने वाला पैर कैमरे के पास। दूसरा घुटना मोड़िए।"},"steps":[{"en":"Tighten the thigh of the straight leg.","hi":"सीधे पैर की जाँघ कसिए।"},{"en":"Lift the leg slowly to the height of the other knee or as comfortable.","hi":"पैर को धीरे-धीरे दूसरे घुटने की ऊँचाई तक उठाइए।"},{"en":"Lower slowly.","hi":"धीरे से नीचे लाइए।"}],"precautions":[{"en":"Stop if you feel shooting pain down the leg.","hi":"पैर में तेज़ चुभने वाला दर्द हो तो रुकिए।"}],"tags":["sciatica","back-pain","knee","strength","assessment"],"dose":{"sets":2,"reps":10,"restSeconds":45}},draft,sit-to-stand,knee,seated,side,reps,bilateral,{"name":{"en":"Sit to stand","hi":"बैठकर खड़े होना"},"summary":{"en":"Stand up from a chair and sit back down with control.","hi":"कुर्सी से खड़े होइए और नियंत्रण से वापस बैठिए।"},"setup":{"en":"Sit on a firm chair side-on to the camera, feet flat, arms crossed.","hi":"मज़बूत कुर्सी पर कैमरे की ओर बगल से बैठिए, पैर ज़मीन पर, बाँहें क्रॉस।"},"steps":[{"en":"Lean forward slightly and stand up fully.","hi":"थोड़ा आगे झुककर पूरा खड़े होइए।"},{"en":"Sit back down slowly.","hi":"धीरे-धीरे वापस बैठिए।"}],"precautions":[{"en":"Use a stable chair against a wall. Keep a support nearby if your balance is poor.","hi":"दीवार से सटी स्थिर कुर्सी लीजिए। संतुलन कमज़ोर हो तो पास में सहारा रखिए।"}],"tags":["strength","function","elderly","assessment"],"dose":{"sets":2,"reps":10,"restSeconds":60}},draft,squat,knee,standing,front,reps,bilateral,{"name":{"en":"Squat","hi":"स्क्वाट"},"summary":{"en":"Bend your knees and hips as if sitting back into a chair.","hi":"घुटने और कूल्हे मोड़िए जैसे कुर्सी पर पीछे बैठ रहे हों।"},"setup":{"en":"Stand facing the camera, feet shoulder-width apart.","hi":"कैमरे की ओर मुँह करके खड़े होइए, पैर कंधे जितनी दूरी पर।"},"steps":[{"en":"Push your hips back and bend your knees.","hi":"कूल्हे पीछे धकेलिए और घुटने मोड़िए।"},{"en":"Keep your knees in line with your toes.","hi":"घुटने पैरों की उँगलियों की सीध में रखिए।"},{"en":"Stand back up.","hi":"वापस खड़े होइए।"}],"precautions":[{"en":"Only go as low as is pain-free.","hi":"केवल उतना नीचे जाइए जितना बिना दर्द हो।"}],"tags":["strength","knee","hip"],"dose":{"sets":3,"reps":10,"restSeconds":60}},draft,hip-abduction,hip,standing,front,reps,alternating,{"name":{"en":"Standing hip abduction","hi":"खड़े होकर पैर बगल में उठाना"},"summary":{"en":"Lift one straight leg out to the side.","hi":"एक सीधा पैर बगल में उठाइए।"},"setup":{"en":"Stand facing the camera, holding a chair for balance if needed.","hi":"कैमरे की ओर मुँह करके खड़े होइए, ज़रूरत हो तो संतुलन के लिए कुर्सी पकड़िए।"},"steps":[{"en":"Keep your body upright and toes pointing forward.","hi":"शरीर सीधा और पैरों की उँगलियाँ आगे रखिए।"},{"en":"Lift the leg out to the side, then lower with control.","hi":"पैर बगल में उठाइए, फिर नियंत्रण से नीचे लाइए।"}],"precautions":[{"en":"Hold a support if your balance is unsteady.","hi":"संतुलन अस्थिर हो तो सहारा पकड़िए।"}],"tags":["hip","glutes","balance","strength"],"dose":{"sets":2,"reps":10,"restSeconds":45}},draft,marching,hip,standing,front,reps,alternating,{"name":{"en":"Standing march (hip flexion)","hi":"खड़े होकर कदमताल"},"summary":{"en":"March on the spot, lifting each knee toward hip height.","hi":"एक ही जगह कदमताल कीजिए, हर घुटना कूल्हे की ऊँचाई तक उठाइए।"},"setup":{"en":"Stand facing the camera, near a support.","hi":"कैमरे की ओर मुँह करके सहारे के पास खड़े होइए।"},"steps":[{"en":"Lift one knee up, then lower it.","hi":"एक घुटना ऊपर उठाइए, फिर नीचे लाइए।"},{"en":"Alternate legs at a steady pace.","hi":"बारी-बारी से पैर बदलते रहिए।"}],"precautions":[{"en":"Keep a chair nearby for balance.","hi":"संतुलन के लिए पास में कुर्सी रखिए।"}],"tags":["hip","balance","elderly","warm-up"],"dose":{"sets":2,"reps":20,"restSeconds":30}},draft,hip-extension,hip,standing,side,reps,unilateral,{"name":{"en":"Standing hip extension","hi":"खड़े होकर पैर पीछे ले जाना"},"summary":{"en":"Holding a chair, move one straight leg backwards.","hi":"कुर्सी पकड़कर एक सीधा पैर पीछे ले जाइए।"},"setup":{"en":"Stand side-on to the camera, holding a chair, working leg nearest the camera.","hi":"कैमरे की ओर बगल से कुर्सी पकड़कर खड़े होइए, काम करने वाला पैर कैमरे के पास।"},"steps":[{"en":"Keep your chest up and back still.","hi":"छाती ऊपर और पीठ स्थिर रखिए।"},{"en":"Move the straight leg backwards, squeezing your buttock.","hi":"सीधे पैर को पीछे ले जाइए, नितंब कसिए।"},{"en":"Return slowly.","hi":"धीरे से वापस लाइए।"}],"precautions":[{"en":"Don't arch your lower back to get more range.","hi":"ज़्यादा रेंज के लिए कमर मत मोड़िए।"}],"tags":["hip","glutes","back-pain"],"dose":{"sets":2,"reps":10,"restSeconds":45}},draft,forward-lunge,knee,standing,side,reps,alternating,{"name":{"en":"Forward lunge","hi":"आगे लंज"},"summary":{"en":"Step forward and lower your back knee toward the floor.","hi":"आगे कदम रखिए और पिछला घुटना ज़मीन की ओर नीचे लाइए।"},"setup":{"en":"Stand side-on to the camera with space in front of you.","hi":"कैमरे की ओर बगल से खड़े होइए, आगे जगह हो।"},"steps":[{"en":"Step forward with one leg.","hi":"एक पैर आगे बढ़ाइए।"},{"en":"Bend both knees, keeping your chest up.","hi":"दोनों घुटने मोड़िए, छाती ऊपर रखिए।"},{"en":"Push back to standing and switch legs.","hi":"वापस खड़े होइए और पैर बदलिए।"}],"precautions":[{"en":"Use a support if balance is a concern.","hi":"संतुलन की चिंता हो तो सहारा लीजिए।"}],"tags":["strength","knee","hip","balance"],"dose":{"sets":2,"reps":8,"restSeconds":60}},draft,calf-raise,ankle,standing,side,reps,bilateral,{"name":{"en":"Calf raise","hi":"एड़ी उठाना"},"summary":{"en":"Rise up onto your toes and lower slowly.","hi":"पंजों पर ऊपर उठिए और धीरे से नीचे आइए।"},"setup":{"en":"Stand side-on to the camera, holding a support lightly.","hi":"कैमरे की ओर बगल से खड़े होइए, हल्का सहारा पकड़िए।"},"steps":[{"en":"Stand still for a moment.","hi":"एक पल स्थिर खड़े रहिए।"},{"en":"Rise up onto the balls of your feet, hold for a second.","hi":"पंजों पर ऊपर उठिए, एक सेकंड रुकिए।"},{"en":"Lower slowly.","hi":"धीरे से नीचे आइए।"}],"precautions":[{"en":"Keep a support nearby.","hi":"पास में सहारा रखिए।"}],"tags":["ankle","balance","elderly","strength"],"dose":{"sets":2,"reps":15,"restSeconds":45}},draft,seated-knee-extension,knee,seated,side,reps,unilateral,{"name":{"en":"Seated knee extension","hi":"बैठकर घुटना सीधा करना"},"summary":{"en":"Sitting on a chair, straighten one knee and hold.","hi":"कुर्सी पर बैठकर एक घुटना सीधा करके रोकिए।"},"setup":{"en":"Sit side-on to the camera, working leg nearest the camera.","hi":"कैमरे की ओर बगल से बैठिए, काम करने वाला पैर कैमरे के पास।"},"steps":[{"en":"Sit tall with your back against the chair.","hi":"कुर्सी से पीठ टिकाकर सीधे बैठिए।"},{"en":"Straighten your knee fully and hold for 2 seconds.","hi":"घुटना पूरा सीधा करके 2 सेकंड रोकिए।"},{"en":"Lower slowly.","hi":"धीरे से नीचे लाइए।"}],"precautions":[{"en":"Move within a comfortable range.","hi":"आरामदायक सीमा में चलिए।"}],"tags":["knee","osteoarthritis","elderly","strength"],"dose":{"sets":2,"reps":10,"restSeconds":45}},draft,hamstring-curl,knee,standing,side,reps,unilateral,{"name":{"en":"Standing hamstring curl","hi":"खड़े होकर घुटना पीछे मोड़ना"},"summary":{"en":"Holding a chair, bend one knee to bring your heel toward your buttock.","hi":"कुर्सी पकड़कर एक घुटना मोड़िए और एड़ी को नितंब की ओर लाइए।"},"setup":{"en":"Stand side-on to the camera holding a chair, working leg nearest the camera.","hi":"कैमरे की ओर बगल से कुर्सी पकड़कर खड़े होइए, काम करने वाला पैर कैमरे के पास।"},"steps":[{"en":"Keep your thighs together.","hi":"जाँघें साथ रखिए।"},{"en":"Bend the knee as far as is comfortable.","hi":"घुटना जितना आराम से हो मोड़िए।"},{"en":"Lower slowly.","hi":"धीरे से नीचे लाइए।"}],"precautions":[{"en":"Keep a support for balance.","hi":"संतुलन के लिए सहारा रखिए।"}],"tags":["knee","hamstring","strength"],"dose":{"sets":2,"reps":10,"restSeconds":45}},draft,single-leg-stance,balance,standing,front,timed-balance,unilateral,{"name":{"en":"Single-leg balance","hi":"एक पैर पर संतुलन"},"summary":{"en":"Stand on one leg for as long as you safely can.","hi":"जितनी देर सुरक्षित रूप से हो सके एक पैर पर खड़े रहिए।"},"setup":{"en":"Stand facing the camera next to a wall or sturdy chair.","hi":"दीवार या मज़बूत कुर्सी के पास कैमरे की ओर मुँह करके खड़े होइए।"},"steps":[{"en":"Lift one foot a few centimetres off the floor.","hi":"एक पैर ज़मीन से कुछ सेंटीमीटर ऊपर उठाइए।"},{"en":"Hold steady, eyes looking ahead.","hi":"सामने देखते हुए स्थिर रहिए।"}],"precautions":[{"en":"Always have a support within reach. Do not do this if you have had recent falls without clinician approval.","hi":"हमेशा सहारा पहुँच में रखिए। हाल में गिरे हों तो डॉक्टर की अनुमति के बिना यह मत कीजिए।"}],"tags":["balance","elderly","falls-prevention","assessment"],"dose":{"sets":2,"holdSeconds":30,"restSeconds":30}},draft,plank,core,prone,side,hold,bilateral,{"name":{"en":"Forearm plank","hi":"प्लैंक"},"summary":{"en":"Hold your body in a straight line on forearms and toes (or knees).","hi":"कोहनियों और पंजों (या घुटनों) पर शरीर को सीधी रेखा में रोकिए।"},"setup":{"en":"Side-on to the camera, forearms on the floor under your shoulders.","hi":"कैमरे की ओर बगल से, कोहनियाँ कंधों के नीचे ज़मीन पर।"},"steps":[{"en":"Lift your body so shoulders, hips and ankles are in a line.","hi":"शरीर उठाइए ताकि कंधे, कूल्हे और टखने एक रेखा में हों।"},{"en":"Breathe normally and hold.","hi":"सामान्य साँस लेते हुए रुकिए।"}],"precautions":[{"en":"Drop to your knees if your back hurts.","hi":"कमर में दर्द हो तो घुटनों पर आ जाइए।"}],"tags":["core","back-pain","stability"],"dose":{"sets":3,"holdSeconds":30,"restSeconds":45}},draft
+artifacts/api-server test:     at PglitePreparedQuery.queryWithCache (D:\dev\kynex-anatomy-qa\node_modules\.pnpm\drizzle-orm@0.45.4_@electri_3057280eee64717b69fdd74798ffb3f3\node_modules\src\pg-core\session.ts:73:11)
+artifacts/api-server test:     at async syncExerciseLibrary (D:\dev\kynex-anatomy-qa\artifacts\api-server\src\library\sync.ts:38:3)
+artifacts/api-server test:     at async <anonymous> (D:\dev\kynex-anatomy-qa\artifacts\api-server\src\setup.ts:32:19)
+artifacts/api-server test:     at async step (D:\dev\kynex-anatomy-qa\artifacts\api-server\src\setup.ts:19:7)
+artifacts/api-server test:     at async prepareDatabase (D:\dev\kynex-anatomy-qa\artifacts\api-server\src\setup.ts:31:3)
+artifacts/api-server test:     at async TestContext.<anonymous> (D:\dev\kynex-anatomy-qa\artifacts\api-server\test\onboarding.test.ts:24:3)
+artifacts/api-server test:     at async TestHook.run (node:internal/test_runner/test:1409:7) {
+artifacts/api-server test:   query: 'insert into "exercises" ("id", "slug", "region", "position", "view", "kind", "laterality", "content", "calibration", "video_status", "created_at", "updated_at") values (default, $1, $2, $3, $4, $5, $6, $7, $8, default, default, default), (default, $9, $10, $11, $12, $13, $14, $15, $16, default, default, default), (default, $17, $18, $19, $20, $21, $22, $23, $24, default, default, default), (default, $25, $26, $27, $28, $29, $30, $31, $32, default, default, default), (default, $33, $34, $35, $36, $37, $38, $39, $40, default, default, default), (default, $41, $42, $43, $44, $45, $46, $47, $48, default, default, default), (default, $49, $50, $51, $52, $53, $54, $55, $56, default, default, default), (default, $57, $58, $59, $60, $61, $62, $63, $64, default, default, default), (default, $65, $66, $67, $68, $69, $70, $71, $72, default, default, default), (default, $73, $74, $75, $76, $77, $78, $79, $80, default, default, default), (default, $81, $82, $83, $84, $85, $86, $87, $88, default, default, default), (default, $89, $90, $91, $92, $93, $94, $95, $96, default, default, default), (default, $97, $98, $99, $100, $101, $102, $103, $104, default, default, default), (default, $105, $106, $107, $108, $109, $110, $111, $112, default, default, default), (default, $113, $114, $115, $116, $117, $118, $119, $120, default, default, default), (default, $121, $122, $123, $124, $125, $126, $127, $128, default, default, default), (default, $129, $130, $131, $132, $133, $134, $135, $136, default, default, default), (default, $137, $138, $139, $140, $141, $142, $143, $144, default, default, default), (default, $145, $146, $147, $148, $149, $150, $151, $152, default, default, default), (default, $153, $154, $155, $156, $157, $158, $159, $160, default, default, default), (default, $161, $162, $163, $164, $165, $166, $167, $168, default, default, default), (default, $169, $170, $171, $172, $173, $174, $175, $176, default, default, default), (default, $177, $178, $179, $180, $181, $182, $183, $184, default, default, default), (default, $185, $186, $187, $188, $189, $190, $191, $192, default, default, default), (default, $193, $194, $195, $196, $197, $198, $199, $200, default, default, default) on conflict ("slug") do update set "region" = excluded.region, "position" = excluded.position, "view" = excluded.view, "kind" = excluded.kind, "laterality" = excluded.laterality, "content" = excluded.content, "calibration" = excluded.calibration, "updated_at" = case when "exercises"."content" is distinct from excluded.content\n' +
+artifacts/api-server test:     '          or "exercises"."calibration" is distinct from excluded.calibration then now() else "exercises"."updated_at" end',
+artifacts/api-server test:   params: [
+artifacts/api-server test:     'neck-rotation',
+artifacts/api-server test:     'neck',
+artifacts/api-server test:     'seated',
+artifacts/api-server test:     'front',
+artifacts/api-server test:     'reps',
+artifacts/api-server test:     'alternating',
+artifacts/api-server test:     '{"name":{"en":"Neck rotation","hi":"गर्दन घुमाना"},"summary":{"en":"Turn your head slowly to look over each shoulder.","hi":"धीरे-धीरे सिर घुमाकर दोनों कंधों के ऊपर देखिए।"},"setup":{"en":"Sit upright facing the camera, shoulders relaxed.","hi":"कैमरे की ओर मुँह करके सीधे बैठिए, कंधे ढीले रखिए।"},"steps":[{"en":"Look straight ahead and hold still for a moment.","hi":"सीधे सामने देखिए और एक पल स्थिर रहिए।"},{"en":"Slowly turn your head to the left as far as is comfortable.","hi":"धीरे-धीरे सिर बाईं ओर जितना आराम से हो उतना घुमाइए।"},{"en":"Return to centre, then turn to the right.","hi":"बीच में लौटिए, फिर दाईं ओर घुमाइए।"}],"precautions":[{"en":"Stop if you feel dizziness, tingling or arm pain.","hi":"चक्कर, झनझनाहट या बाँह में दर्द हो तो रुक जाइए।"}],"tags":["neck-pain","posture","mobility"],"dose":{"sets":2,"reps":8,"restSeconds":30}}',
+artifacts/api-server test:     'draft',
+artifacts/api-server test:     'neck-side-bend',
+artifacts/api-server test:     'neck',
+artifacts/api-server test:     'seated',
+artifacts/api-server test:     'front',
+artifacts/api-server test:     'reps',
+artifacts/api-server test:     'alternating',
+artifacts/api-server test:     '{"name":{"en":"Neck side bend","hi":"गर्दन बगल में झुकाना"},"summary":{"en":"Tilt your ear toward each shoulder.","hi":"कान को बारी-बारी से कंधे की ओर झुकाइए।"},"setup":{"en":"Sit upright facing the camera.","hi":"कैमरे की ओर मुँह करके सीधे बैठिए।"},"steps":[{"en":"Look straight ahead.","hi":"सीधे सामने देखिए।"},{"en":"Tilt your left ear toward your left shoulder without lifting the shoulder.","hi":"बायाँ कान बाएँ कंधे की ओर झुकाइए, कंधा ऊपर मत उठाइए।"},{"en":"Return to centre and repeat on the right.","hi":"बीच में लौटकर दाईं ओर दोहराइए।"}],"precautions":[{"en":"Move gently; stop if pain spreads into the arm.","hi":"धीरे चलिए; दर्द बाँह में फैले तो रुकिए।"}],"tags":["neck-pain","posture","mobility"],"dose":{"sets":2,"reps":8,"restSeconds":30}}',
+artifacts/api-server test:     'draft',
+artifacts/api-server test:     'chin-tuck',
+artifacts/api-server test:     'neck',
+artifacts/api-server test:     'seated',
+artifacts/api-server test:     'side',
+artifacts/api-server test:     'reps',
+artifacts/api-server test:     'bilateral',
+artifacts/api-server test:     '{"name":{"en":"Chin tuck","hi":"ठुड्डी अंदर करना"},"summary":{"en":"Glide your head straight back to make a double chin.","hi":"सिर को सीधा पीछे खिसकाकर डबल-चिन बनाइए।"},"setup":{"en":"Sit upright side-on to the camera.","hi":"कैमरे की ओर बगल से सीधे बैठिए।"},"steps":[{"en":"Keep your eyes level.","hi":"आँखें सीधी रखिए।"},{"en":"Slide your chin straight back, hold for 2 seconds.","hi":"ठुड्डी को सीधा पीछे खिसकाइए, 2 सेकंड रुकिए।"},{"en":"Relax forward and repeat.","hi":"आराम से आगे आइए और दोहराइए।"}],"precautions":[{"en":"This should feel like a stretch, not pain.","hi":"खिंचाव महसूस होना चाहिए, दर्द नहीं।"}],"tags":["neck-pain","posture","text-neck"],"dose":{"sets":2,"reps":10,"restSeconds":30}}',
+artifacts/api-server test:     'draft',
+artifacts/api-server test:     'shoulder-flexion',
+artifacts/api-server test:     'shoulder',
+artifacts/api-server test:     'standing',
+artifacts/api-server test:     'side',
+artifacts/api-server test:     'reps',
+artifacts/api-server test:     'unilateral',
+artifacts/api-server test:     '{"name":{"en":"Shoulder flexion (front raise)","hi":"कंधा आगे उठाना"},"summary":{"en":"Raise your straight arm forward and up overhead.","hi":"सीधी बाँह को आगे से ऊपर सिर तक उठाइए।"},"setup":{"en":"Stand side-on to the camera with the working arm nearest the camera.","hi":"कैमरे की ओर बगल से खड़े होइए, काम करने वाली बाँह कैमरे के पास रहे।"},"steps":[{"en":"Arm by your side, thumb pointing forward.","hi":"बाँह बगल में, अँगूठा आगे की ओर।"},{"en":"Raise the arm forward and up as high as is comfortable.","hi":"बाँह को आगे से जितना आराम से हो ऊपर उठाइए।"},{"en":"Lower slowly.","hi":"धीरे-धीरे नीचे लाइए।"}],"precautions":[{"en":"Stop before any sharp pain in the shoulder.","hi":"कंधे में तेज़ दर्द से पहले रुक जाइए।"}],"tags":["shoulder","mobility","posture"],"dose":{"sets":2,"reps":10,"restSeconds":45}}',
+artifacts/api-server test:     'draft',
+artifacts/api-server test:     'shoulder-abduction',
+artifacts/api-server test:     'shoulder',
+artifacts/api-server test:     'standing',
+artifacts/api-server test:     'front',
+artifacts/api-server test:     'reps',
+artifacts/api-server test:     'alternating',
+artifacts/api-server test:     '{"name":{"en":"Shoulder abduction (side raise)","hi":"कंधा बगल से उठाना"},"summary":{"en":"Raise your straight arms out to the side.","hi":"सीधी बाँहों को बगल से ऊपर उठाइए।"},"setup":{"en":"Stand facing the camera, arms by your sides.","hi":"कैमरे की ओर मुँह करके खड़े होइए, बाँहें बगल में।"},"steps":[{"en":"Raise one or both arms out to the side, palms forward.","hi":"एक या दोनों बाँहें बगल से उठाइए, हथेलियाँ आगे।"},{"en":"Go as high as is comfortable.","hi":"जितना आराम से हो उतना ऊपर ले जाइए।"},{"en":"Lower slowly.","hi":"धीरे-धीरे नीचे लाइए।"}],"precautions":[{"en":"Avoid shrugging; stop if there is a painful catch.","hi":"कंधे उचकाइए मत; अटकने वाला दर्द हो तो रुकिए।"}],"tags":["shoulder","mobility"],"dose":{"sets":2,"reps":10,"restSeconds":45}}',
+artifacts/api-server test:     'draft',
+artifacts/api-server test:     'elbow-flexion',
+artifacts/api-server test:     'elbow',
+artifacts/api-server test:     'standing',
+artifacts/api-server test:     'front',
+artifacts/api-server test:     'reps',
+artifacts/api-server test:     'alternating',
+artifacts/api-server test:     '{"name":{"en":"Elbow curl","hi":"कोहनी मोड़ना"},"summary":{"en":"Bend your elbow to bring the hand to the shoulder.","hi":"कोहनी मोड़कर हाथ को कंधे तक लाइए।"},"setup":{"en":"Stand facing the camera, elbows by your sides. A light water bottle is fine.","hi":"कैमरे की ओर मुँह करके खड़े होइए, कोहनियाँ बगल में। हल्की पानी की बोतल ले सकते हैं।"},"steps":[{"en":"Keep your upper arm still.","hi":"ऊपरी बाँह स्थिर रखिए।"},{"en":"Bend the elbow fully, then lower slowly.","hi":"कोहनी पूरी मोड़िए, फिर धीरे से सीधी कीजिए।"}],"precautions":[{"en":"Use a weight only if your clinician approved it.","hi":"वज़न तभी लीजिए जब डॉक्टर ने अनुमति दी हो।"}],"tags":["strength","upper-limb"],"dose":{"sets":2,"reps":12,"restSeconds":45}}',
+artifacts/api-server test:     'draft',
+artifacts/api-server test:     'shoulder-shrug',
+artifacts/api-server test:     'shoulder',
+artifacts/api-server test:     'standing',
+artifacts/api-server test:     'front',
+artifacts/api-server test:     'reps',
+artifacts/api-server test:     'bilateral',
+artifacts/api-server test:     '{"name":{"en":"Shoulder shrug","hi":"कंधे उचकाना"},"summary":{"en":"Lift both shoulders toward your ears, hold, and relax.","hi":"दोनों कंधे कानों की ओर उठाइए, रुकिए, फिर ढीले छोड़िए।"},"setup":{"en":"Stand or sit facing the camera, arms relaxed.","hi":"कैमरे की ओर मुँह करके खड़े या बैठिए, बाँहें ढीली।"},"steps":[{"en":"Lift both shoulders straight up.","hi":"दोनों कंधे सीधे ऊपर उठाइए।"},{"en":"Hold for a second, then let them drop slowly.","hi":"एक सेकंड रुकिए, फिर धीरे से नीचे छोड़िए।"}],"precautions":[{"en":"Keep your neck relaxed.","hi":"गर्दन ढीली रखिए।"}],"tags":["neck-pain","posture","tension"],"dose":{"sets":2,"reps":12,"restSeconds":30}}',
+artifacts/api-server test:     'draft',
+artifacts/api-server test:     'forward-bend',
+artifacts/api-server test:     'spine',
+artifacts/api-server test:     'standing',
+artifacts/api-server test:     'side',
+artifacts/api-server test:     'reps',
+artifacts/api-server test:     'bilateral',
+artifacts/api-server test:     '{"name":{"en":"Standing forward bend (toe reach)","hi":"खड़े होकर आगे झुकना"},"summary":{"en":"Bend forward from the hips and reach toward your toes. Kynex measures how close your fingertips get to the floor.","hi":"कूल्हों से आगे झुककर पैरों की उँगलियों की ओर पहुँचिए। Kynex मापता है कि उँगलियाँ ज़मीन के कितने पास पहुँचीं।"},"setup":{"en":"Stand side-on to the camera, feet hip-width apart. Your whole body must be visible.","hi":"कैमरे की ओर बगल से खड़े होइए, पैर कूल्हे जितनी दूरी पर। पूरा शरीर दिखना चाहिए।"},"steps":[{"en":"Stand tall with arms by your sides.","hi":"सीधे खड़े होइए, बाँहें बगल में।"},{"en":"Slowly bend forward and let your hands reach toward your toes.","hi":"धीरे-धीरे आगे झुकिए और हाथों को पैरों की ओर ले जाइए।"},{"en":"Pause at your comfortable limit, then roll back up slowly.","hi":"आराम की सीमा पर रुकिए, फिर धीरे से ऊपर आइए।"}],"precautions":[{"en":"Stop if pain travels down your leg or you feel numbness.","hi":"दर्द पैर में नीचे जाए या सुन्नपन लगे तो रुक जाइए।"},{"en":"Do not bounce.","hi":"झटके मत दीजिए।"}],"tags":["back-pain","sciatica","hamstring","mobility","assessment"],"dose":{"sets":2,"reps":6,"restSeconds":45}}',
+artifacts/api-server test:     'draft',
+artifacts/api-server test:     'side-bend',
+artifacts/api-server test:     'spine',
+artifacts/api-server test:     'standing',
+artifacts/api-server test:     'front',
+artifacts/api-server test:     'reps',
+artifacts/api-server test:     'alternating',
+artifacts/api-server test:     '{"name":{"en":"Standing side bend","hi":"खड़े होकर बगल में झुकना"},"summary":{"en":"Slide your hand down the side of your leg to bend sideways.","hi":"हाथ को पैर के किनारे नीचे सरकाते हुए बगल में झुकिए।"},"setup":{"en":"Stand facing the camera, feet hip-width apart.","hi":"कैमरे की ओर मुँह करके खड़े होइए, पैर कूल्हे जितनी दूरी पर।"},"steps":[{"en":"Stand tall and still for a moment.","hi":"सीधे खड़े होकर एक पल स्थिर रहिए।"},{"en":"Bend to the left, sliding your hand down your thigh.","hi":"बाईं ओर झुकिए, हाथ जाँघ पर नीचे सरकाइए।"},{"en":"Return to upright and bend to the right.","hi":"सीधे लौटिए और दाईं ओर झुकिए।"}],"precautions":[{"en":"Bend straight to the side, not forward.","hi":"सीधा बगल में झुकिए, आगे नहीं।"}],"tags":["back-pain","mobility","scoliosis"],"dose":{"sets":2,"reps":8,"restSeconds":30}}',
+artifacts/api-server test:     'draft',
+artifacts/api-server test:     'trunk-rotation',
+artifacts/api-server test:     'spine',
+artifacts/api-server test:     'standing',
+artifacts/api-server test:     'front',
+artifacts/api-server test:     'reps',
+artifacts/api-server test:     'alternating',
+artifacts/api-server test:     '{"name":{"en":"Standing trunk rotation","hi":"खड़े होकर धड़ घुमाना"},"summary":{"en":"Cross your arms on your chest and turn your upper body side to side.","hi":"बाँहें छाती पर क्रॉस करके ऊपरी शरीर को दोनों ओर घुमाइए।"},"setup":{"en":"Stand facing the camera, arms crossed over your chest.","hi":"कैमरे की ओर मुँह करके खड़े होइए, बाँहें छाती पर क्रॉस।"},"steps":[{"en":"Keep your hips facing the camera.","hi":"कूल्हे कैमरे की ओर रखिए।"},{"en":"Turn your shoulders to one side, then the other.","hi":"कंधों को एक ओर घुमाइए, फिर दूसरी ओर।"}],"precautions":[{"en":"Move slowly and within a pain-free range.","hi":"धीरे और बिना दर्द की सीमा में चलिए।"}],"tags":["back-pain","mobility","thoracic"],"dose":{"sets":2,"reps":8,"restSeconds":30}}',
+artifacts/api-server test:     'draft',
+artifacts/api-server test:     'back-extension',
+artifacts/api-server test:     'spine',
+artifacts/api-server test:     'standing',
+artifacts/api-server test:     'side',
+artifacts/api-server test:     'reps',
+artifacts/api-server test:     'bilateral',
+artifacts/api-server test:     '{"name":{"en":"Standing back extension","hi":"खड़े होकर पीछे झुकना"},"summary":{"en":"Hands on your lower back, gently lean backwards.","hi":"हाथ कमर पर रखकर धीरे से पीछे झुकिए।"},"setup":{"en":"Stand side-on to the camera, hands on your lower back.","hi":"कैमरे की ओर बगल से खड़े होइए, हाथ कमर पर।"},"steps":[{"en":"Stand tall and still for a moment.","hi":"सीधे खड़े होकर एक पल स्थिर रहिए।"},{"en":"Lean back from the waist, supporting with your hands.","hi":"हाथों के सहारे कमर से पीछे झुकिए।"},{"en":"Return to upright.","hi":"सीधे लौटिए।"}],"precautions":[{"en":"Stop if leg pain increases or spreads.","hi":"पैर का दर्द बढ़े या फैले तो रुकिए।"}],"tags":["back-pain","disc","posture","mckenzie"],"dose":{"sets":2,"reps":10,"restSeconds":30}}',
+artifacts/api-server test:     'draft',
+artifacts/api-server test:     'bird-dog',
+artifacts/api-server test:     'core',
+artifacts/api-server test:     'quadruped',
+artifacts/api-server test:     'side',
+artifacts/api-server test:     'reps',
+artifacts/api-server test:     'alternating',
+artifacts/api-server test:     `{"name":{"en":"Bird dog","hi":"बर्ड डॉग"},"summary":{"en":"On hands and knees, reach one arm forward and the opposite leg back.","hi":"हाथों और घुटनों के बल, एक बाँह आगे और विपरीत पैर पीछे फैलाइए।"},"setup":{"en":"Get on hands and knees side-on to the camera, back flat.","hi":"कैमरे की ओर बगल से हाथों-घुटनों के बल आइए, पीठ सीधी।"},"steps":[{"en":"Brace your stomach gently.","hi":"पेट को हल्का कसिए।"},{"en":"Reach your right arm forward and left leg back. Hold 2 seconds.","hi":"दाईं बाँह आगे और बायाँ पैर पीछे फैलाइए। 2 सेकंड रुकिए।"},{"en":"Return and switch sides.","hi":"वापस आइए और बदलिए।"}],"precautions":[{"en":"Keep your back flat; don't let your hips rotate.","hi":"पीठ सीधी रखिए; कूल्हे घूमने न दें।"}],"tags":["back-pain","core","stability"],"dose":{"sets":2,"reps":6,"restSeconds":45}}`,
+artifacts/api-server test:     'draft',
+artifacts/api-server test:     'glute-bridge',
+artifacts/api-server test:     'hip',
+artifacts/api-server test:     'supine',
+artifacts/api-server test:     'side',
+artifacts/api-server test:     ... 100 more items
+artifacts/api-server test:   ],
+artifacts/api-server test:   cause: RuntimeError: Aborted(). Build with -sASSERTIONS for more info.
+artifacts/api-server test:       at abort (D:\dev\kynex-anatomy-qa\node_modules\.pnpm\@electric-sql+pglite@0.3.16\node_modules\@electric-sql\pglite\dist\index.js:1:79379)
+artifacts/api-server test:       at __abort_js (D:\dev\kynex-anatomy-qa\node_modules\.pnpm\@electric-sql+pglite@0.3.16\node_modules\@electric-sql\pglite\dist\index.js:2:63229)
+artifacts/api-server test:       at wasm://wasm/021d3ac6:wasm-function[11084]:0x5b015a
+artifacts/api-server test:       at wasm://wasm/021d3ac6:wasm-function[9513]:0x50b61b
+artifacts/api-server test:       at wasm://wasm/021d3ac6:wasm-function[9509]:0x508b2d
+artifacts/api-server test:       at wasm://wasm/021d3ac6:wasm-function[5196]:0x38d5b2
+artifacts/api-server test:       at wasm://wasm/021d3ac6:wasm-function[5207]:0x3933e4
+artifacts/api-server test:       at wasm://wasm/021d3ac6:wasm-function[182]:0x6b24a
+artifacts/api-server test:       at Object.Module._pgl_initdb (D:\dev\kynex-anatomy-qa\node_modules\.pnpm\@electric-sql+pglite@0.3.16\node_modules\@electric-sql\pglite\dist\index.js:3:25451)
+artifacts/api-server test:       at L.Ve (D:\dev\kynex-anatomy-qa\node_modules\.pnpm\@electric-sql+pglite@0.3.16\node_modules\@electric-sql\pglite\dist\index.js:3:225866)
+artifacts/api-server test: }
+artifacts/api-server test: Start-up step failed: test accounts. DrizzleQueryError: Failed query: insert into "clinics" ("id", "name", "created_at", "updated_at") values (default, $1, default, default) on conflict ("name") do nothing
+artifacts/api-server test: params: QI Spine
+artifacts/api-server test:     at PglitePreparedQuery.queryWithCache (D:\dev\kynex-anatomy-qa\node_modules\.pnpm\drizzle-orm@0.45.4_@electri_3057280eee64717b69fdd74798ffb3f3\node_modules\src\pg-core\session.ts:73:11)
+artifacts/api-server test:     at async ensureTestAccounts (D:\dev\kynex-anatomy-qa\artifacts\api-server\src\auth\test-accounts.ts:88:3)
+artifacts/api-server test:     at async step (D:\dev\kynex-anatomy-qa\artifacts\api-server\src\setup.ts:19:7)
+artifacts/api-server test:     at async prepareDatabase (D:\dev\kynex-anatomy-qa\artifacts\api-server\src\setup.ts:35:3)
+artifacts/api-server test:     at async TestContext.<anonymous> (D:\dev\kynex-anatomy-qa\artifacts\api-server\test\onboarding.test.ts:24:3)
+artifacts/api-server test:     at async TestHook.run (node:internal/test_runner/test:1409:7) {
+artifacts/api-server test:   query: 'insert into "clinics" ("id", "name", "created_at", "updated_at") values (default, $1, default, default) on conflict ("name") do nothing',
+artifacts/api-server test:   params: [ 'QI Spine' ],
+artifacts/api-server test:   cause: RuntimeError: Aborted(). Build with -sASSERTIONS for more info.
+artifacts/api-server test:       at abort (D:\dev\kynex-anatomy-qa\node_modules\.pnpm\@electric-sql+pglite@0.3.16\node_modules\@electric-sql\pglite\dist\index.js:1:79379)
+artifacts/api-server test:       at __abort_js (D:\dev\kynex-anatomy-qa\node_modules\.pnpm\@electric-sql+pglite@0.3.16\node_modules\@electric-sql\pglite\dist\index.js:2:63229)
+artifacts/api-server test:       at wasm://wasm/021d3ac6:wasm-function[11084]:0x5b015a
+artifacts/api-server test:       at wasm://wasm/021d3ac6:wasm-function[9513]:0x50b61b
+artifacts/api-server test:       at wasm://wasm/021d3ac6:wasm-function[9509]:0x508b2d
+artifacts/api-server test:       at wasm://wasm/021d3ac6:wasm-function[5196]:0x38d5b2
+artifacts/api-server test:       at wasm://wasm/021d3ac6:wasm-function[5207]:0x3933e4
+artifacts/api-server test:       at wasm://wasm/021d3ac6:wasm-function[182]:0x6b24a
+artifacts/api-server test:       at Object.Module._pgl_initdb (D:\dev\kynex-anatomy-qa\node_modules\.pnpm\@electric-sql+pglite@0.3.16\node_modules\@electric-sql\pglite\dist\index.js:3:25451)
+artifacts/api-server test:       at L.Ve (D:\dev\kynex-anatomy-qa\node_modules\.pnpm\@electric-sql+pglite@0.3.16\node_modules\@electric-sql\pglite\dist\index.js:3:225866)
+artifacts/api-server test: }
+artifacts/api-server test: Start-up step failed: questionnaire questions. DrizzleQueryError: Failed query: select "id", "published_by" from "question_sets" order by "question_sets"."version" desc limit $1
+artifacts/api-server test: params: 1
+artifacts/api-server test:     at PglitePreparedQuery.queryWithCache (D:\dev\kynex-anatomy-qa\node_modules\.pnpm\drizzle-orm@0.45.4_@electri_3057280eee64717b69fdd74798ffb3f3\node_modules\src\pg-core\session.ts:73:11)
+artifacts/api-server test:     at async PglitePreparedQuery.execute (D:\dev\kynex-anatomy-qa\node_modules\.pnpm\drizzle-orm@0.45.4_@electri_3057280eee64717b69fdd74798ffb3f3\node_modules\src\pglite\session.ts:95:18)
+artifacts/api-server test:     at async ensureQuestions (D:\dev\kynex-anatomy-qa\artifacts\api-server\src\questions\publish.ts:44:20)
+artifacts/api-server test:     at async <anonymous> (D:\dev\kynex-anatomy-qa\artifacts\api-server\src\setup.ts:37:17)
+artifacts/api-server test:     at async step (D:\dev\kynex-anatomy-qa\artifacts\api-server\src\setup.ts:19:7)
+artifacts/api-server test:     at async prepareDatabase (D:\dev\kynex-anatomy-qa\artifacts\api-server\src\setup.ts:36:3)
+artifacts/api-server test:     at async TestContext.<anonymous> (D:\dev\kynex-anatomy-qa\artifacts\api-server\test\onboarding.test.ts:24:3)
+artifacts/api-server test:     at async TestHook.run (node:internal/test_runner/test:1409:7) {
+artifacts/api-server test:   query: 'select "id", "published_by" from "question_sets" order by "question_sets"."version" desc limit $1',
+artifacts/api-server test:   params: [ 1 ],
+artifacts/api-server test:   cause: RuntimeError: Aborted(). Build with -sASSERTIONS for more info.
+artifacts/api-server test:       at abort (D:\dev\kynex-anatomy-qa\node_modules\.pnpm\@electric-sql+pglite@0.3.16\node_modules\@electric-sql\pglite\dist\index.js:1:79379)
+artifacts/api-server test:       at __abort_js (D:\dev\kynex-anatomy-qa\node_modules\.pnpm\@electric-sql+pglite@0.3.16\node_modules\@electric-sql\pglite\dist\index.js:2:63229)
+artifacts/api-server test:       at wasm://wasm/021d3ac6:wasm-function[11084]:0x5b015a
+artifacts/api-server test:       at wasm://wasm/021d3ac6:wasm-function[9513]:0x50b61b
+artifacts/api-server test:       at wasm://wasm/021d3ac6:wasm-function[9509]:0x508b2d
+artifacts/api-server test:       at wasm://wasm/021d3ac6:wasm-function[5196]:0x38d5b2
+artifacts/api-server test:       at wasm://wasm/021d3ac6:wasm-function[5207]:0x3933e4
+artifacts/api-server test:       at wasm://wasm/021d3ac6:wasm-function[182]:0x6b24a
+artifacts/api-server test:       at Object.Module._pgl_initdb (D:\dev\kynex-anatomy-qa\node_modules\.pnpm\@electric-sql+pglite@0.3.16\node_modules\@electric-sql\pglite\dist\index.js:3:25451)
+artifacts/api-server test:       at L.Ve (D:\dev\kynex-anatomy-qa\node_modules\.pnpm\@electric-sql+pglite@0.3.16\node_modules\@electric-sql\pglite\dist\index.js:3:225866)
+artifacts/api-server test: }
+artifacts/api-server test: ▶ signup journey: consent and profile
+artifacts/api-server test:   ✖ a new patient starts with nothing done
+artifacts/api-server test:   ✖ consent needs all three ticks
+artifacts/api-server test:   ✖ all three ticks are recorded, and ticking again is harmless
+artifacts/api-server test:   ✖ the profile saves name, birthday, gender, city and language
+artifacts/api-server test:   ✖ the profile refuses under 18, future dates and dates that don't exist
+artifacts/api-server test:   ✖ language and gender must be one of the offered choices
+artifacts/api-server test:   ✖ "Remind me later" hides the dashboard sheet, and it comes back after a day
+artifacts/api-server test:   ✖ signed-out visitors can't save either step
+artifacts/api-server test:   ✖ staff don't go through signup and can't use these steps
+artifacts/api-server test:   ✖ a ready-made test account can start the journey again; other patients can't
+artifacts/api-server test: ✖ signup journey: consent and profile (11012.0455ms)
+artifacts/api-server test: #
+artifacts/api-server test: # Fatal process out of memory: Zone
+artifacts/api-server test: #
+artifacts/api-server test: #
+artifacts/api-server test: # Fatal process out of memory: Zone
+artifacts/api-server test: #
+artifacts/api-server test: ----- Native stack trace -----
+artifacts/api-server test: ----- Native stack trace -----
+artifacts/api-server test: #
+artifacts/api-server test: # Fatal process out of memory: Zone
+artifacts/api-server test: #
+artifacts/api-server test: ----- Native stack trace -----
+artifacts/api-server test: #
+artifacts/api-server test: # Fatal process out of memory: Zone
+artifacts/api-server test: #
+artifacts/api-server test: ----- Native stack trace -----
+artifacts/api-server test:  1: 00007FF60F500A2D 
+artifacts/api-server test:  1: 00007FF60F500A2D 
+artifacts/api-server test:  2: 00007FF60F2CFD26 
+artifacts/api-server test:  3: 00007FF60FC2916B 
+artifacts/api-server test:  4: 00007FF60EF148C1 
+artifacts/api-server test:  2: 00007FF60F2CFD26 
+artifacts/api-server test:  5: 00007FF60E40C677 
+artifacts/api-server test:  3: 00007FF60FC2916B 
+artifacts/api-server test:  6: 00007FF61038ED56 
+artifacts/api-server test:  4: 00007FF60EF148C1 
+artifacts/api-server test:  7: 00007FF61039165D 
+artifacts/api-server test:  5: 00007FF60E40F086 
+artifacts/api-server test:  8: 00007FF6101979EB 
+artifacts/api-server test:  6: 00007FF60EEFD155 
+artifacts/api-server test:  9: 00007FF60F711CC7 
+artifacts/api-server test:  7: 00007FF60EEF1755 
+artifacts/api-server test: 10: 00007FF60F70D7F3 
+artifacts/api-server test:  8: 00007FF60EEF06D3 
+artifacts/api-server test: 11: 00007FF60F70D266 
+artifacts/api-server test:  9: 00007FF60EEEFC5E 
+artifacts/api-server test: 10: 00007FF60E40B0E8 
+artifacts/api-server test: 12: 00007FF60E2CF72A 
+artifacts/api-server test: 13: 00007FF60E7A0FB9 
+artifacts/api-server test: 14: 00007FF60E7C2D3D 
+artifacts/api-server test: 15: 00007FF60F28D843 
+artifacts/api-server test: 16: 00007FF8BA20DDA7 
+artifacts/api-server test: 11: 00007FF60E40AE4F 
+artifacts/api-server test: 17: 00007FF8BB2D9C5C 
+artifacts/api-server test: 12: 00007FF61039176F 
+artifacts/api-server test: 13: 00007FF6101979EB 
+artifacts/api-server test: 14: 00007FF60F711CC7 
+artifacts/api-server test: 15: 00007FF60F70D7F3 
+artifacts/api-server test: 16: 00007FF60F70D266 
+artifacts/api-server test: 17: 00007FF60E2CF72A 
+artifacts/api-server test: 18: 00007FF60E7A0FB9 
+artifacts/api-server test: 19: 00007FF60E7C2D3D 
+artifacts/api-server test: 20: 00007FF60F28D843 
+artifacts/api-server test: 21: 00007FF8BA20DDA7 
+artifacts/api-server test: 22: 00007FF8BB2D9C5C 
+artifacts/api-server test: ✖ test\questionnaire.test.ts (22173.5909ms)
+artifacts/api-server test: #
+artifacts/api-server test: # Fatal process out of memory: Zone
+artifacts/api-server test: #
+artifacts/api-server test: #
+artifacts/api-server test: # Fatal process out of memory: Zone
+artifacts/api-server test: #----- Native stack trace -----
+artifacts/api-server test: ----- Native stack trace -----
+artifacts/api-server test: <--- Last few GCs --->
+artifacts/api-server test: [29636:000002833A49A000]    10275 ms: Scavenge 54.1 (93.9) -> 38.8 (98.3) MB, pooled: 14.8 MB, 120.79 / 0.00 ms (average mu = 0.971, current mu = 0.966) allocation failure; 
+artifacts/api-server test: [29636:000002833A49A000]    11252 ms: Incremental Mark-Compact 66.4 (108.1) -> 29.3 (99.3) MB, pooled: 14.2 MB, 50.15 / 1.30 ms (+ 48.0 ms in 85 steps since start of marking, biggest step 10.5 ms, walltime since start of marking 105 ms) (average mu = 0.97
+artifacts/api-server test: FATAL ERROR: Zone Allocation failed - process out of memory
+artifacts/api-server test: ----- Native stack trace -----
+artifacts/api-server test:  1: 00007FF60F5690B6 
+artifacts/api-server test:  2: 00007FF60F5694D2 
+artifacts/api-server test:  1: 00007FF60F500A2D 
+artifacts/api-server test:  3: 00007FF60FC29197 
+artifacts/api-server test:  2: 00007FF60F2CFD26 
+artifacts/api-server test:  4: 00007FF60FC2912A 
+artifacts/api-server test:  3: 00007FF60FC2916B 
+artifacts/api-server test:  5: 00007FF60EF148C1 
+artifacts/api-server test:  4: 00007FF60EF148C1 
+artifacts/api-server test:  6: 00007FF60F6D4FBD 
+artifacts/api-server test:  5: 00007FF60E41428A 
+artifacts/api-server test:  7: 00007FF60F756E92 
+artifacts/api-server test:  6: 00007FF60EE1C356 
+artifacts/api-server test:  8: 00007FF60F75632C 
+artifacts/api-server test:  7: 00007FF60EE1AA33 
+artifacts/api-server test:  9: 00007FF60F757601 
+artifacts/api-server test:  8: 00007FF60E40E765 
+artifacts/api-server test: 10: 00007FF60F737466 
+artifacts/api-server test:  9: 00007FF60E40DB4C 
+artifacts/api-server test: 11: 00007FF60F7360BE 
+artifacts/api-server test: 10: 00007FF60E40D8B7 
+artifacts/api-server test: 12: 00007FF60F711C2D 
+artifacts/api-server test: 11: 00007FF60E40B64C 
+artifacts/api-server test: 12: 00007FF61039186C 
+artifacts/api-server test: 13: 00007FF6101979EB 
+artifacts/api-server test: 14: 00007FF60F711CC7 
+artifacts/api-server test: 15: 00007FF60F70D7F3 
+artifacts/api-server test: 16: 00007FF60F70D266 
+artifacts/api-server test: 17: 00007FF60E2CF72A 
+artifacts/api-server test: 18: 00007FF60E7A0FB9 
+artifacts/api-server test: 19: 00007FF60E7C2D3D 
+artifacts/api-server test: 20: 00007FF60F28D843 
+artifacts/api-server test: 21: 00007FF8BA20DDA7 
+artifacts/api-server test: 22: 00007FF8BB2D9C5C 
+artifacts/api-server test: 13: 00007FF60F704CB6 
+artifacts/api-server test: 14: 00007FF60F792510 
+artifacts/api-server test: 15: 00007FF60F115AD0 
+artifacts/api-server test: 16: 00007FF60F10C756 
+artifacts/api-server test: 17: 000000F9468D3A06 
+artifacts/api-server test: ✖ test\questions.test.ts (22158.9359ms)
+artifacts/api-server test: ℹ tests 21
+artifacts/api-server test: ℹ suites 1
+artifacts/api-server test: ℹ pass 3
+artifacts/api-server test: ℹ fail 8
+artifacts/api-server test: ℹ cancelled 10
+artifacts/api-server test: ℹ skipped 0
+artifacts/api-server test: ℹ todo 0
+artifacts/api-server test: ℹ duration_ms 23244.8158
+artifacts/api-server test: ✖ failing tests:
+artifacts/api-server test: test at test\analysis-flow.test.ts:1:1
+artifacts/api-server test: ✖ test\analysis-flow.test.ts (22665.6735ms)
+artifacts/api-server test:   'test failed'
+artifacts/api-server test: test at test\auth.test.ts:1:1
+artifacts/api-server test: ✖ test\auth.test.ts (22471.598ms)
+artifacts/api-server test:   'test failed'
+artifacts/api-server test: test at test\clinic.test.ts:1:1
+artifacts/api-server test: ✖ test\clinic.test.ts (22391.4937ms)
+artifacts/api-server test:   'test failed'
+artifacts/api-server test: test at test\health.test.ts:1:1
+artifacts/api-server test: ✖ test\health.test.ts (22389.0681ms)
+artifacts/api-server test:   'test failed'
+artifacts/api-server test: test at test\journey.test.ts:1:1
+artifacts/api-server test: ✖ test\journey.test.ts (22381.4198ms)
+artifacts/api-server test:   'test failed'
+artifacts/api-server test: test at test\library.test.ts:1:1
+artifacts/api-server test: ✖ test\library.test.ts (23055.5631ms)
+artifacts/api-server test:   'test failed'
+artifacts/api-server test: test at test\onboarding.test.ts:56:3
+artifacts/api-server test: ✖ a new patient starts with nothing done
+artifacts/api-server test:   'test did not finish before its parent and was cancelled'
+artifacts/api-server test: test at test\onboarding.test.ts:64:3
+artifacts/api-server test: ✖ consent needs all three ticks
+artifacts/api-server test:   'test did not finish before its parent and was cancelled'
+artifacts/api-server test: test at test\onboarding.test.ts:72:3
+artifacts/api-server test: ✖ all three ticks are recorded, and ticking again is harmless
+artifacts/api-server test:   'test did not finish before its parent and was cancelled'
+artifacts/api-server test: test at test\onboarding.test.ts:80:3
+artifacts/api-server test: ✖ the profile saves name, birthday, gender, city and language
+artifacts/api-server test:   'test did not finish before its parent and was cancelled'
+artifacts/api-server test: test at test\onboarding.test.ts:93:3
+artifacts/api-server test: ✖ the profile refuses under 18, future dates and dates that don't exist
+artifacts/api-server test:   'test did not finish before its parent and was cancelled'
+artifacts/api-server test: test at test\onboarding.test.ts:103:3
+artifacts/api-server test: ✖ language and gender must be one of the offered choices
+artifacts/api-server test:   'test did not finish before its parent and was cancelled'
+artifacts/api-server test: test at test\onboarding.test.ts:109:3
+artifacts/api-server test: ✖ "Remind me later" hides the dashboard sheet, and it comes back after a day
+artifacts/api-server test:   'test did not finish before its parent and was cancelled'
+artifacts/api-server test: test at test\onboarding.test.ts:120:3
+artifacts/api-server test: ✖ signed-out visitors can't save either step
+artifacts/api-server test:   'test did not finish before its parent and was cancelled'
+artifacts/api-server test: test at test\onboarding.test.ts:125:3
+artifacts/api-server test: ✖ staff don't go through signup and can't use these steps
+artifacts/api-server test:   'test did not finish before its parent and was cancelled'
+artifacts/api-server test: test at test\onboarding.test.ts:132:3
+artifacts/api-server test: ✖ a ready-made test account can start the journey again; other patients can't
+artifacts/api-server test:   'test did not finish before its parent and was cancelled'
+artifacts/api-server test: test at test\onboarding.test.ts:55:1
+artifacts/api-server test: ✖ signup journey: consent and profile (11012.0455ms)
+artifacts/api-server test:   Error: Start-up steps failed: database update (migrations), exercise library, test accounts, questionnaire questions
+artifacts/api-server test:       at prepareDatabase (D:\dev\kynex-anatomy-qa\artifacts\api-server\src\setup.ts:40:28)
+artifacts/api-server test:       at async TestContext.<anonymous> (D:\dev\kynex-anatomy-qa\artifacts\api-server\test\onboarding.test.ts:24:3)
+artifacts/api-server test:       at async TestHook.run (node:internal/test_runner/test:1409:7)
+artifacts/api-server test: test at test\questionnaire.test.ts:1:1
+artifacts/api-server test: ✖ test\questionnaire.test.ts (22173.5909ms)
+artifacts/api-server test:   'test failed'
+artifacts/api-server test: test at test\questions.test.ts:1:1
+artifacts/api-server test: ✖ test\questions.test.ts (22158.9359ms)
+artifacts/api-server test:   'test failed'
+artifacts/api-server test: Failed
+D:\dev\kynex-anatomy-qa\artifacts\api-server:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @kynex/api-server@0.1.0 test: `tsx --test "test/**/*.test.ts"`
+Exit status 1
+ ELIFECYCLE  Test failed. See above for more details.
+ ELIFECYCLE  Command failed with exit code 1.

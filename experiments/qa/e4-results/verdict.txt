@@ -1,0 +1,60 @@
+baseline:  engine src: C:\Users\lenovo\OneDrive\Desktop\hinge investigation\experiments\qa\e4-results/base-src/lib/motion-experimental/src | sources sha1: 70d1f0a0ae5153a5aa874b946645e405be487f6b
+candidate: engine src: D:\dev\kynex-anatomy-qa/lib/motion-experimental/src | sources sha1: efeb1539cce42f1e13e90b8b5b6a7ce9f310e813
+Defect E attempt 4: frozen criteria E4-1..E4-8 (CAMERA_ROADMAP.md, 8 Dec 2026)
+
+[PASS] E4-1: the false full rep F@120.6 (original_diag_1.json original 231s, 110.5-120.6 s) is not counted [PHYSICAL replay]
+    baseline replay: p@73.9 p@84.0 F@120.6 p@179.4
+    cand     replay: p@73.9 p@84.0 p@179.4
+    live:           p@69.8 p@74.1 p@84.9 F@120.6 p@180.2
+
+[PASS] E4-2: every other phone-replay rep and partial identical to baseline [PHYSICAL replay]
+    original_diag_1.json original 35s: identical (14 events)
+    original_diag_1.json original 231s: identical apart from F@120.6 (3 events)
+    original_diag_1.json original 58s: identical (11 events)
+    original_diag_2.json original 100s: identical (0 events)
+    experimental_diag_3.json experimental 202s: identical (0 events)
+    experimental_diag_3.json experimental 44s: identical (8 events)
+    experimental_diag_3.json experimental 20s: identical (0 events)
+    experimental_diag_3.json experimental 133s: identical (1 events)
+
+[PASS] E4-3: 36 recordings identical counting (arm raises included); check_analysis passes [RECORDED VIDEO]
+    recordings: base 36, cand 36; reps: base 314, cand 314
+    compare.ts (exit 0): identical counting on every recording
+    arm recordings (full+partial) base/cand: owner_0512_abduction 7+3/7+3; owner_0512_flexion 2+1/2+1; owner_0512_rec1_flexion 5+2/5+2
+    check_analysis base: DF2, PH1, TR1, CF1: all 314 reps pass
+    check_analysis cand: DF2, PH1, TR1, CF1: all 314 reps pass
+
+[PASS] E4-4: new tests sprint-e4.test.ts T1-T5 pass at 30 and 15 fps; test file identical to the frozen baseline [SIMULATED]
+    sprint-e4.test.ts: identical to baseline
+    E4-T results found: 10 (expected 10)
+    T1 30 fps: pass
+    T1 15 fps: pass
+    T2 30 fps: pass
+    T2 15 fps: pass
+    T3 30 fps: pass
+    T3 15 fps: pass
+    T4 30 fps: pass
+    T4 15 fps: pass
+    T5 30 fps: pass
+    T5 15 fps: pass
+
+[PASS] E4-5: all existing tests unchanged and passing (CF1, L3, continuous reps, sprint-a) [SIMULATED]
+    new test file(s) in candidate: anatomy-diagnostics.test.ts, anatomy.test.ts, display-presence.test.ts, pose-adapters.test.ts, regional.test.ts, validation-score.test.ts
+    test results: base 169 (165 pass), cand 196 (196 pass)
+    baseline-passing tests not passing in candidate: 0
+    candidate failures outside sprint-e4: 0
+    named groups pass/total: CF1 2/2, L3 2/2, continuous 6/6, sprint-a A4 8/8
+
+[PASS] E4-6: robustness matrices: squat 72/72 and eight-exercise 192/192 [SIMULATED]
+    squat cand: 24 scenarios, 72 runs, expected 72/72, unexpected (*) 0
+    eight-exercise cand: 192/192 as expected
+    eight-exercise base: 192/192 as expected
+
+[FAIL] E4-7: full check passes; Original (lib/motion) unchanged [tests]
+    Original vs baseline: no difference (src, test, package.json, tsconfig.json)
+    full check: exit 134; tail: Exit status 134 |  ELIFECYCLE  Test failed. See above for more details. |  ELIFECYCLE  Command failed with exit code 134.
+
+[FAIL] E4-8: independent QA confirms E4-1..E4-7 on the candidate (mechanical: all seven PASS)
+    not confirmed: E4-7 FAIL
+
+SUMMARY: 2 FAIL

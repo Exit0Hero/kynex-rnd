@@ -1,6 +1,8 @@
 // Agent D (independent QA): mechanical verdicts on two run_suite.sh output folders (baseline, candidate).
 //   node judge.ts e3      <base dir> <cand dir> [cand test dir] [base test dir]
 //   node judge.ts general <base dir> <cand dir> [cand test dir] [base test dir]
+//   node judge.ts e4      <base dir> <cand dir> <cand test dir> <base test dir>   (called by evaluate_e4.sh, which also
+//     writes tests_all.txt, tests_e4.txt, original_diff.txt, check_full.exit into the cand/base dirs)
 // e3: Defect E attempt 3 frozen criteria E3-1..E3-4 (CAMERA_ROADMAP.md). E3-5 and the unit-test half of E3-4 need the
 // full check of a worktree and are reported NOT EVALUATED here.
 // general: regression gate for any candidate (no expected change): every difference is listed and fails the gate.
@@ -11,16 +13,18 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const [mode, baseDir, candDir, candTest, baseTest] = process.argv.slice(2);
-if (!["e3", "general"].includes(mode!) || !baseDir || !candDir) {
-  console.error("usage: node judge.ts e3|general <base dir> <cand dir> [cand test dir] [base test dir]");
+if (!["e3", "general", "e4"].includes(mode!) || !baseDir || !candDir) {
+  console.error("usage: node judge.ts e3|general|e4 <base dir> <cand dir> [cand test dir] [base test dir]");
   process.exit(2);
 }
 const here = fileURLToPath(new URL(".", import.meta.url));
 const read = (d: string, f: string) => readFileSync(resolve(d, f), "utf8");
 let failed = 0;
+const results = new Map<string, boolean | null>();
 const verdict = (id: string, pass: boolean | null, what: string, evidence: string[]) => {
   const v = pass === null ? "NOT EVALUATED" : pass ? "PASS" : "FAIL";
   if (pass === false) failed++;
+  results.set(id, pass);
   console.log(`\n[${v}] ${id}: ${what}`);
   for (const e of evidence) console.log(`    ${e}`);
 };
@@ -148,6 +152,80 @@ if (mode === "e3") {
   verdict("E3-4 (existing tests unchanged)", t.ok, "baseline test files not removed or edited (source diff only)", t.ev);
   verdict("E3-4 (tests passing: L3, continuous reps)", null, "covered by the full check; run separately on the candidate worktree", []);
   verdict("E3-5", null, "full check passes; Original unchanged: run `npx -y pnpm@10.20.0 run check` on the candidate worktree and diff the Original engine", []);
+} else if (mode === "e4") {
+  console.log("Defect E attempt 4: frozen criteria E4-1..E4-8 (CAMERA_ROADMAP.md, 8 Dec 2026)");
+  const has = (d: string, f: string) => existsSync(resolve(d, f));
+  const noCR = (s: string) => s.replace(/\r/g, "");
+  // node --test spec reporter: top-level result lines, up to the repeated "failing tests" list
+  const parseTests = (d: string) => {
+    if (!has(d, "tests_all.txt")) return null;
+    const out: { ok: boolean; name: string }[] = [];
+    for (const l of read(d, "tests_all.txt").split(/\r?\n/)) {
+      if (/^✖ failing tests:/.test(l)) break;
+      const m = l.match(/^(✔|✖) (.*?)(?: \([\d.]+m?s\))?$/);
+      if (m) out.push({ ok: m[1] === "✔", name: m[2]! });
+    }
+    return out;
+  };
+  // E4-1..E4-3: same mechanics as E3-1..E3-3
+  const b = pb.find((r) => r.key === E3_RUN), c = pc.find((r) => r.key === E3_RUN);
+  verdict("E4-1", !!c && !c.replay.includes(E3_REP),
+    `the false full rep ${E3_REP} (${E3_RUN}, 110.5-120.6 s) is not counted [PHYSICAL replay]`,
+    [`baseline replay: ${b ? fmt(b.replay) : "RUN NOT FOUND"}`, `cand     replay: ${c ? fmt(c.replay) : "RUN NOT FOUND"}`, `live:           ${c ? fmt(c.live) : "-"}`]);
+  const pd = phoneDiff({ run: E3_RUN, tok: E3_REP });
+  verdict("E4-2", pd.ok, "every other phone-replay rep and partial identical to baseline [PHYSICAL replay]", pd.ev);
+  const r = recordingsEvidence();
+  verdict("E4-3", r.nb === 36 && r.nc === 36 && cmpCode === 0 && cmpLast === "identical counting on every recording"
+    && /all 314 reps pass$/.test(checkLast(candDir)), "36 recordings identical counting (arm raises included); check_analysis passes [RECORDED VIDEO]", r.ev);
+  // E4-4: sprint-e4.test.ts T1-T5 at 30 and 15 fps, file identical to the frozen baseline
+  const e4src = (d?: string) => (d && existsSync(resolve(d, "sprint-e4.test.ts")) ? noCR(readFileSync(resolve(d, "sprint-e4.test.ts"), "utf8")) : null);
+  const fb = e4src(baseTest), fc = e4src(candTest);
+  const tc = parseTests(candDir) ?? [];
+  const e4t = tc.filter((t) => /^E4-T\d/.test(t.name));
+  const want = [1, 2, 3, 4, 5].flatMap((k) => [30, 15].map((fps) => ({ k, fps })));
+  const found = want.map(({ k, fps }) => ({ k, fps, t: e4t.find((t) => t.name.startsWith(`E4-T${k}:`) && t.name.endsWith(`(${fps} fps)`)) }));
+  verdict("E4-4", fb !== null && fb === fc && e4t.length === 10 && found.every((x) => x.t?.ok),
+    "new tests sprint-e4.test.ts T1-T5 pass at 30 and 15 fps; test file identical to the frozen baseline [SIMULATED]",
+    [`sprint-e4.test.ts: ${fb === null ? "MISSING in baseline" : fc === null ? "MISSING in candidate" : fb === fc ? "identical to baseline" : "DIFFERS from baseline"}`,
+     `E4-T results found: ${e4t.length} (expected 10)`,
+     ...found.map((x) => `T${x.k} ${x.fps} fps: ${x.t ? (x.t.ok ? "pass" : "FAIL") : "NOT FOUND"}`)]);
+  // E4-5: existing tests unchanged (source) and passing: every test passing at baseline passes in the candidate; no failure
+  // outside sprint-e4; named groups CF1, L3, continuous, sprint-a (A4) listed
+  const t = testsEvidence();
+  const tb = parseTests(baseDir) ?? [];
+  const nonE4 = (x: { name: string }) => !/^E4-T\d/.test(x.name);
+  const pool = new Map<string, number>();
+  for (const x of tc.filter((x) => x.ok)) pool.set(x.name, (pool.get(x.name) ?? 0) + 1);
+  const lost: string[] = [];
+  for (const x of tb.filter((x) => x.ok && nonE4(x))) { const n = pool.get(x.name) ?? 0; if (n) pool.set(x.name, n - 1); else lost.push(x.name); }
+  const candFail = tc.filter((x) => !x.ok && nonE4(x)).map((x) => x.name);
+  const grp = (re: RegExp) => { const g = tc.filter((x) => re.test(x.name)); return `${g.filter((x) => x.ok).length}/${g.length}`; };
+  verdict("E4-5", t.ok === true && tb.length > 0 && tc.length > 0 && lost.length === 0 && candFail.length === 0,
+    "all existing tests unchanged and passing (CF1, L3, continuous reps, sprint-a) [SIMULATED]",
+    [...t.ev, `test results: base ${tb.length} (${tb.filter((x) => x.ok).length} pass), cand ${tc.length} (${tc.filter((x) => x.ok).length} pass)`,
+     `baseline-passing tests not passing in candidate: ${lost.length}`, ...lost.slice(0, 20).map((n) => `  - ${n}`),
+     `candidate failures outside sprint-e4: ${candFail.length}`, ...candFail.slice(0, 20).map((n) => `  - ${n}`),
+     `named groups pass/total: CF1 ${grp(/^CF1:/)}, L3 ${grp(/^L3:/)}, continuous ${grp(/continuous/i)}, sprint-a A4 ${grp(/^A4:/)}`]);
+  // E4-6: squat 72/72 and eight-exercise 192/192
+  const exLast = has(candDir, "robust_ex.txt") ? read(candDir, "robust_ex.txt").trim().split(/\r?\n/).at(-1)! : "missing";
+  const exBad = has(candDir, "robust_ex.txt") ? read(candDir, "robust_ex.txt").split(/\r?\n/).filter((l) => /\*\d+\+\d+/.test(l)) : [];
+  verdict("E4-6", robC.rows.length === 24 && robC.cells === 72 && robC.bad === 0 && exLast === "192/192 as expected",
+    "robustness matrices: squat 72/72 and eight-exercise 192/192 [SIMULATED]",
+    [...robEv(robC, "squat cand"), `eight-exercise cand: ${exLast}`, ...exBad.map((l) => `  * ${l.trim()}`),
+     `eight-exercise base: ${has(baseDir, "robust_ex.txt") ? read(baseDir, "robust_ex.txt").trim().split(/\r?\n/).at(-1) : "missing"}`]);
+  // E4-7: full check exit 0 and Original (lib/motion) unchanged
+  const od = has(candDir, "original_diff.txt") ? read(candDir, "original_diff.txt").trim() : null;
+  const ck = has(candDir, "check_full.exit") ? read(candDir, "check_full.exit").trim() : null;
+  const okOrig = od === "";
+  verdict("E4-7", ck === null ? (okOrig ? null : false) : okOrig && ck === "0",
+    "full check passes; Original (lib/motion) unchanged [tests]",
+    [`Original vs baseline: ${od === null ? "not compared" : od === "" ? "no difference (src, test, package.json, tsconfig.json)" : "DIFFERS"}`,
+     ...(od ? od.split(/\r?\n/).slice(0, 20).map((l) => "  " + l) : []),
+     `full check: ${ck === null ? "not run (--no-check)" : `exit ${ck}`}${ck !== null && has(candDir, "check_full.txt") ? "; tail: " + read(candDir, "check_full.txt").trim().split(/\r?\n/).slice(-3).join(" | ") : ""}`]);
+  const all = ["E4-1", "E4-2", "E4-3", "E4-4", "E4-5", "E4-6", "E4-7"].map((k) => [k, results.get(k)] as const);
+  const notOk = all.filter(([, v]) => v !== true).map(([k, v]) => `${k} ${v === null ? "NOT EVALUATED" : "FAIL"}`);
+  verdict("E4-8", notOk.length === 0, "independent QA confirms E4-1..E4-7 on the candidate (mechanical: all seven PASS)",
+    [notOk.length ? `not confirmed: ${notOk.join(", ")}` : "E4-1..E4-7 all PASS"]);
 } else {
   console.log("General regression gate: candidate vs baseline (any difference fails; intended changes must be argued separately)");
   const pd = phoneDiff();
