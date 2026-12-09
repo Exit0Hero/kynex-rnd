@@ -1,0 +1,10 @@
+{
+  "external_anchor_verified": false,
+  "freeze_commit": "6954cca47fe312a8f79aa30186ef7394e6c11a43",
+  "freeze_tree": "dfbb115f851d8b2d2978bf5d4ff9d71deba8203c",
+  "head_commit": "f00fc28dd0365bdf1b9b32ada135bcd22c124304",
+  "head_tree": "0fdb414ec6b5ec2bf4044ce68bce6e9de9f8371b",
+  "manifest_sha256": "430b1ce95aefba5998176b9e40547cac8d1e92416f66d486778869948f14c105",
+  "protocol": "v1",
+  "verified_frozen_files": 14
+}

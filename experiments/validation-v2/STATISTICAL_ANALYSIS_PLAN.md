@@ -26,7 +26,7 @@ the independent statistician must document:
 3. type-I error, target power, expected attrition, and any site/design effect;
 4. the calculation and assumptions, with participant—not repetition—as the unit.
 
-The helper `tools/statistics.py` includes the normal approximation
+The helper `tools/analysis.py` includes the normal approximation
 `n = ((z_(1-alpha/2) + z_power) * SD_cluster / delta)^2`, with a pre-specified attrition inflation applied after
 rounding. It is a planning aid, not a substitute for review of the distribution, pilot quality, or a more appropriate
 simulation. The independent statistician must approve the final sample-size calculation before enrollment.
