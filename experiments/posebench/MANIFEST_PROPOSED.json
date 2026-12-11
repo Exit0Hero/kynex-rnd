@@ -1,0 +1,648 @@
+{
+ "format": "posebench-manifest-proposed-v1",
+ "status": "PROPOSED (not frozen). Day-1 run was exploratory; these clips/windows were selected before model outputs were seen, but the formulas below were written after the day-1 run.",
+ "data_rules": {
+  "sealed_subjects_never_opened": [
+   "009",
+   "015",
+   "023",
+   "024",
+   "026"
+  ],
+  "side_bend_heldout_never_opened": [
+   "005",
+   "006",
+   "007",
+   "008",
+   "D:/dev/scratch-p2/devin/005_side.y4m",
+   "007_side.y4m",
+   "008_side.y4m"
+  ],
+  "allow_list_subjects": [
+   "001",
+   "002",
+   "003",
+   "004",
+   "005",
+   "006",
+   "007",
+   "008",
+   "010",
+   "011",
+   "012",
+   "013",
+   "014",
+   "016",
+   "017",
+   "018",
+   "019",
+   "020",
+   "021",
+   "022"
+  ],
+  "harness_refuses_paths": "scripts/common.py guard(): exit code 3 on any non-allow-listed subject, side_bend, devin/00[5-8]_side",
+  "access_log": "D:/dev/posebench/access_log.txt"
+ },
+ "input_policy": {
+  "decoder": "OpenCV 5.1 FFmpeg backend, cv2.VideoCapture, BGR",
+  "resize": "cv2.INTER_AREA to 360x640 (WxH) for every clip (matches kynex-replay logs)",
+  "frame_indices": "every decoded frame 0..n_frames-1 (source is 15 fps); no per-model dropping; frames with no pose count as misses",
+  "per_model_preprocessing": {
+   "mediapipe": "tasks python PoseLandmarker VIDEO mode, num_poses=1, det/presence/tracking conf 0.5, SRGB from BGR->RGB",
+   "movenet": "official TF-tutorial crop algorithm (init square pad, then torso/body crop from previous frame), int32 RGB NHWC",
+   "rtmpose": "RTMDet-nano person detector (320x320, score>=0.5) every frame, largest box, fallback to previous box; rtmlib affine crop 1.25x padding 192x256",
+   "rtmo": "rtmlib RTMO 640x640 letterbox, score_thr 0.3, NMS 0.45, largest person by keypoint extent"
+  }
+ },
+ "landmark_mapping_common12": {
+  "names": [
+   "l_shoulder",
+   "r_shoulder",
+   "l_elbow",
+   "r_elbow",
+   "l_wrist",
+   "r_wrist",
+   "l_hip",
+   "r_hip",
+   "l_knee",
+   "r_knee",
+   "l_ankle",
+   "r_ankle"
+  ],
+  "coco17_idx": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "halpe26_idx": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "mp33_idx": [
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28
+  ]
+ },
+ "keypoint_thresholds": {
+  "mediapipe_visibility": 0.5,
+  "movenet_score": 0.3,
+  "rtmpose_simcc_score": 0.3,
+  "rtmo_score": 0.3
+ },
+ "reference_model": "mp_full (MediaPipe Pose Landmarker Full float16, run through this same harness, same frames)",
+ "primary_metric": {
+  "name": "jitter_still_med",
+  "formula": "For each clip c, still windows w (from this manifest), frames t inside w with t-1,t+1 inside w, joints j in common12: a = ||p[t+1]-2p[t]+p[t-1]|| in pixels (360x640 frame); J_c = 1000 * median_{w,t,j}(a) / (sqrt(6) * L_c); L_c = median over all frames of the REFERENCE model's ||mid-shoulder - mid-ankle|| in pixels (fixed per clip, same for all models). Lower is better. sqrt(6) converts to per-frame white-noise sigma. Missing triplets ignored in the median; still-window miss frames reported separately.",
+  "aggregation": "subject mean over that subject's clips; overall and per view group = mean over subjects; 95% CI = bootstrap over subjects (10000 resamples, seed 0) of candidate-minus-reference difference"
+ },
+ "secondary_metrics_noninferiority": {
+  "avail_lower6": "fraction of ALL frames with a pose AND all six hip/knee/ankle scores >= model threshold; margin: not >1 percentage point lower than reference in any view group",
+  "jitter_still_med per view group": "margin: not >10% higher than reference",
+  "bone_cv_still": "median over still windows and 8 bones (upper arm, forearm, thigh, shank, L/R) of std/mean of 2D bone length; margin: not >10% higher",
+  "lr_swaps": "count of frames (knees and ankles) where cross-assignment distance < 0.5x identity distance and L/R separation > 0.05 L_c; margin: not higher than reference"
+ },
+ "descriptive_only_metrics": [
+  "knee 2D interior angle at standing (median of most-extended 10% frames, near leg chosen by reference visibility)",
+  "knee range p95-p5",
+  "knee-angle noise median|second diff|/sqrt(6)",
+  "cross-view knee range difference (unsynchronised separate performances: proxy only)",
+  "far-leg confidence and jitter (side view)",
+  "speed: desktop CPU ORT ms median/p95 at 1 and 4 threads (relative only)"
+ ],
+ "repeatability": "each model run twice (out/<model> and out/<model>_rep2); report max abs keypoint difference",
+ "clips": [
+  {
+   "name": "sq_010_good_front",
+   "subject": "010",
+   "form": "good",
+   "view": "front",
+   "file": "subject_010_squat_good_front.mp4",
+   "sha256": "8d42cb73f9c15505c1daca1e83e867b1ad49e29626a4f18896d8f84ef4d7067c",
+   "n_frames": 460,
+   "frame_indices": "0..459 (all frames; source is 15 fps)",
+   "still_windows": [
+    {
+     "start": 217,
+     "end": 232,
+     "motion": 2.2819
+    },
+    {
+     "start": 245,
+     "end": 260,
+     "motion": 2.4454
+    },
+    {
+     "start": 273,
+     "end": 288,
+     "motion": 2.4268
+    }
+   ],
+   "clip_median_motion": 3.6395
+  },
+  {
+   "name": "sq_010_good_diagonal",
+   "subject": "010",
+   "form": "good",
+   "view": "diagonal",
+   "file": "subject_010_squat_good_diagonal.mp4",
+   "sha256": "7905c84f7a9cbbea27d1fa4b282c3b1dc0f23eb9d2c5533e02c63fe12d07f5d2",
+   "n_frames": 472,
+   "frame_indices": "0..471 (all frames; source is 15 fps)",
+   "still_windows": [
+    {
+     "start": 6,
+     "end": 21,
+     "motion": 2.6031
+    },
+    {
+     "start": 35,
+     "end": 50,
+     "motion": 2.5858
+    },
+    {
+     "start": 206,
+     "end": 221,
+     "motion": 2.408
+    }
+   ],
+   "clip_median_motion": 3.8526
+  },
+  {
+   "name": "sq_010_good_side",
+   "subject": "010",
+   "form": "good",
+   "view": "side",
+   "file": "subject_010_squat_good_side.mp4",
+   "sha256": "b9f0e763f3bb6e50fabba68f477873477ab8f5f1cd4597719d1c5f53b446a6a1",
+   "n_frames": 446,
+   "frame_indices": "0..445 (all frames; source is 15 fps)",
+   "still_windows": [
+    {
+     "start": 135,
+     "end": 150,
+     "motion": 3.9704
+    },
+    {
+     "start": 190,
+     "end": 205,
+     "motion": 3.8898
+    },
+    {
+     "start": 426,
+     "end": 441,
+     "motion": 2.9182
+    }
+   ],
+   "clip_median_motion": 5.5084
+  },
+  {
+   "name": "sq_013_good_front",
+   "subject": "013",
+   "form": "good",
+   "view": "front",
+   "file": "subject_013_squat_good_front.mp4",
+   "sha256": "4d561a4bbcba809c21d1c1521c1766bd6f1e5bec8497cf7fa60e23926c5966b1",
+   "n_frames": 464,
+   "frame_indices": "0..463 (all frames; source is 15 fps)",
+   "still_windows": [
+    {
+     "start": 6,
+     "end": 21,
+     "motion": 2.5794
+    },
+    {
+     "start": 116,
+     "end": 131,
+     "motion": 3.1892
+    },
+    {
+     "start": 432,
+     "end": 447,
+     "motion": 3.0353
+    }
+   ],
+   "clip_median_motion": 4.6191
+  },
+  {
+   "name": "sq_013_good_diagonal",
+   "subject": "013",
+   "form": "good",
+   "view": "diagonal",
+   "file": "subject_013_squat_good_diagonal.mp4",
+   "sha256": "1b039fcaabb2a8fd2e2dca934b0ac69a54e2a0936b869c1f8e9224f04e9b1733",
+   "n_frames": 463,
+   "frame_indices": "0..462 (all frames; source is 15 fps)",
+   "still_windows": [
+    {
+     "start": 54,
+     "end": 69,
+     "motion": 3.5404
+    },
+    {
+     "start": 120,
+     "end": 135,
+     "motion": 3.7075
+    },
+    {
+     "start": 363,
+     "end": 378,
+     "motion": 3.6454
+    }
+   ],
+   "clip_median_motion": 4.6747
+  },
+  {
+   "name": "sq_013_good_side",
+   "subject": "013",
+   "form": "good",
+   "view": "side",
+   "file": "subject_013_squat_good_side.mp4",
+   "sha256": "50d6559c935e16f88d94f39eccd8249e8f8461d4450868dceb560a6332f0792d",
+   "n_frames": 468,
+   "frame_indices": "0..467 (all frames; source is 15 fps)",
+   "still_windows": [
+    {
+     "start": 37,
+     "end": 52,
+     "motion": 2.421
+    },
+    {
+     "start": 138,
+     "end": 153,
+     "motion": 2.7205
+    },
+    {
+     "start": 177,
+     "end": 192,
+     "motion": 2.7553
+    }
+   ],
+   "clip_median_motion": 4.0689
+  },
+  {
+   "name": "sq_014_good_front",
+   "subject": "014",
+   "form": "good",
+   "view": "front",
+   "file": "subject_014_squat_good_front.mp4",
+   "sha256": "5c3a4225b99c3898fa5ea8a52b3e76c8bc8ed6ea16f303762b9c948fc7e19f67",
+   "n_frames": 461,
+   "frame_indices": "0..460 (all frames; source is 15 fps)",
+   "still_windows": [
+    {
+     "start": 52,
+     "end": 67,
+     "motion": 3.8124
+    },
+    {
+     "start": 227,
+     "end": 242,
+     "motion": 4.1392
+    },
+    {
+     "start": 254,
+     "end": 269,
+     "motion": 4.0332
+    }
+   ],
+   "clip_median_motion": 5.6143
+  },
+  {
+   "name": "sq_014_good_diagonal",
+   "subject": "014",
+   "form": "good",
+   "view": "diagonal",
+   "file": "subject_014_squat_good_diagonal.mp4",
+   "sha256": "1cfc24f998cecfb61ab497d0ba0ad46f1b69ca2a245465de6ed6c27f1c592616",
+   "n_frames": 454,
+   "frame_indices": "0..453 (all frames; source is 15 fps)",
+   "still_windows": [
+    {
+     "start": 199,
+     "end": 214,
+     "motion": 3.8268
+    },
+    {
+     "start": 228,
+     "end": 243,
+     "motion": 3.8526
+    },
+    {
+     "start": 342,
+     "end": 357,
+     "motion": 3.7295
+    }
+   ],
+   "clip_median_motion": 4.9656
+  },
+  {
+   "name": "sq_014_good_side",
+   "subject": "014",
+   "form": "good",
+   "view": "side",
+   "file": "subject_014_squat_good_side.mp4",
+   "sha256": "9f56fd0563dd221aca09983be58232e87b539bd58c549151b9ea316223ed9f77",
+   "n_frames": 470,
+   "frame_indices": "0..469 (all frames; source is 15 fps)",
+   "still_windows": [
+    {
+     "start": 90,
+     "end": 105,
+     "motion": 3.2238
+    },
+    {
+     "start": 175,
+     "end": 190,
+     "motion": 3.3746
+    },
+    {
+     "start": 346,
+     "end": 361,
+     "motion": 3.3554
+    }
+   ],
+   "clip_median_motion": 4.9238
+  },
+  {
+   "name": "sq_018_good_front",
+   "subject": "018",
+   "form": "good",
+   "view": "front",
+   "file": "subject_018_squat_good_front.mp4",
+   "sha256": "c530c707d228aae7fd3b624838f6864ee237e39d7b4312e9f57494a141d752f0",
+   "n_frames": 489,
+   "frame_indices": "0..488 (all frames; source is 15 fps)",
+   "still_windows": [
+    {
+     "start": 334,
+     "end": 349,
+     "motion": 3.448
+    },
+    {
+     "start": 429,
+     "end": 444,
+     "motion": 3.6262
+    },
+    {
+     "start": 467,
+     "end": 482,
+     "motion": 3.0832
+    }
+   ],
+   "clip_median_motion": 5.2906
+  },
+  {
+   "name": "sq_018_good_diagonal",
+   "subject": "018",
+   "form": "good",
+   "view": "diagonal",
+   "file": "subject_018_squat_good_diagonal.mp4",
+   "sha256": "3a699202442b97c3eaf42ce3983a024b72234ac358ce04993d852d1148473af3",
+   "n_frames": 424,
+   "frame_indices": "0..423 (all frames; source is 15 fps)",
+   "still_windows": [
+    {
+     "start": 9,
+     "end": 24,
+     "motion": 2.9252
+    },
+    {
+     "start": 103,
+     "end": 118,
+     "motion": 2.9891
+    },
+    {
+     "start": 320,
+     "end": 335,
+     "motion": 3.073
+    }
+   ],
+   "clip_median_motion": 4.1913
+  },
+  {
+   "name": "sq_018_good_side",
+   "subject": "018",
+   "form": "good",
+   "view": "side",
+   "file": "subject_018_squat_good_side.mp4",
+   "sha256": "bc3a95c9879fdd26a599921ff98000b12708bf3e54fc6b875b15d3c66d784c28",
+   "n_frames": 466,
+   "frame_indices": "0..465 (all frames; source is 15 fps)",
+   "still_windows": [
+    {
+     "start": 343,
+     "end": 358,
+     "motion": 1.9672
+    },
+    {
+     "start": 378,
+     "end": 393,
+     "motion": 2.0709
+    },
+    {
+     "start": 440,
+     "end": 455,
+     "motion": 2.245
+    }
+   ],
+   "clip_median_motion": 3.5378
+  },
+  {
+   "name": "sq_019_bad_front",
+   "subject": "019",
+   "form": "bad",
+   "view": "front",
+   "file": "subject_019_squat_bad_front.mp4",
+   "sha256": "eec7c7d992fee010356c279f0b289a612ca46eaed7643769ffc83331a2238d50",
+   "n_frames": 258,
+   "frame_indices": "0..257 (all frames; source is 15 fps)",
+   "still_windows": [
+    {
+     "start": 95,
+     "end": 110,
+     "motion": 2.756
+    },
+    {
+     "start": 110,
+     "end": 125,
+     "motion": 3.0193
+    },
+    {
+     "start": 237,
+     "end": 252,
+     "motion": 2.5463
+    }
+   ],
+   "clip_median_motion": 4.2604
+  },
+  {
+   "name": "sq_019_bad_diagonal",
+   "subject": "019",
+   "form": "bad",
+   "view": "diagonal",
+   "file": "subject_019_squat_bad_diagonal.mp4",
+   "sha256": "a79cf9b080291dd6684b061a5bb795a6f0bf9b66e5869393698165ac0dc594a0",
+   "n_frames": 123,
+   "frame_indices": "0..122 (all frames; source is 15 fps)",
+   "still_windows": [
+    {
+     "start": 9,
+     "end": 24,
+     "motion": 3.6034
+    },
+    {
+     "start": 34,
+     "end": 49,
+     "motion": 3.2046
+    },
+    {
+     "start": 59,
+     "end": 74,
+     "motion": 3.5538
+    }
+   ],
+   "clip_median_motion": 4.7183
+  },
+  {
+   "name": "sq_019_bad_side",
+   "subject": "019",
+   "form": "bad",
+   "view": "side",
+   "file": "subject_019_squat_bad_side.mp4",
+   "sha256": "a125ed1d4c70894ebf271b93bc51466f1801e993c19329c723f69ed4a49de6b5",
+   "n_frames": 250,
+   "frame_indices": "0..249 (all frames; source is 15 fps)",
+   "still_windows": [
+    {
+     "start": 12,
+     "end": 27,
+     "motion": 1.6179
+    },
+    {
+     "start": 28,
+     "end": 43,
+     "motion": 1.4592
+    },
+    {
+     "start": 62,
+     "end": 77,
+     "motion": 1.9575
+    }
+   ],
+   "clip_median_motion": 3.4069
+  },
+  {
+   "name": "sq_021_bad_front",
+   "subject": "021",
+   "form": "bad",
+   "view": "front",
+   "file": "subject_021_squat_bad_front.mp4",
+   "sha256": "49ebba2e10ceb7b89e6d6ec1a806a51a9a37e0deb896c8d2ad440c06081c23b9",
+   "n_frames": 458,
+   "frame_indices": "0..457 (all frames; source is 15 fps)",
+   "still_windows": [
+    {
+     "start": 81,
+     "end": 96,
+     "motion": 1.3544
+    },
+    {
+     "start": 170,
+     "end": 185,
+     "motion": 1.611
+    },
+    {
+     "start": 230,
+     "end": 245,
+     "motion": 1.2791
+    }
+   ],
+   "clip_median_motion": 3.5291
+  },
+  {
+   "name": "sq_021_bad_diagonal",
+   "subject": "021",
+   "form": "bad",
+   "view": "diagonal",
+   "file": "subject_021_squat_bad_diagonal.mp4",
+   "sha256": "8cfd758c353261d164a0a997ef52fff4a0cf0e958f7271f3dd1695d03f5d715a",
+   "n_frames": 424,
+   "frame_indices": "0..423 (all frames; source is 15 fps)",
+   "still_windows": [
+    {
+     "start": 62,
+     "end": 77,
+     "motion": 2.1301
+    },
+    {
+     "start": 93,
+     "end": 108,
+     "motion": 2.0539
+    },
+    {
+     "start": 182,
+     "end": 197,
+     "motion": 2.1385
+    }
+   ],
+   "clip_median_motion": 3.822
+  },
+  {
+   "name": "sq_021_bad_side",
+   "subject": "021",
+   "form": "bad",
+   "view": "side",
+   "file": "subject_021_squat_bad_side.mp4",
+   "sha256": "b7ba33168cd80b421fc7de04258d7abd194ee4ba71d1712c6781f663078c265c",
+   "n_frames": 454,
+   "frame_indices": "0..453 (all frames; source is 15 fps)",
+   "still_windows": [
+    {
+     "start": 85,
+     "end": 100,
+     "motion": 1.8929
+    },
+    {
+     "start": 297,
+     "end": 312,
+     "motion": 1.8407
+    },
+    {
+     "start": 358,
+     "end": 373,
+     "motion": 2.1092
+    }
+   ],
+   "clip_median_motion": 3.9415
+  }
+ ]
+}
