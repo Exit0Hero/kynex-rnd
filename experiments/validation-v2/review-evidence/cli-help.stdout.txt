@@ -1,0 +1,22 @@
+usage: cli.py [-h]
+              {verify-v1-freeze,check-package,make-package,assign-reviewers,assign-adjudicator,validate-truth,reserve-test} ...
+
+Kynex validation infrastructure v2 (proposal; not frozen)
+
+positional arguments:
+  {verify-v1-freeze,check-package,make-package,assign-reviewers,assign-adjudicator,validate-truth,reserve-test}
+    verify-v1-freeze    verify v1 bytes and Git history without changing v1
+    check-package       check a v2 annotator package for schema and label
+                        leakage
+    make-package        create a neutral package from a signed external
+                        custody record
+    assign-reviewers    randomly assign registered reviewers to prospective
+                        recordings
+    assign-adjudicator  assign a distinct eligible adjudicator after
+                        disagreement
+    validate-truth      validate one prospective truth bundle before scoring
+    reserve-test        reserve a single prospective-test run before data
+                        access
+
+options:
+  -h, --help            show this help message and exit

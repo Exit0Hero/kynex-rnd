@@ -1,0 +1,10 @@
+tree 0fdb414ec6b5ec2bf4044ce68bce6e9de9f8371b
+parent 9a99fd15fba116208e15510079c1c94f5bf5d59e
+author Hinge Research Project <noreply@localhost> 1796838011 +0530
+committer Hinge Research Project <noreply@localhost> 1796838011 +0530
+
+Remove trailing whitespace in evaluation module
+
+Keep the verification diff clean.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
