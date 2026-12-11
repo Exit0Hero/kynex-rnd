@@ -1,0 +1,18 @@
+✔ E4-T1: partially visible squats (ankles at visibility 0.25 while bent) are counted and flagged low confidence (30 fps) (40.6908ms)
+✔ E4-T2: one ankle out of sight for 300 ms at the bottom does not lose the rep (30 fps) (33.8886ms)
+✔ E4-T3: intermittent loss (legs out of sight twice for 400 ms in one rep, seen in between) still counts (30 fps) (26.2772ms)
+✔ E4-T4: a deep "squat" seen only through legs the model cannot see (after a short dropout) is not counted, guidance is given, and a real squat after it counts (30 fps) (21.6649ms)
+✔ E4-T5: legs out of sight for 1.5 s at the bottom of a squat: that rep is not counted (insufficient evidence), the others are (30 fps) (10.3124ms)
+✔ E4-T1: partially visible squats (ankles at visibility 0.25 while bent) are counted and flagged low confidence (15 fps) (8.3608ms)
+✔ E4-T2: one ankle out of sight for 300 ms at the bottom does not lose the rep (15 fps) (6.2218ms)
+✔ E4-T3: intermittent loss (legs out of sight twice for 400 ms in one rep, seen in between) still counts (15 fps) (5.548ms)
+✔ E4-T4: a deep "squat" seen only through legs the model cannot see (after a short dropout) is not counted, guidance is given, and a real squat after it counts (15 fps) (7.7552ms)
+✔ E4-T5: legs out of sight for 1.5 s at the bottom of a squat: that rep is not counted (insufficient evidence), the others are (15 fps) (3.9225ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 371.1628

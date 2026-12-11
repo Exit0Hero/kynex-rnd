@@ -1,0 +1,67 @@
+exercise                 perturbation                     15fps  20fps  30fps   (full+partial; * = not as expected)
+squat                    clean                               4+0    4+0    4+0
+squat                    jitter 0.4% body height             4+0    4+0    4+0
+squat                    jitter 0.9% body height             4+0    4+0    4+0
+squat                    30% random frame drops              4+0    4+0    4+0
+squat                    irregular timing +-40%              4+0    4+0    4+0
+squat                    all confidence 0.6                  4+0    4+0    4+0
+squat                    pose lost 500 ms at rep 2 peak      4+0    4+0    4+0
+squat                    pose lost 1.2 s at rep 2 peak       3+0    3+0    3+0
+shoulder-abduction       clean                               4+0    4+0    4+0
+shoulder-abduction       jitter 0.4% body height             4+0    4+0    4+0
+shoulder-abduction       jitter 0.9% body height             4+0    4+0    4+0
+shoulder-abduction       30% random frame drops              4+0    4+0    4+0
+shoulder-abduction       irregular timing +-40%              4+0    4+0    4+0
+shoulder-abduction       all confidence 0.6                  4+0    4+0    4+0
+shoulder-abduction       pose lost 500 ms at rep 2 peak      4+0    4+0    4+0
+shoulder-abduction       pose lost 1.2 s at rep 2 peak       3+0    3+0    3+0
+seated-knee-extension    clean                               4+0    4+0    4+0
+seated-knee-extension    jitter 0.4% body height             4+0    4+0    4+0
+seated-knee-extension    jitter 0.9% body height             4+0    4+0    4+0
+seated-knee-extension    30% random frame drops              4+0    4+0    4+0
+seated-knee-extension    irregular timing +-40%              4+0    4+0    4+0
+seated-knee-extension    all confidence 0.6                  4+0    4+0    4+0
+seated-knee-extension    pose lost 500 ms at rep 2 peak      4+0    4+0    4+0
+seated-knee-extension    pose lost 1.2 s at rep 2 peak       3+0    3+0    3+0
+glute-bridge             clean                               4+0    4+0    4+0
+glute-bridge             jitter 0.4% body height             4+0    4+0    4+0
+glute-bridge             jitter 0.9% body height             4+0    4+0    4+0
+glute-bridge             30% random frame drops              4+0    4+0    4+0
+glute-bridge             irregular timing +-40%              4+0    4+0    4+0
+glute-bridge             all confidence 0.6                  4+0    4+0    4+0
+glute-bridge             pose lost 500 ms at rep 2 peak      4+0    4+0    4+0
+glute-bridge             pose lost 1.2 s at rep 2 peak       3+0    3+0    3+0
+forward-lunge            clean                               4+0    4+0    4+0
+forward-lunge            jitter 0.4% body height             4+0    4+0    4+0
+forward-lunge            jitter 0.9% body height             4+0    4+0    4+0
+forward-lunge            30% random frame drops              4+0    4+0    4+0
+forward-lunge            irregular timing +-40%              4+0    4+0    4+0
+forward-lunge            all confidence 0.6                  4+0    4+0    4+0
+forward-lunge            pose lost 500 ms at rep 2 peak      4+0    4+0    4+0
+forward-lunge            pose lost 1.2 s at rep 2 peak       3+0    3+0    3+0
+shoulder-flexion         clean                               4+0    4+0    4+0
+shoulder-flexion         jitter 0.4% body height             4+0    4+0    4+0
+shoulder-flexion         jitter 0.9% body height             4+0    4+0    4+0
+shoulder-flexion         30% random frame drops              4+0    4+0    4+0
+shoulder-flexion         irregular timing +-40%              4+0    4+0    4+0
+shoulder-flexion         all confidence 0.6                  4+0    4+0    4+0
+shoulder-flexion         pose lost 500 ms at rep 2 peak      4+0    4+0    4+0
+shoulder-flexion         pose lost 1.2 s at rep 2 peak       3+0    3+0    3+0
+sit-to-stand             clean                               4+0    4+0    4+0
+sit-to-stand             jitter 0.4% body height             4+0    4+0    4+0
+sit-to-stand             jitter 0.9% body height             4+0    4+0    4+0
+sit-to-stand             30% random frame drops              4+0    4+0    4+0
+sit-to-stand             irregular timing +-40%              4+0    4+0    4+0
+sit-to-stand             all confidence 0.6                  4+0    4+0    4+0
+sit-to-stand             pose lost 500 ms at rep 2 peak      4+0    4+0    4+0
+sit-to-stand             pose lost 1.2 s at rep 2 peak       3+0    3+0    3+0
+side-bend                clean                               4+0    4+0    4+0
+side-bend                jitter 0.4% body height             4+0    4+0    4+0
+side-bend                jitter 0.9% body height             4+0    4+0    4+0
+side-bend                30% random frame drops              4+0    4+0    4+0
+side-bend                irregular timing +-40%              4+0    4+0    4+0
+side-bend                all confidence 0.6                  4+0    4+0    4+0
+side-bend                pose lost 500 ms at rep 2 peak      4+0    4+0    4+0
+side-bend                pose lost 1.2 s at rep 2 peak       3+0    3+0    3+0
+
+192/192 as expected

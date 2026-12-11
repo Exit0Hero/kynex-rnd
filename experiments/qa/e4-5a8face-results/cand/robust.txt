@@ -1,0 +1,25 @@
+scenario                                                       expect    15fps  20fps  30fps
+clean                                                          8+0         8+0    8+0    8+0
+landmark jitter sd 0.4% body height                            8+0         8+0    8+0    8+0
+landmark jitter sd 0.9% body height                            8+0         8+0    8+0    8+0
+landmark jitter sd 1.7% body height                            8+0         8+0    8+0    8+0
+random frame drops 10%                                         8+0         8+0    8+0    8+0
+random frame drops 30%                                         8+0         8+0    8+0    8+0
+irregular frame timing (+-40% of interval)                     8+0         8+0    8+0    8+0
+legs low confidence (vis 0.3) 300 ms at each bottom            8+0         8+0    8+0    8+0
+all landmarks confidence 0.6 throughout                        8+0         8+0    8+0    8+0
+pose lost 500 ms at the bottom of rep 4                        8+0         8+0    8+0    8+0
+pose lost 1.2 s at the bottom of rep 4 (rep abandoned)         7+0         7+0    7+0    7+0
+pose lost 3 s while standing after rep 4                       8+0         8+0    8+0    8+0
+walk out of frame (x+0.6) 3 s after rep 4 and back             8+0         8+0    8+0    8+0
+walk out half-way (x+0.35, half out) 3 s after rep 4 and back  8+0         8+0    8+0    8+0
+comes too close (image 1.6x, legs out) 3 s after rep 4, back   8+0         8+0    8+0    8+0
+too close + crouch (knees 95 deg) while legs out of frame, back 8+0         8+0    8+0    8+0
+step forward with a knee bend (stepping), in the pause         8+0         8+0    8+0    8+0
+arm raises (abduction 0-150) between reps 4 and 5              8+0         8+0    8+0    8+0
+turn 60 deg and back between reps 4 and 5                      8+0         8+0    8+0    8+0
+half squats only (55 deg), 8 times                             0+8         0+8    0+8    0+8
+shallow dips (25 deg) between reps 4 and 5                     8+0         8+0    8+0    8+0
+too close whole set (legs below the frame)                     0+0         0+0    0+0    0+0
+continuous reps, no pause at the top                           8+0         8+0    8+0    8+0
+pose lost 3 s at the start position before rep 1, then 8 reps  8+0         8+0    8+0    8+0

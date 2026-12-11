@@ -1,0 +1,60 @@
+✔ D: experimental, 8 reps 1500 ms apart (hi): every count spoken once, in order, on time, never overlapping (1.2572ms)
+✔ D: experimental, 8 reps 2000 ms apart (en): every count spoken once, in order, on time, never overlapping (0.7646ms)
+✔ D: experimental, 8 reps 2000 ms apart (hi): every count spoken once, in order, on time, never overlapping (0.3815ms)
+✔ D: experimental, 8 reps 2500 ms apart (en): every count spoken once, in order, on time, never overlapping (3.0915ms)
+✔ D: experimental, 8 reps 2500 ms apart (hi): every count spoken once, in order, on time, never overlapping (0.4165ms)
+✔ D: experimental, 8 reps 3000 ms apart (en): every count spoken once, in order, on time, never overlapping (0.3034ms)
+✔ D: experimental, 8 reps 3000 ms apart (hi): every count spoken once, in order, on time, never overlapping (0.5153ms)
+✔ D: experimental, 8 reps 4000 ms apart (en): every count spoken once, in order, on time, never overlapping (0.5095ms)
+✔ D: experimental, 8 reps 4000 ms apart (hi): every count spoken once, in order, on time, never overlapping (0.508ms)
+✔ D: experimental, a tip playing when a rep ends: the count waits for it and is spoken, or dropped if over 2.5 s late; never over it (1.5263ms)
+✔ D: experimental, tips keep the 6 s gap after a count (0.4186ms)
+✔ D3: Original keeps the gap for counts (unchanged): reps 2.5 s apart lose every other number (1.2454ms)
+✔ gate: voice off and speaking win over priority; priority skips only the gap (0.2918ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1239.0923
+
+> kynex@ build D:\dev\kynex-wt\cand-e4
+> pnpm --filter @kynex/web build && pnpm --filter @kynex/api-server build
+
+
+> @kynex/web@0.1.0 build D:\dev\kynex-wt\cand-e4\artifacts\web
+> node scripts/pose-assets.mjs && vite build
+
+[pose-assets] downloading pose_landmarker_full.task (9 MB)...
+[pose-assets] ready
+[36mvite v7.3.8 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32m✓[39m 196 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                                            [39m[1m[2m  0.76 kB[22m[1m[22m[2m │ gzip:   0.41 kB[22m
+[2mdist/[22m[32massets/inter-vietnamese-wght-normal-CBcvBZtf.woff2    [39m[1m[2m 10.25 kB[22m[1m[22m
+[2mdist/[22m[32massets/inter-greek-ext-wght-normal-DlzME5K_.woff2     [39m[1m[2m 11.23 kB[22m[1m[22m
+[2mdist/[22m[32massets/inter-cyrillic-wght-normal-DqGufNeO.woff2      [39m[1m[2m 18.75 kB[22m[1m[22m
+[2mdist/[22m[32massets/inter-greek-wght-normal-CkhJZR-_.woff2         [39m[1m[2m 19.00 kB[22m[1m[22m
+[2mdist/[22m[32massets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2  [39m[1m[2m 25.96 kB[22m[1m[22m
+[2mdist/[22m[32massets/inter-latin-wght-normal-Dx4kXJAl.woff2         [39m[1m[2m 48.26 kB[22m[1m[22m
+[2mdist/[22m[32massets/inter-latin-ext-wght-normal-DO1Apj_S.woff2     [39m[1m[2m 85.07 kB[22m[1m[22m
+[2mdist/[22m[32massets/pose.worker-CPbXzJK-.js                        [39m[1m[2m145.08 kB[22m[1m[22m
+[2mdist/[22m[35massets/index-DVr8TYYk.css                             [39m[1m[2m 69.50 kB[22m[1m[22m[2m │ gzip:  13.25 kB[22m
+[2mdist/[22m[36massets/vision_bundle-yjxAy2T9.js                      [39m[1m[2m144.09 kB[22m[1m[22m[2m │ gzip:  43.63 kB[22m
+[2mdist/[22m[36massets/avatar-B2iAqjhA.js                             [39m[1m[33m633.65 kB[39m[22m[2m │ gzip: 161.33 kB[22m
+[2mdist/[22m[36massets/index-JUgyETV9.js                              [39m[1m[33m833.57 kB[39m[22m[2m │ gzip: 246.14 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 7.85s[39m
+
+> @kynex/api-server@0.1.0 build D:\dev\kynex-wt\cand-e4\artifacts\api-server
+> node build.mjs
+
+Built dist/index.mjs

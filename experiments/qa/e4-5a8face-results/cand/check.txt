@@ -1,0 +1,37 @@
+sq_001_bad_diagonal        reps 15 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med 280
+sq_001_bad_front           reps 15 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med 220
+sq_010_good_diagonal       reps 16 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med 240
+sq_010_good_front          reps 15 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med 199
+sq_010_good_side           reps  0 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med -
+sq_011_good_diagonal       reps 12 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med 320
+sq_011_good_front          reps 12 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med 401
+sq_012_good_side           reps  0 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med -
+sq_013_good_diagonal       reps 13 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med 288
+sq_013_good_front          reps 12 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med 276
+sq_013_good_side           reps  0 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med -
+sq_014_good_diagonal       reps 15 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med 243
+sq_014_good_front          reps 15 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med 244
+sq_014_good_side           reps  0 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med -
+sq_016_bad_front           reps 13 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med 272
+sq_016_bad_side            reps  0 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med -
+sq_017_bad_diagonal        reps 12 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med 290
+sq_017_good_side           reps  0 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med -
+sq_018_bad_side            reps  0 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med -
+sq_018_good_diagonal       reps 13 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med 317
+sq_018_good_front          reps 15 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med 330
+sq_018_good_side           reps  0 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med -
+sq_019_bad_diagonal        reps  3 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med 207
+sq_019_bad_front           reps 10 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med 204
+sq_019_bad_side            reps  0 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med -
+sq_019_good_diagonal       reps 10 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med 229
+sq_019_good_front          reps  8 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med 201
+sq_020_bad_diagonal        reps 15 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med 317
+sq_020_bad_front           reps 14 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med 273
+sq_021_bad_diagonal        reps 13 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med 265
+sq_021_bad_front           reps 14 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med 294
+sq_021_bad_side            reps  0 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med -
+sq_022_bad_diagonal        reps 14 | full depth, not counted (form): 0  | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med 304
+owner_0512_abduction       reps 10 | full depth, not counted (form): 1 [elbow-bent] | low conf 0 | same side again 0 | arm mismatch 0 | feet max - | peak ms med 526
+owner_0512_flexion         reps  3 | full depth, not counted (form): 0  | low conf 3 | same side again 0 | arm mismatch 0 | feet max - | peak ms med -
+owner_0512_rec1_flexion    reps  7 | full depth, not counted (form): 2 [elbow-bent] | low conf 1 | same side again 0 | arm mismatch 0 | feet max - | peak ms med 897
+DF2, PH1, TR1, CF1: all 314 reps pass

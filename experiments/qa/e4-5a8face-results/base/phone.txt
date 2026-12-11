@@ -1,0 +1,16 @@
+original_diag_1.json original 35s  replay: F@9.2 F@13.6 F@15.3 F@16.8 F@19.3 F@20.8 F@22.4 F@23.8 F@25.4 F@26.9 F@28.5 F@30.3 F@32.5 F@34.3
+                              live:   F@10.5 F@18.0 F@19.5 F@21.0 F@24.1 F@31.0 F@32.7 F@34.9
+original_diag_1.json original 231s  replay: p@73.9 p@84.0 F@120.6 p@179.4
+                              live:   p@69.8 p@74.1 p@84.9 F@120.6 p@180.2
+original_diag_1.json original 58s  replay: F@9.3 F@13.5 F@17.5 F@21.2 F@29.4 F@36.9 F@41.1 F@44.2 F@47.1 F@50.0 F@52.9
+                              live:   F@18.0 F@22.9 F@30.1 F@41.4 F@44.6 F@47.4 F@50.5 F@53.1
+original_diag_2.json original 100s  replay: none
+                              live:   none
+experimental_diag_3.json experimental 202s  replay: none
+                              live:   F@145.1 F@170.8
+experimental_diag_3.json experimental 44s  replay: F@13.7 F@15.6 F@19.9 F@23.0 F@26.9 F@37.4 F@39.3 F@41.2
+                              live:   F@13.7 F@15.6 F@20.0 F@23.0 F@27.0 F@37.5 F@39.3 F@41.3
+experimental_diag_3.json experimental 20s  replay: none
+                              live:   none
+experimental_diag_3.json experimental 133s  replay: p@23.7
+                              live:   p@23.7

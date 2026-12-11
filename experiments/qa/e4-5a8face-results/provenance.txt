@@ -1,0 +1,10 @@
+baseline: 097fa9ad6beba6e893e77deabf55f66b3525e0bc
+candidate worktree: D:/dev/kynex-wt/cand-e4
+candidate HEAD: 5a8face34e2de168825bd41ddcb12ace425fd1d3
+baseline is an ancestor of candidate HEAD
+candidate working-tree changes (git status --porcelain):
+candidate diff vs baseline (stat):
+   lib/motion-experimental/src/exercises/lower.ts |  2 +-
+   lib/motion-experimental/src/tracker.ts         | 28 +++++++++++++++++---------
+   lib/motion-experimental/src/types.ts           |  9 +++++++++
+   3 files changed, 28 insertions(+), 11 deletions(-)
